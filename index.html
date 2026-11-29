@@ -159,6 +159,20 @@ body.cust .stbar,body.cust #mix-card{display:none}
 .crumbs button{border:0;background:none;color:var(--acc);font-weight:700;font-size:17px;padding:6px 2px;cursor:pointer;min-height:40px}
 .crumbs b{color:var(--ink);font-size:17px}
 .it.fold .im{background:var(--soft)}
+.it.cmp{grid-template-columns:34px minmax(0,1fr) auto!important;align-items:center;gap:8px;padding:10px 0}
+.it.cmp .ic{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr);column-gap:10px;align-items:center;min-height:48px}
+.it.cmp .ic.hp{grid-template-columns:44px minmax(0,1fr)}
+.it.cmp .ic .im{width:44px;height:44px;grid-row:span 2;border-radius:10px}
+.it.cmp .tt{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
+.it.cmp .ty{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.it.cmp .wh{font-size:21px;font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.it.cmp .wh.no{font-size:15px;font-weight:600;color:var(--mute)}
+.it.cmp .ic.hp .m{grid-column:2}
+.it.cmp .m{font-size:14px;color:var(--mute);margin-top:2px}
+.it.cmp>.b{display:flex;gap:6px;margin:0}
+.it.cmp>.bx{display:none;grid-column:2/-1;flex-wrap:wrap;gap:6px}
+.it.cmp.ex>.bx{display:flex}
+.it.cmp [data-more].on{background:var(--soft)}
 .empty{color:var(--mute);text-align:center;padding:22px 8px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -444,7 +458,7 @@ const TPL={
   {t:'Avslut',i:[{n:'14',l:'Avstädning'},{n:'15',l:'Efterkontroll/datum',v:1}]}]},
  packare:{name:'Packare',desc:'Punktreparation, en eller flera packare',kind:'multi',max:30,unit:'Packare',
   head:[['pn'],['pnr'],['adr',0,'w'],['dat'],['tek'],['sm'],['sa']],
-  led:[['typ','Typ av ledning','sel',TYP],['prod','Produkt','sel',['','EasyPur','RSMaxPatch']]],
+  led:[['str','Plats / sträcka'],['typ','Typ av ledning','sel',TYP],['prod','Produkt','sel',['','EasyPur','RSMaxPatch']]],
   sec:[
   {t:'Förstudie',i:[{n:'1',l:'TV-inspektion'}]},
   {t:'Förarbete',i:[{n:'2',l:'Friläggning arb.punkter'},{n:'3',l:'Rengöring/rensning (tid)',v:1},{n:'4',l:'Måttsättning/utförande/inmätning (tid)',v:1},{n:'5',l:'Sträcka/referens',v:1},{n:'6',l:'Dimension',v:1},{n:'7',l:'Längd',v:1,u:'m',num:1}]},
@@ -855,7 +869,12 @@ const metaOf=r=>r.kind==='ek'?[r.head.pn,r.head.dat,TPL[r.tpl].kind==='rows'&&r.
 const firstPh=r=>r.kind==='ek'?(Object.values(r.it).map(s=>s.ph).find(Boolean)||(r.rows.find(w=>w.ph&&w.ph[0])||{ph:[]}).ph[0]||(r.obs.find(o=>o.ph)||{}).ph):r.ph[0];
 const I_DIR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/></svg>';
 const sentTag=r=>r.sent?'<span class="sent">Skickad '+esc(r.sent.slice(8)+'/'+r.sent.slice(5,7))+'</span>':'';
-function itemHtml2(r){return '<div class="it sel"><label class="sk"><input type="checkbox" class="c" data-sel="'+esc(r.id)+'"'+(sel.has(r.id)?' checked':'')+' aria-label="Markera"></label><div class="im">'+(firstPh(r)?'<img alt="">':(r.kind==='ek'?esc(TPL[r.tpl].name):'ÄTA'))+'</div><div><div class="t">'+esc(titleOf(r))+'</div><div class="m">'+esc(metaOf(r))+(r.kind==='ek'&&r.obs.length?' · '+r.obs.length+' avvikelse'+(r.obs.length>1?'r':''):'')+' '+(r.status==='draft'?'<span class="dft">Påbörjad</span> ':'')+sentTag(r)+'</div><div class="b"><button class="btn sm pri" data-send="'+esc(r.id)+'">Skicka</button><button class="btn sm" data-pdf="'+esc(r.id)+'">PDF</button><button class="btn sm" data-ed="'+esc(r.id)+'">Öppna</button>'+(filter==='dir'?'<button class="btn sm" data-mv="'+esc(r.id)+'">Flytta</button>':'')+(r.kind==='ek'?'<button class="btn sm" data-cp="'+esc(r.id)+'">Kopiera</button>':'')+'<button class="btn sm" data-del="'+esc(r.id)+'">Ta bort</button></div></div></div>'}
+function whereOf(r){if(r.kind!=='ek')return r.title||'';const D=TPL[r.tpl]||{};if(r.led&&r.led.str)return r.led.str;if(D.kind==='rows'&&r.rows&&r.rows.length){const k=D.row==='Gren'?'str':'lgh',v=[...new Set(r.rows.map(w=>(w[k]||'').trim()).filter(Boolean))];if(v.length)return (D.row==='Gren'?'':'Lgh ')+v.slice(0,3).join(', ')+(v.length>3?' +'+(v.length-3):'')}return ''}
+function itemHtml2(r){const id=esc(r.id),ty=r.kind==='ek'?(TPL[r.tpl]?TPL[r.tpl].name:''):'ÄTA',w=whereOf(r),inP=filter==='dir'&&openDir;
+ const meta=(r.kind==='ek'?[inP?'':r.head.pn,r.head.dat,TPL[r.tpl]&&TPL[r.tpl].kind==='rows'&&r.rows.length?r.rows.length+' '+(TPL[r.tpl].row==='Gren'?'gren'+(r.rows.length>1?'ar':''):'lgh'):'',r.obs&&r.obs.length?r.obs.length+' avvik.':'']:[inP?'':r.proj,r.date,kr(r.price)]).filter(Boolean).join(' · ');
+ return '<div class="it sel cmp"><label class="sk"><input type="checkbox" class="c" data-sel="'+id+'"'+(sel.has(r.id)?' checked':'')+' aria-label="Markera"></label><button class="ic" data-ed="'+id+'" aria-label="Öppna">'+(firstPh(r)?'<span class="im"><img alt=""></span>':'')+'<span class="tt"><b class="ty ty-'+(r.kind==='ek'?r.tpl:'ata')+'">'+esc(ty)+'</b>'+(w&&r.kind==='ek'?'<span class="wh">'+esc(w)+'</span>':r.kind!=='ek'?'<span class="wh">'+esc(w)+'</span>':'<span class="wh no">Ingen plats angiven</span>')+'</span><span class="m">'+esc(meta)+(meta?' ':'')+(r.status==='draft'?'<span class="dft">Påbörjad</span> ':'')+sentTag(r)+'</span></button>'
+ +'<div class="b"><button class="btn sm pri" data-send="'+id+'">Skicka</button><button class="btn sm" data-more="'+id+'" aria-label="Fler val">•••</button></div>'
+ +'<div class="bx"><button class="btn sm" data-ed="'+id+'">Öppna</button><button class="btn sm" data-pdf="'+id+'">PDF</button>'+(filter==='dir'?'<button class="btn sm" data-mv="'+id+'">Flytta</button>':'')+(r.kind==='ek'?'<button class="btn sm" data-cp="'+id+'">Kopiera</button>':'')+'<button class="btn sm" data-del="'+id+'">Ta bort</button></div></div>'}
 const saveFolders=()=>put({id:'_folders',v:folders});
 const fKids=(pj,pid)=>folders.filter(f=>f.pj===pj&&(f.parent||null)===(pid||null)).sort((a,b)=>a.name.localeCompare(b.name,'sv',{numeric:true}));
 const fPath=id=>{const a=[];let f=folders.find(x=>x.id===id),g=0;while(f&&g++<50){a.unshift(f);f=folders.find(x=>x.id===f.parent)}return a};
@@ -907,6 +926,7 @@ $('#list').addEventListener('click',async e=>{const b=e.target.closest('button')
  if(b.dataset.fopen){openFolder=b.dataset.fopen;foldForm=null;sel.clear();drawList();scrollTo(0,0);return}
  if(b.dataset.fsend){const L=recs.filter(r=>inF(r,openDir,b.dataset.fsend,true));openSend(L.map(r=>r.id),dirLabel(openDir,b.dataset.fsend));return}
  if(b.dataset.mv){moveTo([b.dataset.mv]);return}
+ if(b.dataset.more){const it=b.closest('.it');it.classList.toggle('ex');b.classList.toggle('on');return}
  if(b.dataset.dsend!=null||b.dataset.dsendu!=null){const n=dirs[+(b.dataset.dsend??b.dataset.dsendu)],L=recs.filter(r=>projOf(r)===n&&(b.dataset.dsendu==null||!r.sent));openSend(L.map(r=>r.id),n);return}
  const id=b.dataset.send||b.dataset.pdf||b.dataset.ed||b.dataset.del||b.dataset.cp,r=recs.find(x=>x.id===id);if(!r)return;
  if(b.dataset.cp){copyEk(r);return}
