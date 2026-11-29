@@ -159,6 +159,9 @@ body.cust .stbar,body.cust #mix-card{display:none}
 .crumbs button{border:0;background:none;color:var(--acc);font-weight:700;font-size:17px;padding:6px 2px;cursor:pointer;min-height:40px}
 .crumbs b{color:var(--ink);font-size:17px}
 .it.fold .im{background:var(--soft)}
+.ut:has(.utd){flex:0 0 auto;flex-direction:column;gap:0;line-height:1.15;padding:4px 14px}
+.ut .utd{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:1px}
+.udc{padding-top:12px;padding-bottom:12px}
 .it.cmp{grid-template-columns:34px minmax(0,1fr) auto!important;align-items:center;gap:8px;padding:10px 0}
 .it.cmp .ic{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr);column-gap:10px;align-items:center;min-height:48px}
 .it.cmp .ic.hp{grid-template-columns:44px minmax(0,1fr)}
@@ -213,6 +216,9 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
 .rn{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:15px;overflow:hidden}
 .rw b{display:block}.rw small{display:block;color:var(--mute);font-size:13px}
 .st{font-size:12px;font-weight:700;border-radius:10px;padding:3px 9px;background:var(--bg);color:var(--mute);white-space:nowrap}.st.ok{background:var(--ok);color:#fff}
+.avt{display:block;margin-top:4px;font-size:12px;font-weight:800;color:#fff;background:#dc2626;border-radius:8px;padding:1px 8px;width:max-content}
+.avb{margin:14px 0 0;padding:12px;border:2px solid #fca5a5;border-radius:14px;background:rgba(220,38,38,.06)}
+.avh{font-weight:800;color:#dc2626;font-size:17px;margin-bottom:2px}
 .sheet.full>div{max-height:94vh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:0 8px}
 .rg{border-top:1px solid var(--line);margin-top:10px}
@@ -480,8 +486,8 @@ const TPL={
   cols:[{k:'nr',l:'Gren nr',w:9},{k:'str',l:'Sträcka/ våning',w:15,list:1},{k:'lt',l:'Ledning',g:'Ledning typ',t:'sel',o:['','S','D','Ö'],w:8},{k:'lm',l:'Material',g:'Ledning typ',t:'sel',o:['','GJ','P','B','K'],w:8},
    {k:'ren',l:'Rensning',t:'sel',o:KX,w:9},{k:'dim',l:'Dim. grenledn.',w:10,list:1},{k:'fix',l:'Fixtur',w:10,list:1},{k:'fod',l:'Foder',w:11,list:1},{k:'ep',l:'Epoxi nr',t:'sel',o:['','1','2'],w:7},{k:'ha',l:'Härdar nr',t:'sel',o:['','1','2'],w:7},
    {k:'imp',l:'Impreg kg/m',w:9,num:1,list:1},{k:'mb',l:'Bar',g:'Montagetryck',w:7,num:1,list:1},{k:'mt',l:'Tid',g:'Montagetryck',w:8,list:1},{k:'ht',l:'Tid',g:'Härdning värme',w:9,list:1},
-   {k:'at',l:'Temp',g:'Avkylning',w:7,num:1,list:1},{k:'ati',l:'Tid',g:'Avkylning',w:7,list:1},{k:'kg',l:'Fr. gren',g:'Kontroll film',t:'sel',o:KX,w:8},{k:'ks',l:'Fr. stam',g:'Kontroll film',t:'sel',o:KX,w:8},
-   {k:'ak',l:'Återmont. kontroll',t:'sel',o:KX,w:9},{k:'dat',l:'Utfört datum',t:'date',w:14},{k:'sign',l:'Sign',w:8,list:1}],
+   {k:'ati',l:'Tid',g:'Avkylning',w:7,list:1},{k:'kg',l:'Fr. gren',g:'Kontroll film',t:'sel',o:KX,w:8},{k:'ks',l:'Fr. stam',g:'Kontroll film',t:'sel',o:KX,w:8},
+   {k:'ak',l:'Återmont. kontroll',t:'sel',o:KX,w:9},{k:'dat',l:'Utfört datum',t:'date',w:14},{k:'sign',l:'Sign',w:8,list:1},{k:'anm',l:'Avvikelse',t:'area',pdf:0,avv:1},{k:'atg',l:'Åtgärd / förslag',pdf:0,avv:1}],
   legend:['Ledning: S = Spillvatten, D = Dagvatten, Ö = Övrigt','Material: GJ = Gjutjärn, P = Plast, B = Betong, K = Keramik','Kontroll: X = Utan avvikelse, A = Se avvikelse']},
  spray:{name:'Spray',desc:'Lägenheter, en rad per lgh',kind:'rows',row:'Lgh',rowKey:'lgh',
   head:[['pn'],['pnr'],['adr',0,'w'],['dat'],['tek','Tekniker'],['sa']],
@@ -566,12 +572,12 @@ function itemHtml(x){const pin=(defs[ek.tpl]||[]).includes(x.n);return '<div cla
 function drawEk(){const D=T();$('#ek-h').textContent='Egenkontroll '+D.name.toLowerCase();drawTpl();
  let h='<div class="card" data-grp="head"><div class="ch"><h3>Projekt</h3></div><button class="pick" id="ek-pp">'+I_PROJ+'<span id="ek-ppt"></span>'+I_LIST+'</button><div class="grid">'+D.head.map(x=>field(x[0],hl(D,x),x[0]==='dat'?'date':'',null,x[2]?'w':'')).join('')+'</div><div id="ek-fold-w"><label class="f" for="ek-fold">Spara i mapp</label><select id="ek-fold"></select><div id="ek-fold-new" class="pknew" hidden><label class="f" for="ek-fold-n">Namn på ny mapp</label><input id="ek-fold-n" autocomplete="off" placeholder="t.ex. Stammar"><div class="grid" style="gap:8px;margin-top:8px"><button class="btn" id="ek-fold-x">Avbryt</button><button class="btn pri" id="ek-fold-ok">Skapa</button></div></div></div></div>';
  if(D.led)h+='<div class="card" data-grp="led"><div class="ch"><h3>'+(D.kind==='multi'?'Ledning &amp; produkt':'Ledning')+'</h3></div><div class="grid">'+D.led.map(([k,l,t,o])=>field(k,l,t,o)).join('')+'</div></div>';
- if(D.kind==='multi')h+='<div class="units" id="units"></div>';
+ if(D.kind==='multi')h+='<div class="units" id="units"></div><div class="card udc"><label class="f" for="ek-ud" id="ek-udl">Datum</label><input type="date" id="ek-ud"><p class="note" style="margin:6px 0 0">Varje packare kan ha eget datum. Ny packare får samma datum som den förra.</p></div>';
  h+=(D.sec||[]).map((s,si)=>'<div class="card"><div class="ch"><h3>'+esc(s.t)+'</h3><span class="cnt" id="cnt'+si+'"></span></div>'+s.i.map(x=>x.h?'<div class="gh">'+esc(x.h)+'</div>':itemHtml(x)).join('')+'</div>').join('');
  if(D.kind==='rows')h+='<div class="card"><div class="ch"><h3>'+(D.row==='Gren'?'Grenar':'Lägenheter')+'</h3><span class="cnt" id="rowc"></span></div><div id="rows"></div><button class="add" id="row-add" style="width:100%;background:none">'+I_PLUS+'Ny '+(D.row==='Gren'?'gren':'lägenhet')+'</button><p class="note">Ny rad kopierar epoxi, tider och sign från föregående rad – ändra bara det som skiljer.</p></div>';
  (D.texts||[]).forEach(([k,l])=>{h+='<div class="card"><div class="ch"><h3>'+esc(l)+'</h3></div><textarea data-tx="'+k+'" aria-label="'+esc(l)+'"></textarea></div>'});
  h+='<div class="card" id="mix-card"'+((ek.mix||[]).length?'':' hidden')+'><div class="ch"><h3>Blandningsunderlag</h3><span class="cnt">'+(ek.mix||[]).length+' st</span></div>'+(ek.mix||[]).map((m,i)=>'<div class="mrow"><div><b>'+esc(m.name)+' '+esc(m.dn)+'</b><small>'+esc(fnum(m.qty,m.qty%1?1:0)+' '+(m.unit==='m'?'m':'st')+' · '+fnum(m.tot)+' kg = '+fnum(m.b)+' bas + '+fnum(m.h)+' härdare'+(m.roll?' · valsmått '+fnum(m.roll,1)+' mm':'')+' · '+m.res)+'</small></div><button class="btn sm" data-mixdel="'+i+'">'+I_BIN+'</button></div>').join('')+'<p class="note">Lägg till fler under fliken Blandning.</p></div>';
- h+='<div class="card" id="obs-card"><div class="ch"><h3>Avvikelser</h3><span class="cnt" id="obsc"></span></div><p class="note" style="margin:0 0 4px">Stöter du på något? Fota och beskriv. Den orange kameraknappen fungerar var du än är i formuläret.</p><div id="obs"></div><div class="grid" style="gap:8px"><label class="add"><input type="file" accept="image/*" capture="environment" data-ph="_obs">'+I_CAM+'Fota</label><button class="add" id="obs-nf" style="background:none">'+I_PLUS+'Utan foto</button></div><label class="f" for="ek-note">Övrig kommentar</label><textarea id="ek-note" placeholder="Övrigt att notera …"></textarea></div>';
+ h+='<div class="card" id="obs-card"><div class="ch"><h3>Avvikelser</h3><span class="cnt" id="obsc"></span></div><p class="note" style="margin:0 0 4px">'+(D.row==='Gren'?'<b>Avvikelse på en viss gren?</b> Öppna grenen och skriv den där, så hamnar den ihop med grenen. Här skriver du avvikelser som gäller hela jobbet.':'Stöter du på något? Fota och beskriv. Den orange kameraknappen fungerar var du än är i formuläret.')+'</p><div id="obs"></div><div class="grid" style="gap:8px"><label class="add"><input type="file" accept="image/*" capture="environment" data-ph="_obs">'+I_CAM+'Fota</label><button class="add" id="obs-nf" style="background:none">'+I_PLUS+'Utan foto</button></div><label class="f" for="ek-note">Övrig kommentar</label><textarea id="ek-note" placeholder="Övrigt att notera …"></textarea></div>';
  const SK=D.head.filter(x=>x[0]==='sm'||x[0]==='sa');ek.sig=ek.sig||{};h+='<div class="card" id="sig-card"><div class="ch"><h3>Signering</h3></div>'+SK.map(x=>sigSlot(hl(D,x),ek.sig[x[0]],x[0])).join('')+'</div>';
  const F=$('#ek-form');F.innerHTML=h;fillHead();F.querySelectorAll('[data-sigimg]').forEach(im=>im.src=ek.sig[im.dataset.sigimg].src);
  $$('[data-grp=led] [data-k]').forEach(i=>i.value=ek.led[i.dataset.k]||'');
@@ -579,8 +585,8 @@ function drawEk(){const D=T();$('#ek-h').textContent='Egenkontroll '+D.name.toLo
  if(D.kind==='multi')drawUnits();fillItems();
  if(D.kind==='rows')drawRows();
  drawObs();$('#ek-note').value=ek.note||'';$('.custbar').hidden=D.kind==='rows';drawStatus();drawCust();prog()}
-function fillItems(){const F=$('#ek-form');items(ek.tpl).forEach(x=>{const s=ek.it[ik(x.n)]||{},c=F.querySelector('[data-c="'+x.n+'"]');c.checked=cust?(defs[ek.tpl]||[]).includes(x.n):!!s.d;const v=F.querySelector('[data-v="'+x.n+'"]');if(v)v.value=s.v||'';if(x.ph)drawPh(x.n)})}
-function drawUnits(){const D=T();let h='';for(let u=1;u<=ek.units;u++)h+='<button class="ut'+(u===cu?' on':'')+'" data-u="'+u+'">'+D.unit+' '+u+'</button>';if(ek.units<D.max)h+='<button class="ut add1" data-u="+">'+I_PLUS+'Lägg till</button>';$('#units').innerHTML=h;const o=$('#units .ut.on');if(o){const w=$('#units');w.scrollLeft=Math.max(0,o.offsetLeft-w.clientWidth/2+o.offsetWidth)}}
+function fillItems(){const F=$('#ek-form');const ud=$('#ek-ud');if(ud&&T().kind==='multi'){ek.ud=ek.ud||{};ud.value=ek.ud[cu]||ek.head.dat||'';$('#ek-udl').textContent='Datum för '+T().unit.toLowerCase()+' '+cu}items(ek.tpl).forEach(x=>{const s=ek.it[ik(x.n)]||{},c=F.querySelector('[data-c="'+x.n+'"]');c.checked=cust?(defs[ek.tpl]||[]).includes(x.n):!!s.d;const v=F.querySelector('[data-v="'+x.n+'"]');if(v)v.value=s.v||'';if(x.ph)drawPh(x.n)})}
+function drawUnits(){const D=T();let h='';const UD=ek.ud||{},sd=d=>d?(+d.slice(8,10))+'/'+(+d.slice(5,7)):'';for(let u=1;u<=ek.units;u++){const d=UD[u]||ek.head.dat;h+='<button class="ut'+(u===cu?' on':'')+'" data-u="'+u+'">'+D.unit+' '+u+(d?'<small class="utd">'+sd(d)+'</small>':'')+'</button>'}if(ek.units<D.max)h+='<button class="ut add1" data-u="+">'+I_PLUS+'Lägg till</button>';$('#units').innerHTML=h;const o=$('#units .ut.on');if(o){const w=$('#units');w.scrollLeft=Math.max(0,o.offsetLeft-w.clientWidth/2+o.offsetWidth)}}
 function drawFold(){const w=$('#ek-fold-w');if(!w)return;const pj=(ek.head.pn||'').trim();w.hidden=!pj;if(!pj)return;const T=fTree(pj);if(ek.folder&&!T.some(t=>t.f.id===ek.folder))ek.folder=null;
  $('#ek-fold').innerHTML='<option value="">'+esc(pj)+' (huvudmappen)</option>'+T.map(t=>'<option value="'+esc(t.f.id)+'">'+' '.repeat(t.d+1)+esc(t.f.name)+'</option>').join('')+'<option value="__new">+ Ny mapp …</option>';$('#ek-fold').value=ek.folder||''}
 function fillHead(){$$('[data-grp=head] [data-k]').forEach(i=>i.value=ek.head[i.dataset.k]||'');drawFold();const p=$('#ek-ppt');if(p)p.innerHTML=ek.head.pn?esc(ek.head.pn)+'<small>Byt projekt</small>':'Välj projekt<small>Fyller i all projektinfo</small>'}
@@ -638,6 +644,7 @@ async function runOcr(n,file){if(settings.ocr===false)return;const x=items(ek.tp
   if(sib)apply(sib,skey,ocrCands(text,ocrKind(sib)),false)}
  catch(e){if(ek===E&&ik(n)===key)ocrNote(n,navigator.onLine?'Kunde inte läsa av just nu – skriv in för hand.':'Avläsningen behöver internet första gången – skriv in för hand nu.')}}
 async function addPhoto(k,f){if(k!=='_obs')runOcr(k,f);try{const x=k==='_obs'?null:items(ek.tpl).find(y=>y.n===k);const p=await shrink(f,1400,'image/jpeg',stampTxt(ek.head.pn,ek.led&&ek.led.str,k==='_obs'?'Avvikelse':(T().kind==='multi'?T().unit+' '+cu+' · ':'')+((x&&x.d!=='')?x.n+' ':'')+(x?x.l:'')));if(k==='_obs'){ek.obs.push({ph:p,text:'',ref:'',fix:'',done:''});drawObs();const ts=$$('#obs textarea');ts[ts.length-1].focus();toast('Avvikelse tillagd – beskriv den')}else{const s=itm(k);s.ph=p;s.d=true;$('[data-c="'+k+'"]').checked=true;prog();drawPh(k)}}catch(_){toast('Kunde inte läsa bilden')}}
+$('#ek-form').addEventListener('input',e=>{if(e.target.id==='ek-ud'){ek.ud=ek.ud||{};ek.ud[cu]=e.target.value;drawUnits()}});
 $('#ek-form').addEventListener('change',e=>{if(e.target.id==='ek-fold'){if(e.target.value==='__new'){$('#ek-fold-new').hidden=false;$('#ek-fold').value=ek.folder||'';$('#ek-fold-n').focus()}else ek.folder=e.target.value||null;return}const t=e.target,k=t.dataset.ph;if(!k||t.type!=='file')return;const f=t.files[0];t.value='';if(f)addPhoto(k,f)});
 $('#fab-file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)addPhoto('_obs',f).then(()=>$('#obs-card').scrollIntoView({block:'start'}))});
 $('#ek-form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const D=T();
@@ -652,7 +659,7 @@ $('#ek-form').addEventListener('click',e=>{const b=e.target.closest('button');if
  else if(b.id==='obs-nf'){ek.obs.push({ph:null,text:'',ref:'',fix:'',done:''});drawObs();const ts=$$('#obs textarea');ts[ts.length-1].focus()}
  else if(b.dataset.li){const n=b.dataset.li,x=items(ek.tpl).find(y=>y.n===n);valuePicker(lkey(n),(x.d??x.n)+' '+x.l,v=>setVal(n,v))}
  else if(b.dataset.ll){const k=b.dataset.ll,l=D.led.find(y=>y[0]===k)[1];valuePicker('led:'+k,l,v=>{ek.led[k]=v;$('#f-'+k).value=v})}
- else if(b.dataset.u){if(b.dataset.u==='+'){ek.units++;cu=ek.units;(defs[ek.tpl]||[]).forEach(n=>{ek.it[cu+'|'+n]={d:true,v:'',ph:null}});toast(D.unit+' '+cu+' tillagd')}else cu=+b.dataset.u;drawUnits();fillItems();prog()}
+ else if(b.dataset.u){if(b.dataset.u==='+'){ek.units++;cu=ek.units;ek.ud=ek.ud||{};{const pd=ek.ud[cu-1]||ek.head.dat;if(pd)ek.ud[cu]=pd}(defs[ek.tpl]||[]).forEach(n=>{ek.it[cu+'|'+n]={d:true,v:'',ph:null}});toast(D.unit+' '+cu+' tillagd')}else cu=+b.dataset.u;drawUnits();fillItems();prog()}
  else if(b.dataset.row!=null)openRow(+b.dataset.row)
  else if(b.id==='row-add')openRow(-1)
  else if(b.id==='ek-pp')projectPicker(p=>{const dat=ek.head.dat;ek.head={pn:p.pn,pnr:p.pnr,adr:p.adr,tek:p.tek,sm:p.sm,sa:p.sa,dat:dat||today()};fillHead();prog();toast('Projektinfo ifylld')})});
@@ -660,12 +667,12 @@ $('#ek-form').addEventListener('click',e=>{const b=e.target.closest('button');if
 /* ---------- rader (Gren / Spray) ---------- */
 function rowTitle(r){const D=T();return D.row+' '+(r[D.rowKey]||'–')}
 function rowSub(r){const D=T();const g=[];if(D.row==='Gren')g.push(r.str,[r.lt,r.lm].filter(Boolean).join('/'),r.dim&&'Ø'+r.dim,r.fix,r.fod);else g.push(r.epa&&'Epoxi '+r.epa,r.anm);return g.filter(Boolean).join(' · ')}
-function drawRows(){const el=$('#rows');el.innerHTML=ek.rows.length?ek.rows.map((r,i)=>'<button class="rw" data-row="'+i+'"><span class="rn">'+esc(r[T().rowKey]||'?')+'</span><span><b>'+esc(rowTitle(r))+'</b><small>'+esc(rowSub(r)||'Tryck för att fylla i')+'</small></span><span class="st'+(r.dat?' ok':'')+'">'+(r.dat?'Utförd':'Pågår')+'</span></button>').join(''):'<div class="empty">Inga rader ännu.</div>';prog()}
+function drawRows(){const el=$('#rows');el.innerHTML=ek.rows.length?ek.rows.map((r,i)=>'<button class="rw" data-row="'+i+'"><span class="rn">'+esc(r[T().rowKey]||'?')+'</span><span><b>'+esc(rowTitle(r))+'</b><small>'+esc(rowSub(r)||'Tryck för att fylla i')+'</small>'+(r.anm||(r.ph||[]).some(p=>p.a)?'<span class="avt">Avvikelse</span>':'')+'</span><span class="st'+(r.dat?' ok':'')+'">'+(r.dat?'Utförd':'Pågår')+'</span></button>').join(''):'<div class="empty">Inga rader ännu.</div>';prog()}
 function openRow(i){const D=T();let r;
- if(i<0){const p=ek.rows[ek.rows.length-1]||{};r={};D.cols.forEach(c=>{if(!['nr','lgh','str','anm','dat','ren','kg','ks','ak'].includes(c.k)&&!(c.g&&['Kök','WC-ledning','TS-ledning','BR-ledning','BR'].includes(c.g)))r[c.k]=p[c.k]||''});const last=parseInt(p[D.rowKey]);r[D.rowKey]=isNaN(last)?String(ek.rows.length+1):String(last+1);r.ph=[]}
+ if(i<0){const p=ek.rows[ek.rows.length-1]||{};r={};D.cols.forEach(c=>{if(!['nr','lgh','str','anm','atg','dat','ren','kg','ks','ak'].includes(c.k)&&!(c.g&&['Kök','WC-ledning','TS-ledning','BR-ledning','BR'].includes(c.g)))r[c.k]=p[c.k]||''});const last=parseInt(p[D.rowKey]);r[D.rowKey]=isNaN(last)?String(ek.rows.length+1):String(last+1);r.ph=[]}
  else r=JSON.parse(JSON.stringify(ek.rows[i]));rowEdit={i,r};
  $('#rw-h').textContent=i<0?'Ny '+(D.row==='Gren'?'gren':'lägenhet'):rowTitle(r);
- let h='',g=null;D.cols.forEach(c=>{if(c.g!==g){if(g)h+='</div></div>';g=c.g;if(g)h+='<div class="rg"><div class="gh">'+esc(g)+'</div><div class="grid3">'}
+ let h='',g=null;D.cols.forEach(c=>{if(c.avv)return;if(c.g!==g){if(g)h+='</div></div>';g=c.g;if(g)h+='<div class="rg"><div class="gh">'+esc(g)+'</div><div class="grid3">'}
   const id='rw-'+c.k;let inp;
   if(c.t==='sel')inp='<select id="'+id+'" data-rk="'+c.k+'">'+c.o.map(o=>'<option'+(o===''?' value=""':'')+'>'+esc(o)+'</option>').join('')+'</select>';
   else if(c.t==='area')inp='<textarea id="'+id+'" data-rk="'+c.k+'"></textarea>';
@@ -673,12 +680,14 @@ function openRow(i){const D=T();let r;
   h+='<div class="'+(g?'':'rf ')+(c.t==='area'?'w':'')+'"><label class="f" for="'+id+'">'+esc(c.l)+'</label>'+inp+'</div>'});
  if(g)h+='</div></div>';
  h+='<div class="rf"><label class="f">Foton</label><div class="pt" id="rw-ph" style="margin-left:0"></div><label class="add"><input type="file" accept="image/*" capture="environment" id="rw-file">'+I_CAM+'Ta foto</label></div>';
+ if(D.cols.some(c=>c.avv))h+='<div class="avb"><div class="avh">Avvikelse på '+(D.row==='Gren'?'denna gren':'denna rad')+'</div><label class="f" for="rw-anm">Vad såg du?</label><textarea id="rw-anm" data-rk="anm" placeholder="Beskriv avvikelsen – lämna tomt om allt är ok"></textarea><label class="f" for="rw-atg">Åtgärd / förslag</label><input id="rw-atg" data-rk="atg" autocomplete="off"><div class="pt" id="rw-aph" style="margin:8px 0 0"></div><label class="add"><input type="file" accept="image/*" capture="environment" id="rw-afile">'+I_CAM+'Fota avvikelsen</label></div>';
  if(D.legend)h+='<details class="leg"><summary>Förklaring av koder</summary>'+D.legend.map(l=>'<p>'+esc(l)+'</p>').join('')+'</details>';
  $('#rw-form').innerHTML=h;D.cols.forEach(c=>{const el=$('#rw-'+c.k);if(el)el.value=r[c.k]||''});drawRowPh();
  $('#rw-del').hidden=i<0;$('#rw-del').textContent='Ta bort';delete $('#rw-del').dataset.sure;$('#rw').classList.add('on');$('#rw>div').scrollTop=0}
-function drawRowPh(){const P=rowEdit.r.ph||[],el=$('#rw-ph');el.innerHTML=P.map((p,i)=>thumb('r|'+i)).join('');el.querySelectorAll('img').forEach((im,i)=>im.src=P[i].src)}
+function drawRowPh(){const P=rowEdit.r.ph||[];[['#rw-ph',0],['#rw-aph',1]].forEach(([s,a])=>{const el=$(s);if(!el)return;const I=P.map((p,i)=>[p,i]).filter(([p])=>!!p.a===!!a);el.innerHTML=I.map(([p,i])=>thumb('r|'+i)).join('');el.querySelectorAll('img').forEach((im,j)=>im.src=I[j][0].src)})}
 $('#rw-form').addEventListener('input',e=>{const k=e.target.dataset.rk;if(k)rowEdit.r[k]=e.target.value});
 $('#rw-form').addEventListener('change',async e=>{if(e.target.id!=='rw-file')return;const f=e.target.files[0];e.target.value='';if(!f)return;try{(rowEdit.r.ph||(rowEdit.r.ph=[])).push(await shrink(f,1400,'image/jpeg',stampTxt(ek.head.pn,T().row+' '+(rowEdit.r[T().rowKey]||''))));drawRowPh()}catch(_){toast('Kunde inte läsa bilden')}});
+$('#rw').addEventListener('change',async e=>{if(e.target.id!=='rw-afile')return;const f=e.target.files[0];e.target.value='';if(!f)return;try{const p=await shrink(f,1400,'image/jpeg',stampTxt(ek.head.pn,T().row+' '+(rowEdit.r[T().rowKey]||'')+' · Avvikelse'));p.a=1;(rowEdit.r.ph||(rowEdit.r.ph=[])).push(p);drawRowPh();toast('Foto på avvikelsen tillagt')}catch(_){toast('Kunde inte läsa bilden')}});
 $('#rw-form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();
  if(b.dataset.rm){rowEdit.r.ph.splice(+b.dataset.rm.split('|')[1],1);drawRowPh()}
  if(b.dataset.rl){const k=b.dataset.rl,c=T().cols.find(x=>x.k===k);valuePicker(ek.tpl+':r:'+k,(c.g?c.g+' – ':'')+c.l,v=>{rowEdit.r[k]=v;$('#rw-'+k).value=v})}});
@@ -1028,12 +1037,12 @@ function pdfEk(r,base){const D=TPL[r.tpl],H=r.head,Ld=r.led||{},land=D.kind==='r
  P.box(D.head.map(x=>[hl(D,x),H[x[0]],x[2]?2:1]),land?5:3);
  if(D.led)P.box(D.led.map(([k,l])=>[l,k==='len'&&Ld[k]?Ld[k]+' m':Ld[k]]),5);
  if(D.kind==='check')D.sec.forEach(s=>{P.section(s.t);s.i.forEach(x=>{if(x.h){P.group(x.h);return}const it=r.it[x.n]||{};P.row(x.d??x.n,x.l,it.v?(it.v+(x.u?' '+x.u:'')):'',!!it.d,!!it.ph)});P.y+=6});
- if(D.kind==='multi'){const AU=[...Array(r.units)].map((_,i)=>i+1);for(let c0=0;c0<AU.length;c0+=3){const U=AU.slice(c0,c0+3);if(AU.length>3)P.h2(D.unit+' '+U[0]+(U.length>1?'–'+U[U.length-1]:'')+' av '+AU.length);const cols=[{l:'Nr',w:8},{l:'Kontrollpunkt',w:44,left:1}].concat(U.map(u=>({l:D.unit+' '+u,w:24})));const rows=[];
+ if(D.kind==='multi'){const AU=[...Array(r.units)].map((_,i)=>i+1);for(let c0=0;c0<AU.length;c0+=3){const U=AU.slice(c0,c0+3);if(AU.length>3)P.h2(D.unit+' '+U[0]+(U.length>1?'–'+U[U.length-1]:'')+' av '+AU.length);const cols=[{l:'Nr',w:8},{l:'Kontrollpunkt',w:44,left:1}].concat(U.map(u=>({l:D.unit+' '+u,w:24})));const rows=[];rows.push(['','Datum'].concat(U.map(u=>(r.ud||{})[u]||r.head.dat||'')));
   D.sec.forEach(s=>{rows.push({sec:s.t});s.i.forEach(x=>{if(x.h)return;rows.push([x.d??x.n,x.l+(x.u?' ('+x.u+')':'')].concat(U.map(u=>{const it=r.it[u+'|'+x.n]||{};return it.v?it.v+(it.ph?' *':''):!!it.d})))})});P.table(cols,rows,8.5)}P.legend(['Grön bock = utförd. * = foto finns i fotodokumentationen.'])}
  if(D.kind==='rows'){if(D.sec)D.sec.forEach(s=>{P.h2(s.t);const G=[];let g=null;s.i.forEach(x=>{if(x.h){g={h:x.h,c:[]};G.push(g)}else g.c.push(x)});P.table([{l:'',w:16,left:1},{l:'Typ',w:30},{l:'Bäst före',w:20},{l:'Batch nr',w:24}],G.map(g=>[g.h].concat(g.c.map(x=>{const it=r.it[x.n]||{};return (it.v||'')+(it.ph?' *':'')}))),8.5)});
   P.h2(D.row==='Gren'?'Grenar':'Lägenheter');const cols=D.cols.filter(c=>c.pdf!==0&&c.k!=='lm').map(c=>c.k==='lt'?{...c,l:'Typ',g:'Ledning'}:c);
   P.table(cols,r.rows.map(w=>cols.map(c=>c.k==='lt'?[w.lt,w.lm].filter(Boolean).join('/'):c.k==='dat'&&w.dat?w.dat.slice(2):w[c.k]||'')),7);
-  if(D.cols.some(c=>c.k==='anm')){const A=r.rows.filter(w=>w.anm);if(A.length){P.h2('Anmärkningar');P.table([{l:D.row,w:10},{l:'Anmärkning',w:90,left:1}],A.map(w=>[w[D.rowKey]||'',w.anm]),8.5)}}
+  if(D.cols.some(c=>c.k==='anm')){const A=r.rows.filter(w=>w.anm);if(A.length){if(D.cols.some(c=>c.k==='atg')){P.h2('Avvikelser per '+D.row.toLowerCase());P.table([{l:D.row,w:10},{l:'Stam',w:10},{l:'Avvikelse',w:45,left:1},{l:'Åtgärd / förslag',w:35,left:1}],A.map(w=>[w[D.rowKey]||'',w.str||'',w.anm,w.atg||'']),8.5)}else{P.h2('Anmärkningar');P.table([{l:D.row,w:10},{l:'Anmärkning',w:90,left:1}],A.map(w=>[w[D.rowKey]||'',w.anm]),8.5)}}}
   if(D.legend)P.legend(D.legend)}
  (D.texts||[]).forEach(([k,l])=>P.para(r.tx&&r.tx[k],l));
  if((r.mix||[]).length){P.h2('Blandningsunderlag');P.table([{l:'Foder',w:24,left:1},{l:'Dimension',w:13},{l:'Mängd',w:9},{l:'Totalt kg',w:10},{l:'Bas kg',w:9},{l:'Härdare kg',w:11},{l:'Valsmått',w:12},{l:'Epoxi',w:22,left:1}],r.mix.map(m=>[m.name,m.dn,fnum(m.qty,m.qty%1?1:0)+' '+(m.unit==='m'?'m':'st'),fnum(m.tot),fnum(m.b),fnum(m.h),m.roll?fnum(m.roll,1)+' mm':'-',m.res+' ('+m.ratio+')']),8);P.legend(['Uträknat i appen: åtgång per '+'meter/styck × mängd'+' + ev. spilltillägg, fördelat enligt blandningsförhållandet (vikt).'])}
@@ -1043,7 +1052,7 @@ function pdfEk(r,base){const D=TPL[r.tpl],H=r.head,Ld=r.led||{},land=D.kind==='r
  P.signs(D.head.filter(x=>x[0]==='sm'||x[0]==='sa').map(x=>[hl(D,x),H[x[0]],r.sig&&r.sig[x[0]]]).concat([['Datum',H.dat]]));
  let ph=[];if(D.kind==='multi'){for(let u=1;u<=r.units;u++)I.forEach(x=>{const it=r.it[u+'|'+x.n];if(it&&it.ph)ph.push([D.unit+' '+u+' · '+(x.d||x.n)+' '+x.l,it.v||'',it.ph])})}
  else I.forEach(x=>{const it=r.it[x.n];if(it&&it.ph){const g=grpOf(r.tpl,x.n);ph.push([(x.d===''?(g?g+' · ':''):x.n+'  ')+x.l,it.v||'',it.ph])}});
- if(D.kind==='rows'){r.rows.forEach(w=>(w.ph||[]).forEach((p,i)=>ph.push([D.row+' '+(w[D.rowKey]||''),w.str||w.anm||'',p])))}
+ if(D.kind==='rows'){r.rows.forEach(w=>(w.ph||[]).forEach((p,i)=>ph.push([D.row+' '+(w[D.rowKey]||'')+(p.a?' · Avvikelse':''),p.a?(w.anm||''):(w.str||w.anm||''),p])))}
  r.obs.forEach((o,i)=>{if(o.ph)ph.push(['Avvikelse '+(i+1)+(o.ref?' · '+o.ref:''),o.text||'',o.ph])});
  P.photos(ph);return P.finish()}
 function pdfAta(r,base){const P=Doc('ÄTA-arbete','ÄTA · '+[r.proj,r.title,r.date].filter(Boolean).join(' · '),false,base);
