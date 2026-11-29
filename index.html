@@ -155,6 +155,10 @@ body.cust .stbar,body.cust #mix-card{display:none}
 #g-chips button.gc small{font-weight:500;color:var(--mute);margin-left:4px}
 .pknew{margin-top:8px;padding:12px;border-radius:14px;background:var(--soft)}
 .seg button{white-space:nowrap}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 10px;font-size:17px;color:var(--mute)}
+.crumbs button{border:0;background:none;color:var(--acc);font-weight:700;font-size:17px;padding:6px 2px;cursor:pointer;min-height:40px}
+.crumbs b{color:var(--ink);font-size:17px}
+.it.fold .im{background:var(--soft)}
 .empty{color:var(--mute);text-align:center;padding:22px 8px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -187,7 +191,7 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
 .tile b{font-size:16px;line-height:1.2}.tile small{font-size:12px;color:var(--mute);line-height:1.25}
 .tile.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}.tile.on svg,.tile.on small{color:var(--accInk)}
 .tile .dot{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
-.units{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;position:sticky;top:6px;z-index:3;box-shadow:var(--sh)}
+.units{display:flex;gap:8px;overflow-x:auto;scroll-behavior:smooth;margin:0 0 12px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;position:sticky;top:6px;z-index:3;box-shadow:var(--sh)}
 .ut{flex:1;min-height:46px;border:0;border-radius:12px;background:none;font-weight:700;cursor:pointer;color:var(--mute);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 10px}
 .ut.on{background:var(--acc);color:var(--accInk)}.ut svg{width:16px;height:16px}.ut.add1{flex:0 0 auto;color:var(--acc)}
 .rw{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;cursor:pointer;min-height:60px}
@@ -270,6 +274,7 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
       <div class="w mOnly"><label class="f" for="mx-dn">Dimension</label><select id="mx-dn"></select></div>
       <div class="w" id="mx-gren" hidden>
         <div class="gsel"><div><label class="f" for="g-a">Huvudrör</label><select id="g-a"></select></div><div><label class="f" for="g-b">Gren</label><select id="g-b"></select></div><div><label class="f" for="g-c">Vinkel</label><select id="g-c"></select></div></div>
+        <div class="grid" style="gap:0 8px"><div><label class="f" for="g-fix">Fixtur</label><div class="vr" style="margin:0;grid-template-columns:minmax(0,1fr) auto"><input id="g-fix" autocomplete="off" placeholder="Välj eller skriv"><button class="ib" data-gl="fix" aria-label="Välj fixtur"></button></div></div><div><label class="f" for="g-fod">Foder</label><div class="vr" style="margin:0;grid-template-columns:minmax(0,1fr) auto"><input id="g-fod" autocomplete="off" placeholder="Välj eller skriv"><button class="ib" data-gl="fod" aria-label="Välj foder"></button></div></div></div>
         <div class="gkey" id="g-key"></div>
         <label class="f" for="g-kg">Åtgång för hela grenen (kg)</label>
         <input id="g-kg" inputmode="decimal" placeholder="t.ex. 0,9" autocomplete="off">
@@ -336,7 +341,7 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
   <div class="seg"><button class="on" data-f="dir">Projekt</button><button data-f="all">Alla</button><button data-f="ek">Kontroller</button><button data-f="ata">ÄTA</button></div>
   <div id="dirbar"></div>
   <div class="card list" id="list"></div>
-  <div class="bar" id="selbar" hidden><button class="btn" id="sel-pdf">PDF</button><button class="btn pri" id="sel-send">Skicka valda</button></div>
+  <div class="bar" id="selbar" hidden style="grid-template-columns:auto auto minmax(0,1fr)"><button class="btn" id="sel-mv">Flytta</button><button class="btn" id="sel-pdf">PDF</button><button class="btn pri" id="sel-send">Skicka valda</button></div>
   <p class="note" id="storeNote">Sparas i appen på den här telefonen. Spara som PDF för att ha en kopia i Filer.</p>
 </section>
 
@@ -437,7 +442,7 @@ const TPL={
    {h:'10 Härdning, avkylning'},{n:'10A',l:'Tryck',v:1,u:'bar',num:1},{n:'10B',l:'Tid',v:1}]},
   {t:'Efterarbete',i:[{n:'11',l:'Grenrör öppnas/fräsning',v:1,u:'st',num:1},{n:'12',l:'Grenrör pluggas',v:1,u:'st',num:1},{n:'13',l:'Återmontering'}]},
   {t:'Avslut',i:[{n:'14',l:'Avstädning'},{n:'15',l:'Efterkontroll/datum',v:1}]}]},
- packare:{name:'Packare',desc:'Punktreparation, upp till 3 packare',kind:'multi',max:3,unit:'Packare',
+ packare:{name:'Packare',desc:'Punktreparation, en eller flera packare',kind:'multi',max:30,unit:'Packare',
   head:[['pn'],['pnr'],['adr',0,'w'],['dat'],['tek'],['sm'],['sa']],
   led:[['typ','Typ av ledning','sel',TYP],['prod','Produkt','sel',['','EasyPur','RSMaxPatch']]],
   sec:[
@@ -459,7 +464,7 @@ const TPL={
    {h:'Härdare 1'},{n:'H1T',d:'',l:'Typ',v:1,def:'houseliner hardener'},{n:'H1D',d:'',l:'Bäst före',v:1,ph:1,p:'ÅÅMMDD'},{n:'H1B',d:'',l:'Batchnr',v:1,ph:1},
    {h:'Härdare 2'},{n:'H2T',d:'',l:'Typ',v:1},{n:'H2D',d:'',l:'Bäst före',v:1,ph:1,p:'ÅÅMMDD'},{n:'H2B',d:'',l:'Batchnr',v:1,ph:1}]}],
   cols:[{k:'nr',l:'Gren nr',w:9},{k:'str',l:'Sträcka/ våning',w:15,list:1},{k:'lt',l:'Ledning',g:'Ledning typ',t:'sel',o:['','S','D','Ö'],w:8},{k:'lm',l:'Material',g:'Ledning typ',t:'sel',o:['','GJ','P','B','K'],w:8},
-   {k:'ren',l:'Rensning',t:'sel',o:KX,w:9},{k:'dim',l:'Dim. grenledn.',w:10,list:1},{k:'fix',l:'Fixtur',w:10,list:1},{k:'ep',l:'Epoxi nr',t:'sel',o:['','1','2'],w:7},{k:'ha',l:'Härdar nr',t:'sel',o:['','1','2'],w:7},
+   {k:'ren',l:'Rensning',t:'sel',o:KX,w:9},{k:'dim',l:'Dim. grenledn.',w:10,list:1},{k:'fix',l:'Fixtur',w:10,list:1},{k:'fod',l:'Foder',w:11,list:1},{k:'ep',l:'Epoxi nr',t:'sel',o:['','1','2'],w:7},{k:'ha',l:'Härdar nr',t:'sel',o:['','1','2'],w:7},
    {k:'imp',l:'Impreg kg/m',w:9,num:1,list:1},{k:'mb',l:'Bar',g:'Montagetryck',w:7,num:1,list:1},{k:'mt',l:'Tid',g:'Montagetryck',w:8,list:1},{k:'ht',l:'Tid',g:'Härdning värme',w:9,list:1},
    {k:'at',l:'Temp',g:'Avkylning',w:7,num:1,list:1},{k:'ati',l:'Tid',g:'Avkylning',w:7,list:1},{k:'kg',l:'Fr. gren',g:'Kontroll film',t:'sel',o:KX,w:8},{k:'ks',l:'Fr. stam',g:'Kontroll film',t:'sel',o:KX,w:8},
    {k:'ak',l:'Återmont. kontroll',t:'sel',o:KX,w:9},{k:'dat',l:'Utfört datum',t:'date',w:14},{k:'sign',l:'Sign',w:8,list:1}],
@@ -495,7 +500,7 @@ const T=()=>TPL[ek.tpl];
 function grpOf(t,n){let g='';for(const s of TPL[t].sec||[])for(const x of s.i){if(x.h)g=x.h;else if(x.n===n)return g}return ''}
 const items=t=>(TPL[t].sec||[]).flatMap(s=>s.i.filter(x=>x.n));
 const hl=(t,h)=>h[1]||HF[h[0]];
-let recs=[],settings={name:'',co:'LMK Relining',logo:null,rc:[{n:'',e:''},{n:'',e:''},{n:'',e:''}]},lists={},projects=[],defs={},cust=false,drafts={};
+let recs=[],settings={name:'',co:'LMK Relining',logo:null,rc:[{n:'',e:''},{n:'',e:''},{n:'',e:''}]},lists={},projects=[],defs={},cust=false,drafts={},folders=[],openFolder=null,sendLabel=null,foldForm=null;
 let ek,ata={id:null,ph:[]},filter='dir',sendIds=[],openDir=null,sel=new Set(),dirs=[],toastT,pjEdit=null,cu=1,rowEdit=null;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const logo=()=>settings.logo||LOGO;
@@ -515,7 +520,7 @@ const thumb=key=>'<span class="ph"><img alt="Foto"><button data-rm="'+esc(key)+'
 /* ---------- rullista (bottenark) ---------- */
 let PK=null;
 function openPicker(o){PK=o;$('#pk-h').textContent=o.title;$('#pk-add').hidden=!o.add;$('#pk-in').value='';drawPicker();$('#pk').classList.add('on')}
-function drawPicker(){const L=PK.items();$('#pk-list').innerHTML=L.length?L.map((x,i)=>'<div class="pr"><button class="pv" data-i="'+i+'">'+esc(x.label)+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'</button><button class="px" data-x="'+i+'" aria-label="Radera '+esc(x.label)+'">'+I_BIN+'</button></div>').join(''):'<div class="empty">'+esc(PK.empty||'Inget sparat ännu.')+'</div>'}
+function drawPicker(){const L=PK.items();$('#pk-list').innerHTML=L.length?L.map((x,i)=>'<div class="pr"><button class="pv" data-i="'+i+'">'+esc(x.label)+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'</button>'+(PK.del?'<button class="px" data-x="'+i+'" aria-label="Radera '+esc(x.label)+'">'+I_BIN+'</button>':'')+'</div>').join(''):'<div class="empty">'+esc(PK.empty||'Inget sparat ännu.')+'</div>'}
 $('#pk-list').addEventListener('click',e=>{const p=e.target.closest('.pv'),x=e.target.closest('.px');
  if(p){PK.pick(+p.dataset.i);$('#pk').classList.remove('on')}
  if(x){if(x.classList.contains('sure')){PK.del(+x.dataset.x);drawPicker()}else{$$('.px.sure').forEach(b=>{b.classList.remove('sure');b.innerHTML=I_BIN});x.classList.add('sure');x.textContent='Radera';setTimeout(()=>{if(x.isConnected&&x.classList.contains('sure')){x.classList.remove('sure');x.innerHTML=I_BIN}},3000)}}});
@@ -545,7 +550,7 @@ function field(id,label,type,opts,cls,grp){const i='f-'+id;let inp;
  return '<div'+(cls?' class="'+cls+'"':'')+'><label class="f" for="'+i+'">'+esc(label)+'</label>'+inp+'</div>'}
 function itemHtml(x){const pin=(defs[ek.tpl]||[]).includes(x.n);return '<div class="ci"><label class="ck"><input type="checkbox" class="c" data-c="'+x.n+'"><span class="nr">'+esc(x.d??x.n)+'</span><span class="lbl">'+esc(x.l)+(x.u?' <span class="u">('+esc(x.u)+')</span>':'')+(pin?'<span class="pin">'+I_PIN+'Alltid</span>':'')+'</span></label>'+(x.v?'<div class="vr"'+(x.ph?'':' style="grid-template-columns:minmax(0,1fr) auto"')+'><input data-v="'+x.n+'" aria-label="'+esc(x.l)+'" placeholder="'+esc(x.p||'Skriv eller välj ur listan')+'"'+(x.num?' inputmode="decimal"':'')+' autocomplete="off"><button class="ib" data-li="'+x.n+'" aria-label="Välj sparat värde för '+esc(x.l)+'">'+I_LIST+'</button>'+(x.ph?'<label class="ib cam" aria-label="Fota '+esc(x.l)+'">'+I_CAM+'<input type="file" accept="image/*" capture="environment" data-ph="'+x.n+'"></label>':'')+'</div>':'')+(x.ph?'<div class="ocr" id="ocr-'+x.n+'" hidden></div><div class="pt" id="pt-'+x.n+'"></div>':'')+'</div>'}
 function drawEk(){const D=T();$('#ek-h').textContent='Egenkontroll '+D.name.toLowerCase();drawTpl();
- let h='<div class="card" data-grp="head"><div class="ch"><h3>Projekt</h3></div><button class="pick" id="ek-pp">'+I_PROJ+'<span id="ek-ppt"></span>'+I_LIST+'</button><div class="grid">'+D.head.map(x=>field(x[0],hl(D,x),x[0]==='dat'?'date':'',null,x[2]?'w':'')).join('')+'</div></div>';
+ let h='<div class="card" data-grp="head"><div class="ch"><h3>Projekt</h3></div><button class="pick" id="ek-pp">'+I_PROJ+'<span id="ek-ppt"></span>'+I_LIST+'</button><div class="grid">'+D.head.map(x=>field(x[0],hl(D,x),x[0]==='dat'?'date':'',null,x[2]?'w':'')).join('')+'</div><div id="ek-fold-w"><label class="f" for="ek-fold">Spara i mapp</label><select id="ek-fold"></select><div id="ek-fold-new" class="pknew" hidden><label class="f" for="ek-fold-n">Namn på ny mapp</label><input id="ek-fold-n" autocomplete="off" placeholder="t.ex. Stammar"><div class="grid" style="gap:8px;margin-top:8px"><button class="btn" id="ek-fold-x">Avbryt</button><button class="btn pri" id="ek-fold-ok">Skapa</button></div></div></div></div>';
  if(D.led)h+='<div class="card" data-grp="led"><div class="ch"><h3>'+(D.kind==='multi'?'Ledning &amp; produkt':'Ledning')+'</h3></div><div class="grid">'+D.led.map(([k,l,t,o])=>field(k,l,t,o)).join('')+'</div></div>';
  if(D.kind==='multi')h+='<div class="units" id="units"></div>';
  h+=(D.sec||[]).map((s,si)=>'<div class="card"><div class="ch"><h3>'+esc(s.t)+'</h3><span class="cnt" id="cnt'+si+'"></span></div>'+s.i.map(x=>x.h?'<div class="gh">'+esc(x.h)+'</div>':itemHtml(x)).join('')+'</div>').join('');
@@ -561,8 +566,10 @@ function drawEk(){const D=T();$('#ek-h').textContent='Egenkontroll '+D.name.toLo
  if(D.kind==='rows')drawRows();
  drawObs();$('#ek-note').value=ek.note||'';$('.custbar').hidden=D.kind==='rows';drawStatus();drawCust();prog()}
 function fillItems(){const F=$('#ek-form');items(ek.tpl).forEach(x=>{const s=ek.it[ik(x.n)]||{},c=F.querySelector('[data-c="'+x.n+'"]');c.checked=cust?(defs[ek.tpl]||[]).includes(x.n):!!s.d;const v=F.querySelector('[data-v="'+x.n+'"]');if(v)v.value=s.v||'';if(x.ph)drawPh(x.n)})}
-function drawUnits(){const D=T();let h='';for(let u=1;u<=ek.units;u++)h+='<button class="ut'+(u===cu?' on':'')+'" data-u="'+u+'">'+D.unit+' '+u+'</button>';if(ek.units<D.max)h+='<button class="ut add1" data-u="+">'+I_PLUS+'Lägg till</button>';$('#units').innerHTML=h}
-function fillHead(){$$('[data-grp=head] [data-k]').forEach(i=>i.value=ek.head[i.dataset.k]||'');const p=$('#ek-ppt');if(p)p.innerHTML=ek.head.pn?esc(ek.head.pn)+'<small>Byt projekt</small>':'Välj projekt<small>Fyller i all projektinfo</small>'}
+function drawUnits(){const D=T();let h='';for(let u=1;u<=ek.units;u++)h+='<button class="ut'+(u===cu?' on':'')+'" data-u="'+u+'">'+D.unit+' '+u+'</button>';if(ek.units<D.max)h+='<button class="ut add1" data-u="+">'+I_PLUS+'Lägg till</button>';$('#units').innerHTML=h;const o=$('#units .ut.on');if(o){const w=$('#units');w.scrollLeft=Math.max(0,o.offsetLeft-w.clientWidth/2+o.offsetWidth)}}
+function drawFold(){const w=$('#ek-fold-w');if(!w)return;const pj=(ek.head.pn||'').trim();w.hidden=!pj;if(!pj)return;const T=fTree(pj);if(ek.folder&&!T.some(t=>t.f.id===ek.folder))ek.folder=null;
+ $('#ek-fold').innerHTML='<option value="">'+esc(pj)+' (huvudmappen)</option>'+T.map(t=>'<option value="'+esc(t.f.id)+'">'+' '.repeat(t.d+1)+esc(t.f.name)+'</option>').join('')+'<option value="__new">+ Ny mapp …</option>';$('#ek-fold').value=ek.folder||''}
+function fillHead(){$$('[data-grp=head] [data-k]').forEach(i=>i.value=ek.head[i.dataset.k]||'');drawFold();const p=$('#ek-ppt');if(p)p.innerHTML=ek.head.pn?esc(ek.head.pn)+'<small>Byt projekt</small>':'Välj projekt<small>Fyller i all projektinfo</small>'}
 function drawPh(n){const el=$('#pt-'+n);if(!el)return;const p=ek.it[ik(n)]&&ek.it[ik(n)].ph;el.innerHTML=p?thumb(n):'';if(p)el.querySelector('img').src=p.src}
 function drawObs(){const el=$('#obs'),D=T();el.innerHTML=ek.obs.map((o,i)=>'<div class="ob">'+(o.ph?thumb('_obs|'+i):'<span class="ph noph">Inget foto</span>')+'<div><div class="grid" style="gap:0 8px"><div><label class="f" for="ob-r'+i+'">'+(D.kind==='rows'?D.row+' nr':D.kind==='multi'?D.unit:'Plats/ref')+'</label><input id="ob-r'+i+'" data-ob="'+i+'" data-of="ref" autocomplete="off"></div><div><label class="f" for="ob-d'+i+'">Åtgärdad</label><input id="ob-d'+i+'" data-ob="'+i+'" data-of="done" placeholder="Datum/hur" autocomplete="off"></div></div><label class="f" for="ob-t'+i+'">Avvikelse</label><textarea id="ob-t'+i+'" data-ob="'+i+'" data-of="text" placeholder="Vad såg du?"></textarea><label class="f" for="ob-f'+i+'">Åtgärdsförslag</label><input id="ob-f'+i+'" data-ob="'+i+'" data-of="fix" autocomplete="off"><button class="btn sm" data-obdel="'+i+'" style="margin-top:8px">Ta bort avvikelse</button></div></div>').join('');
  ek.obs.forEach((o,i)=>{if(o.ph)el.querySelector('#obs .ob:nth-child('+(i+1)+') img').src=o.ph.src;['ref','done','text','fix'].forEach(f=>el.querySelector('[data-ob="'+i+'"][data-of="'+f+'"]').value=o[f]||'')});
@@ -575,7 +582,7 @@ function prog(){const D=T();let d,n,lab;
 const itm=n=>ek.it[ik(n)]||(ek.it[ik(n)]={d:false,v:'',ph:null});
 function setVal(n,val){const s=itm(n);s.v=val;const i=$('[data-v="'+n+'"]');if(i)i.value=val;if(val&&!s.d){s.d=true;$('[data-c="'+n+'"]').checked=true}prog()}
 $('#ek-form').addEventListener('input',e=>{const t=e.target,d=t.dataset;
- if(d.k){(t.closest('[data-grp]').dataset.grp==='head'?ek.head:ek.led)[d.k]=t.value;if(d.k==='pn')prog()}
+ if(d.k){(t.closest('[data-grp]').dataset.grp==='head'?ek.head:ek.led)[d.k]=t.value;if(d.k==='pn'){prog();drawFold()}}
  else if(d.v){setVal(d.v,t.value)}
  else if(d.c){if(cust){const L=defs[ek.tpl]||(defs[ek.tpl]=[]),i=L.indexOf(d.c);if(t.checked&&i<0)L.push(d.c);if(!t.checked&&i>=0)L.splice(i,1);put({id:'_defs',v:defs});const s=itm(d.c);if(t.checked)s.d=true;else if(!s.v&&!s.ph)s.d=false;drawCust()}else{itm(d.c).d=t.checked;prog()}}
  else if(d.ob){ek.obs[+d.ob][d.of]=t.value}
@@ -617,7 +624,7 @@ async function runOcr(n,file){if(settings.ocr===false)return;const x=items(ek.tp
   if(sib)apply(sib,skey,ocrCands(text,ocrKind(sib)),false)}
  catch(e){if(ek===E&&ik(n)===key)ocrNote(n,navigator.onLine?'Kunde inte läsa av just nu – skriv in för hand.':'Avläsningen behöver internet första gången – skriv in för hand nu.')}}
 async function addPhoto(k,f){if(k!=='_obs')runOcr(k,f);try{const x=k==='_obs'?null:items(ek.tpl).find(y=>y.n===k);const p=await shrink(f,1400,'image/jpeg',stampTxt(ek.head.pn,ek.led&&ek.led.str,k==='_obs'?'Avvikelse':(T().kind==='multi'?T().unit+' '+cu+' · ':'')+((x&&x.d!=='')?x.n+' ':'')+(x?x.l:'')));if(k==='_obs'){ek.obs.push({ph:p,text:'',ref:'',fix:'',done:''});drawObs();const ts=$$('#obs textarea');ts[ts.length-1].focus();toast('Avvikelse tillagd – beskriv den')}else{const s=itm(k);s.ph=p;s.d=true;$('[data-c="'+k+'"]').checked=true;prog();drawPh(k)}}catch(_){toast('Kunde inte läsa bilden')}}
-$('#ek-form').addEventListener('change',e=>{const t=e.target,k=t.dataset.ph;if(!k||t.type!=='file')return;const f=t.files[0];t.value='';if(f)addPhoto(k,f)});
+$('#ek-form').addEventListener('change',e=>{if(e.target.id==='ek-fold'){if(e.target.value==='__new'){$('#ek-fold-new').hidden=false;$('#ek-fold').value=ek.folder||'';$('#ek-fold-n').focus()}else ek.folder=e.target.value||null;return}const t=e.target,k=t.dataset.ph;if(!k||t.type!=='file')return;const f=t.files[0];t.value='';if(f)addPhoto(k,f)});
 $('#fab-file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)addPhoto('_obs',f).then(()=>$('#obs-card').scrollIntoView({block:'start'}))});
 $('#ek-form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const D=T();
  if(b.dataset.rm){const[k,i]=b.dataset.rm.split('|');if(k==='_obs'){ek.obs[+i].ph=null;drawObs()}else{itm(k).ph=null;drawPh(k)}}
@@ -626,6 +633,8 @@ $('#ek-form').addEventListener('click',e=>{const b=e.target.closest('button');if
  else if(b.dataset.mixdel!=null){if(b.dataset.sure){ek.mix.splice(+b.dataset.mixdel,1);drawEk();const c=$('#mix-card');if(c&&!c.hidden)c.scrollIntoView({block:'center'})}else{b.dataset.sure=1;b.textContent='Ta bort?'}}
  else if(b.dataset.sig){const k=b.dataset.sig,x=T().head.find(y=>y[0]===k);openSig(hl(T(),x),s=>{ek.sig[k]=s;drawEk();$('#sig-card').scrollIntoView({block:'center'})})}
  else if(b.dataset.sigdel){delete ek.sig[b.dataset.sigdel];drawEk();$('#sig-card').scrollIntoView({block:'center'})}
+ else if(b.id==='ek-fold-x'){$('#ek-fold-new').hidden=true}
+ else if(b.id==='ek-fold-ok'){const n=$('#ek-fold-n').value.trim(),pj=(ek.head.pn||'').trim();if(!n||!pj)return;const par=ek.folder||null;let f=fKids(pj,par).find(x=>x.name.toLowerCase()===n.toLowerCase());if(!f){f={id:'f'+Date.now(),pj,parent:par,name:n};folders.push(f);saveFolders()}ek.folder=f.id;$('#ek-fold-new').hidden=true;drawFold();toast('Sparas i '+fPath(f.id).map(x=>x.name).join(' › '))}
  else if(b.id==='obs-nf'){ek.obs.push({ph:null,text:'',ref:'',fix:'',done:''});drawObs();const ts=$$('#obs textarea');ts[ts.length-1].focus()}
  else if(b.dataset.li){const n=b.dataset.li,x=items(ek.tpl).find(y=>y.n===n);valuePicker(lkey(n),(x.d??x.n)+' '+x.l,v=>setVal(n,v))}
  else if(b.dataset.ll){const k=b.dataset.ll,l=D.led.find(y=>y[0]===k)[1];valuePicker('led:'+k,l,v=>{ek.led[k]=v;$('#f-'+k).value=v})}
@@ -636,7 +645,7 @@ $('#ek-form').addEventListener('click',e=>{const b=e.target.closest('button');if
 
 /* ---------- rader (Gren / Spray) ---------- */
 function rowTitle(r){const D=T();return D.row+' '+(r[D.rowKey]||'–')}
-function rowSub(r){const D=T();const g=[];if(D.row==='Gren')g.push(r.str,[r.lt,r.lm].filter(Boolean).join('/'),r.dim&&'Ø'+r.dim);else g.push(r.epa&&'Epoxi '+r.epa,r.anm);return g.filter(Boolean).join(' · ')}
+function rowSub(r){const D=T();const g=[];if(D.row==='Gren')g.push(r.str,[r.lt,r.lm].filter(Boolean).join('/'),r.dim&&'Ø'+r.dim,r.fix,r.fod);else g.push(r.epa&&'Epoxi '+r.epa,r.anm);return g.filter(Boolean).join(' · ')}
 function drawRows(){const el=$('#rows');el.innerHTML=ek.rows.length?ek.rows.map((r,i)=>'<button class="rw" data-row="'+i+'"><span class="rn">'+esc(r[T().rowKey]||'?')+'</span><span><b>'+esc(rowTitle(r))+'</b><small>'+esc(rowSub(r)||'Tryck för att fylla i')+'</small></span><span class="st'+(r.dat?' ok':'')+'">'+(r.dat?'Utförd':'Pågår')+'</span></button>').join(''):'<div class="empty">Inga rader ännu.</div>';prog()}
 function openRow(i){const D=T();let r;
  if(i<0){const p=ek.rows[ek.rows.length-1]||{};r={};D.cols.forEach(c=>{if(!['nr','lgh','str','anm','dat','ren','kg','ks','ak'].includes(c.k)&&!(c.g&&['Kök','WC-ledning','TS-ledning','BR-ledning','BR'].includes(c.g)))r[c.k]=p[c.k]||''});const last=parseInt(p[D.rowKey]);r[D.rowKey]=isNaN(last)?String(ek.rows.length+1):String(last+1);r.ph=[]}
@@ -679,7 +688,7 @@ async function saveEk(){if(!hasData(ek)&&!ek.led.str){toast('Fyll i något förs
  (D.led||[]).forEach(([k,,t])=>{if(t==='list'&&r.led[k])ch=addList('led:'+k,r.led[k])||ch});
  (D.cols||[]).forEach(c=>{if(c.list)r.rows.forEach(w=>{if(w[c.k])ch=addList(r.tpl+':r:'+c.k,w[c.k])||ch})});if(ch)saveLists();
  const H=r.head;if(H.pn&&!projects.some(p=>(p.pn||'').toLowerCase()===H.pn.toLowerCase())){projects.unshift({id:'p'+Date.now(),pn:H.pn,pnr:H.pnr||'',adr:H.adr||'',tek:H.tek||'',sm:H.sm||'',sa:H.sa||''});saveProjects();drawProjects()}
- await put(r);await load();delete drafts[r.tpl];newEk(r.tpl,{pn:H.pn,pnr:H.pnr,adr:H.adr,tek:H.tek,sm:H.sm,sa:H.sa});drawEk();$('#ek-edit').textContent='';scrollTo(0,0);toast(r.status==='draft'?'Sparad som påbörjad':'Egenkontroll sparad');return r.id}
+ await put(r);await load();delete drafts[r.tpl];newEk(r.tpl,{pn:H.pn,pnr:H.pnr,adr:H.adr,tek:H.tek,sm:H.sm,sa:H.sa});ek.folder=r.folder||null;drawEk();$('#ek-edit').textContent='';scrollTo(0,0);toast(r.status==='draft'?'Sparad som påbörjad':'Egenkontroll sparad');return r.id}
 
 /* ---------- projekt ---------- */
 const PF=[['pn','Projektnamn'],['pnr','Projektnr'],['adr','Projektadress','w'],['tek','Operatörer/tekniker'],['sm','Sign montör/tekniker'],['sa','Sign arbetsledare']];
@@ -713,18 +722,23 @@ const pkey=p=>p.brand+' · '+p.name;
 const GDN=[32,40,50,56,63,70,75,90,100,110,125,150,160,200,225],GANG=[45,88,90];
 const gVal=k=>{const v=(mix.branches||{})[k];return v==null?undefined:typeof v==='object'?v.kg:v};
 const gKey=()=>$('#g-a').value+'-'+$('#g-b').value+'-'+$('#g-c').value;
-function gInit(){const o=(L,v)=>L.map(x=>'<option'+(String(x)===String(v)?' selected':'')+'>'+x+'</option>').join('');const l=(mix.lastG||'100-100-90').split('-');$('#g-a').innerHTML=o(GDN,l[0]);$('#g-b').innerHTML=o(GDN,l[1]);$('#g-c').innerHTML=o(GANG,l[2])}
-function gLoad(){const k=gKey(),sv=gVal(k),rv=(mix.branches||{})[k];if(rv&&rv.res&&mix.res.some(r=>r.id===rv.res))$('#mx-res').value=rv.res;$('#g-kg').value=sv!=null?String(sv).replace('.',','):'';gUi();calcMix()}
-function gUi(){const k=gKey(),sv=gVal(k),kg=num($('#g-kg').value);$('#g-key').innerHTML=esc(k)+'<small>huvudrör–gren–vinkel</small>';
- $('#g-note').textContent=sv!=null?(kg===sv?'Sparat värde för '+k+' ✓':'Sparat värde är '+fnum(sv)+' kg – du har ändrat det.'):'Inget sparat värde för '+k+' än – fyll i kg och spara.';
- const bt=$('#g-save');bt.hidden=!kg||(kg===sv&&((mix.branches[k]||{}).res||'')===$('#mx-res').value);bt.textContent='Spara '+fnum(kg)+' kg för '+k;
+const gFull=()=>gKey()+'|'+$('#g-fix').value.trim()+'|'+$('#g-fod').value.trim();
+const gLabel=k=>{const[d,f,o]=String(k).split('|');return d+(f?' · '+f:'')+(o?' · '+o:'')};
+$$('[data-gl]').forEach(b=>{b.innerHTML=I_LIST;b.onclick=()=>{const k=b.dataset.gl;valuePicker('gren:r:'+k,k==='fix'?'Fixtur':'Foder',v=>{$('#g-'+k).value=v;gFF()})}});
+function gFF(){const sv=gVal(gFull());if(sv!=null){$('#g-kg').value=String(sv).replace('.',',');const rv=mix.branches[gFull()];if(rv&&rv.res&&mix.res.some(r=>r.id===rv.res))$('#mx-res').value=rv.res}gUi();calcMix()}
+['g-fix','g-fod'].forEach(i=>$('#'+i).addEventListener('input',gFF));
+function gInit(){const o=(L,v)=>L.map(x=>'<option'+(String(x)===String(v)?' selected':'')+'>'+x+'</option>').join('');const lg=String(mix.lastG||'100-100-90').split('|'),l=lg[0].split('-');$('#g-fix').value=lg[1]||'';$('#g-fod').value=lg[2]||'';$('#g-a').innerHTML=o(GDN,l[0]);$('#g-b').innerHTML=o(GDN,l[1]);$('#g-c').innerHTML=o(GANG,l[2])}
+function gLoad(){const k=gFull(),sv=gVal(k),rv=(mix.branches||{})[k];if(rv&&rv.res&&mix.res.some(r=>r.id===rv.res))$('#mx-res').value=rv.res;$('#g-kg').value=sv!=null?String(sv).replace('.',','):'';gUi();calcMix()}
+function gUi(){const k=gFull(),sv=gVal(k),kg=num($('#g-kg').value),lb=gLabel(k);$('#g-key').innerHTML=esc(gKey())+'<small>huvudrör–gren–vinkel</small>';
+ $('#g-note').textContent=sv!=null?(kg===sv?'Sparat värde för '+lb+' ✓':'Sparat värde är '+fnum(sv)+' kg – du har ändrat det.'):'Inget sparat värde för '+lb+' än – fyll i kg och spara.';
+ const bt=$('#g-save');bt.hidden=!kg||(kg===sv&&((mix.branches[k]||{}).res||'')===$('#mx-res').value);bt.textContent='Spara '+fnum(kg)+' kg för '+lb;
  const E=Object.entries(mix.branches||{}).sort((x,y)=>x[0].localeCompare(y[0],'sv',{numeric:true}));
- $('#g-chips').innerHTML=E.length?'<label class="f">Sparade grenar – tryck för att välja</label><div class="chipsx">'+E.map(([k2])=>'<button class="gc'+(k2===k?' on':'')+'" data-gk="'+esc(k2)+'">'+esc(k2)+'<small>'+fnum(gVal(k2))+' kg</small></button>').join('')+'</div><details class="leg"><summary>Ta bort sparade grenar</summary>'+E.map(([k2])=>'<div class="mrow"><div><b>'+esc(k2)+'</b><small>'+fnum(gVal(k2))+' kg</small></div><button class="btn sm" data-gdel="'+esc(k2)+'">'+I_BIN+'</button></div>').join('')+'</details>':''}
-['g-a','g-b','g-c'].forEach(i=>$('#'+i).addEventListener('change',()=>{mix.lastG=gKey();saveMix();gLoad()}));
+ $('#g-chips').innerHTML=E.length?'<label class="f">Sparade grenar – tryck för att välja</label><div class="chipsx">'+E.map(([k2])=>'<button class="gc'+(k2===k?' on':'')+'" data-gk="'+esc(k2)+'">'+esc(gLabel(k2))+'<small>'+fnum(gVal(k2))+' kg</small></button>').join('')+'</div><details class="leg"><summary>Ta bort sparade grenar</summary>'+E.map(([k2])=>'<div class="mrow"><div><b>'+esc(gLabel(k2))+'</b><small>'+fnum(gVal(k2))+' kg</small></div><button class="btn sm" data-gdel="'+esc(k2)+'">'+I_BIN+'</button></div>').join('')+'</details>':''}
+['g-a','g-b','g-c'].forEach(i=>$('#'+i).addEventListener('change',()=>{mix.lastG=gFull();saveMix();gLoad()}));
 $('#g-kg').addEventListener('input',()=>{gUi();calcMix()});
-$('#g-save').onclick=()=>{const k=gKey(),kg=num($('#g-kg').value);if(!kg)return;mix.branches=mix.branches||{};mix.branches[k]={kg,res:$('#mx-res').value};mix.lastG=k;saveMix();gUi();toast('Sparat: '+k+' = '+fnum(kg)+' kg')};
+$('#g-save').onclick=()=>{const k=gFull(),kg=num($('#g-kg').value);if(!kg)return;const fx=$('#g-fix').value.trim(),fo=$('#g-fod').value.trim();mix.branches=mix.branches||{};mix.branches[k]={kg,res:$('#mx-res').value};mix.lastG=k;saveMix();let ch=false;if(fx)ch=addList('gren:r:fix',fx)||ch;if(fo)ch=addList('gren:r:fod',fo)||ch;if(ch)saveLists();gUi();toast('Sparat: '+gLabel(k)+' = '+fnum(kg)+' kg')};
 $('#g-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.gk){const l=b.dataset.gk.split('-');$('#g-a').value=l[0];$('#g-b').value=l[1];$('#g-c').value=l[2];mix.lastG=b.dataset.gk;saveMix();gLoad()}
+ if(b.dataset.gk){const q=b.dataset.gk.split('|'),l=q[0].split('-');$('#g-a').value=l[0];$('#g-b').value=l[1];$('#g-c').value=l[2];$('#g-fix').value=q[1]||'';$('#g-fod').value=q[2]||'';mix.lastG=b.dataset.gk;saveMix();gLoad()}
  if(b.dataset.gdel){if(b.dataset.sure){delete mix.branches[b.dataset.gdel];saveMix();gUi();calcMix()}else{b.dataset.sure=1;b.textContent='Radera?'}}});
 function pkCur(){return (mix.packs||[]).find(x=>x.id===$('#pk-sel').value)}
 function pkDraw(){const P=mix.packs||[],sel=$('#pk-sel'),cur=sel.value||mix.lastPk;sel.innerHTML=P.length?P.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.name)+(a.kg?' – '+fnum(a.kg)+' kg':'')+'</option>').join(''):'<option value="">Inga artiklar – tryck + för att lägga till</option>';if(P.some(a=>a.id===cur))sel.value=cur;
@@ -747,7 +761,7 @@ function drawMixSel(){const st=mu==='st',pk=mu==='pk';$('#es-card').hidden=!st;$
  $('#mx-lenl').textContent=st?'Antal grenar':pk?'Antal packare':'Längd (m)';if(st)gUi();if(pk)pkUi();calcMix()}
 function calcMix(){const pk=mu==='pk',st=mu==='st'||pk,r=mix.res.find(x=>x.id===$('#mx-res').value),L=num($('#mx-len').value),sp=num($('#mx-sp').value),o=$('#mx-out');let p;
  if(pk){const a=pkCur(),kg=num($('#pk-kg').value);p=kg?{brand:'Packare',name:a?a.name:'Packare',dn:'',kg,unit:'st',roll:0,src:a&&a.kg===kg?'Sparat värde':'Eget värde'}:null}
- else if(st){const k=gKey(),kg=num($('#g-kg').value),sv=gVal(k);p=kg?{brand:'Gren',name:'Gren',dn:k,kg,unit:'st',roll:0,src:sv===kg?'Sparat värde':'Eget värde'}:null}
+ else if(st){const k=gFull(),kg=num($('#g-kg').value),sv=gVal(k);p=kg?{brand:'Gren',name:'Gren',dn:gLabel(k),kg,unit:'st',roll:0,src:sv===kg?'Sparat värde':'Eget värde',gd:gKey(),fix:$('#g-fix').value.trim(),fod:$('#g-fod').value.trim()}:null}
  else p=mix.prods.find(x=>x.id===$('#mx-dn').value);
  if(!p||!r||!L){o.innerHTML='<div class="empty">'+(pk?'Välj artikel och fyll i kg per packare.':st?'Fyll i hur många kg grenen tar.':'Välj foder, dimension och epoxi och fyll i längd.')+'</div>';mxLast=null;return}
  const tot=p.kg*L*(1+sp/100),b=tot*r.base/(r.base+r.hard),h=tot-b;mxLast={p,r,L,sp,tot,b,h};
@@ -757,8 +771,9 @@ function calcMix(){const pk=mu==='pk',st=mu==='st'||pk,r=mix.res.find(x=>x.id===
 $$('[data-mu]').forEach(b=>b.onclick=()=>{mu=b.dataset.mu;$$('[data-mu]').forEach(x=>x.classList.toggle('on',x===b));$('#mx-len').value=mu==='m'?'5':'1';drawMixSel();if(mu==='st')gLoad();if(mu==='pk')pkLoad()});
 $('#mx-prod').addEventListener('change',drawMixSel);['mx-dn','mx-res','mx-sp'].forEach(i=>$('#'+i).addEventListener('change',()=>{if(mu==='st')gUi();if(mu==='pk')pkUi();calcMix()}));$('#mx-len').addEventListener('input',calcMix);
 $('#mx-out').addEventListener('click',e=>{if(e.target.id==='mx-toek'&&mxLast)openMxSave()});
-function mixEntry(){const{p,r,L,sp,tot,b,h}=mxLast;return{id:'m'+Date.now(),brand:p.brand,name:p.name,dn:p.dn,unit:p.unit,qty:L,sp,kgPer:p.kg,tot:Math.round(tot*100)/100,b:Math.round(b*100)/100,h:Math.round(h*100)/100,roll:p.roll||'',res:r.name,ratio:rtxt(r),src:p.src||'',at:stampTxt()}}
+function mixEntry(){const{p,r,L,sp,tot,b,h}=mxLast;return{id:'m'+Date.now(),brand:p.brand,name:p.name,dn:p.dn,unit:p.unit,qty:L,sp,kgPer:p.kg,tot:Math.round(tot*100)/100,b:Math.round(b*100)/100,h:Math.round(h*100)/100,roll:p.roll||'',res:r.name,ratio:rtxt(r),src:p.src||'',gd:p.gd||'',fix:p.fix||'',fod:p.fod||'',at:stampTxt()}}
 function applyMix(e,m){e.mix=(e.mix||[]).concat(m);const set=(n,val)=>{const k=TPL[e.tpl].kind==='multi'?'1|'+n:n;const s=e.it[k]||(e.it[k]={d:false,v:'',ph:null});if(!s.v){s.v=val;s.d=true}};
+ if(e.tpl==='gren'&&m.gd){const n=Math.min(20,Math.max(1,Math.round(m.qty||1)));for(let i=0;i<n;i++){const pr=e.rows[e.rows.length-1]||{},last=parseInt(pr.nr),w={nr:isNaN(last)?String(e.rows.length+1):String(last+1),dim:m.gd.split('-')[1],fix:m.fix||'',fod:m.fod||'',ph:[]};['lt','lm','ep','ha','mb','mt','ht','at','ati','sign'].forEach(k=>{if(pr[k])w[k]=pr[k]});e.rows.push(w)}}
  if(e.tpl==='foder'){set('6A',m.name+' '+m.dn);if(m.unit==='m')set('6D',String(m.kgPer).replace('.',','))}else if(e.tpl==='packare'&&m.unit==='m')set('11',String(m.kgPer).replace('.',','))}
 function openMxSave(){const L=[],want=mu==='pk'?'packare':mu==='st'?'gren':'foder';if(ek&&ek.tpl===want&&(hasData(ek)||ek.id))L.push({v:'cur',t:'Den du håller på med',s:'Egenkontroll '+T().name.toLowerCase()+(ek.head.pn?' · '+ek.head.pn:'')});
  recs.filter(r=>r.kind==='ek'&&r.tpl===want&&r.status==='draft'&&r.id!==ek.id).forEach(r=>L.push({v:'d:'+r.id,t:'Påbörjad: '+titleOf(r),s:metaOf(r)}));
@@ -840,28 +855,59 @@ const metaOf=r=>r.kind==='ek'?[r.head.pn,r.head.dat,TPL[r.tpl].kind==='rows'&&r.
 const firstPh=r=>r.kind==='ek'?(Object.values(r.it).map(s=>s.ph).find(Boolean)||(r.rows.find(w=>w.ph&&w.ph[0])||{ph:[]}).ph[0]||(r.obs.find(o=>o.ph)||{}).ph):r.ph[0];
 const I_DIR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/></svg>';
 const sentTag=r=>r.sent?'<span class="sent">Skickad '+esc(r.sent.slice(8)+'/'+r.sent.slice(5,7))+'</span>':'';
-function itemHtml2(r){return '<div class="it sel"><label class="sk"><input type="checkbox" class="c" data-sel="'+esc(r.id)+'"'+(sel.has(r.id)?' checked':'')+' aria-label="Markera"></label><div class="im">'+(firstPh(r)?'<img alt="">':(r.kind==='ek'?esc(TPL[r.tpl].name):'ÄTA'))+'</div><div><div class="t">'+esc(titleOf(r))+'</div><div class="m">'+esc(metaOf(r))+(r.kind==='ek'&&r.obs.length?' · '+r.obs.length+' avvikelse'+(r.obs.length>1?'r':''):'')+' '+(r.status==='draft'?'<span class="dft">Påbörjad</span> ':'')+sentTag(r)+'</div><div class="b"><button class="btn sm pri" data-send="'+esc(r.id)+'">Skicka</button><button class="btn sm" data-pdf="'+esc(r.id)+'">PDF</button><button class="btn sm" data-ed="'+esc(r.id)+'">Öppna</button>'+(r.kind==='ek'?'<button class="btn sm" data-cp="'+esc(r.id)+'">Kopiera</button>':'')+'<button class="btn sm" data-del="'+esc(r.id)+'">Ta bort</button></div></div></div>'}
+function itemHtml2(r){return '<div class="it sel"><label class="sk"><input type="checkbox" class="c" data-sel="'+esc(r.id)+'"'+(sel.has(r.id)?' checked':'')+' aria-label="Markera"></label><div class="im">'+(firstPh(r)?'<img alt="">':(r.kind==='ek'?esc(TPL[r.tpl].name):'ÄTA'))+'</div><div><div class="t">'+esc(titleOf(r))+'</div><div class="m">'+esc(metaOf(r))+(r.kind==='ek'&&r.obs.length?' · '+r.obs.length+' avvikelse'+(r.obs.length>1?'r':''):'')+' '+(r.status==='draft'?'<span class="dft">Påbörjad</span> ':'')+sentTag(r)+'</div><div class="b"><button class="btn sm pri" data-send="'+esc(r.id)+'">Skicka</button><button class="btn sm" data-pdf="'+esc(r.id)+'">PDF</button><button class="btn sm" data-ed="'+esc(r.id)+'">Öppna</button>'+(filter==='dir'?'<button class="btn sm" data-mv="'+esc(r.id)+'">Flytta</button>':'')+(r.kind==='ek'?'<button class="btn sm" data-cp="'+esc(r.id)+'">Kopiera</button>':'')+'<button class="btn sm" data-del="'+esc(r.id)+'">Ta bort</button></div></div></div>'}
+const saveFolders=()=>put({id:'_folders',v:folders});
+const fKids=(pj,pid)=>folders.filter(f=>f.pj===pj&&(f.parent||null)===(pid||null)).sort((a,b)=>a.name.localeCompare(b.name,'sv',{numeric:true}));
+const fPath=id=>{const a=[];let f=folders.find(x=>x.id===id),g=0;while(f&&g++<50){a.unshift(f);f=folders.find(x=>x.id===f.parent)}return a};
+const fDesc=id=>{const out=[id];folders.filter(f=>f.parent===id).forEach(c=>out.push(...fDesc(c.id)));return out};
+const recFolder=r=>r.folder&&folders.some(f=>f.id===r.folder&&f.pj===projOf(r))?r.folder:null;
+const inF=(r,pj,fid,deep)=>projOf(r)===pj&&(deep?(fid==null||fDesc(fid).includes(recFolder(r))):recFolder(r)===(fid||null));
+function fTree(pj){const out=[];const walk=(pid,d)=>fKids(pj,pid).forEach(f=>{out.push({f,d,label:fPath(f.id).map(x=>x.name).join(' › ')});walk(f.id,d+1)});walk(null,0);return out}
+const dirLabel=(pj,fid)=>pj+(fid?' – '+fPath(fid).map(x=>x.name).join(' › '):'');
+const I_FOLD='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/><path d="M3 10h18"/></svg>';
+function stats(L){const ek=L.filter(r=>r.kind==='ek').length,un=L.filter(r=>!r.sent).length,dr=L.filter(r=>r.status==='draft').length;return [ek?ek+' egenkontroll'+(ek>1?'er':''):'',L.length-ek?(L.length-ek)+' ÄTA':''].filter(Boolean).join(' · ')+(dr?' · <span class="dft">'+dr+' påbörjad'+(dr>1?'e':'')+'</span>':'')+(L.length?(un?' · <b class="uns">'+un+' ej skickad'+(un>1?'e':'')+'</b>':' · <span class="sent">Alla skickade</span>'):'')}
 function drawList(){const bar=$('#dirbar');
- if(filter==='dir'&&!openDir){const G={};recs.forEach(r=>{(G[projOf(r)]=G[projOf(r)]||[]).push(r)});dirs=Object.keys(G).sort((a,b)=>(a==='Utan projekt')-(b==='Utan projekt')||Math.max(...G[b].map(r=>r.created))-Math.max(...G[a].map(r=>r.created)));
+ if(filter==='dir'&&!openDir){const G={};recs.forEach(r=>{(G[projOf(r)]=G[projOf(r)]||[]).push(r)});folders.forEach(f=>{G[f.pj]=G[f.pj]||[]});const mx=n=>Math.max(0,...G[n].map(r=>r.created));dirs=Object.keys(G).sort((a,b)=>(a==='Utan projekt')-(b==='Utan projekt')||mx(b)-mx(a));
   bar.innerHTML='';sel.clear();drawSel();
-  $('#list').innerHTML=dirs.length?dirs.map((n,i)=>{const L=G[n],ek=L.filter(r=>r.kind==='ek').length,un=L.filter(r=>!r.sent).length,dr=L.filter(r=>r.status==='draft').length;return '<div class="it"><div class="im dir">'+I_DIR+'</div><div><div class="t">'+esc(n)+'</div><div class="m">'+[ek?ek+' egenkontroll'+(ek>1?'er':''):'',L.length-ek?(L.length-ek)+' ÄTA':''].filter(Boolean).join(' · ')+(dr?' · <span class="dft">'+dr+' påbörjad'+(dr>1?'e':'')+'</span>':'')+(un?' · <b class="uns">'+un+' ej skickad'+(un>1?'e':'')+'</b>':' · <span class="sent">Alla skickade</span>')+'</div><div class="b"><button class="btn sm pri" data-dsend="'+i+'">Skicka alla ('+L.length+')</button>'+(un&&un<L.length?'<button class="btn sm" data-dsendu="'+i+'">Ej skickade ('+un+')</button>':'')+'<button class="btn sm" data-dopen="'+i+'">Öppna mapp</button></div></div></div>'}).join(''):'<div class="empty">Inget sparat ännu.</div>';return}
- const L=filter==='dir'?recs.filter(r=>projOf(r)===openDir):recs.filter(r=>filter==='all'||r.kind===filter);
- bar.innerHTML=(filter==='dir'?'<div class="dirh"><button class="btn sm" id="dir-back">‹ Alla projekt</button><b>'+esc(openDir)+'</b></div>':'')+(L.length?'<div class="selrow"><button class="btn sm" id="sel-all">Markera alla</button><button class="btn sm" id="sel-uns">Ej skickade</button><button class="btn sm" id="sel-none">Avmarkera</button></div>':'');
- $('#list').innerHTML=L.length?L.map(itemHtml2).join(''):'<div class="empty">Inget sparat här.</div>';
- const W=L.filter(firstPh);$$('#list .im img').forEach((im,i)=>im.src=firstPh(W[i]).src);drawSel()}
+  $('#list').innerHTML=dirs.length?dirs.map((n,i)=>{const L=G[n],un=L.filter(r=>!r.sent).length,nf=fKids(n,null).length;return '<div class="it"><div class="im dir">'+I_DIR+'</div><div><div class="t">'+esc(n)+'</div><div class="m">'+(stats(L)||'Tom')+(nf?' · '+nf+' mapp'+(nf>1?'ar':''):'')+'</div><div class="b">'+(L.length?'<button class="btn sm pri" data-dsend="'+i+'">Skicka alla ('+L.length+')</button>':'')+(un&&un<L.length?'<button class="btn sm" data-dsendu="'+i+'">Ej skickade ('+un+')</button>':'')+'<button class="btn sm" data-dopen="'+i+'">Öppna</button></div></div></div>'}).join(''):'<div class="empty">Inget sparat ännu.</div>';$('#sel-mv').hidden=true;return}
+ let L,kids=[];
+ if(filter==='dir'){if(openFolder&&!folders.some(f=>f.id===openFolder))openFolder=null;L=recs.filter(r=>inF(r,openDir,openFolder,false));kids=fKids(openDir,openFolder);
+  const P=openFolder?fPath(openFolder):[];
+  let h='<div class="dirh"><button class="btn sm" id="dir-back">‹ Alla projekt</button></div><div class="crumbs">'+(P.length?'<button data-crumb="">'+esc(openDir)+'</button>':'<b>'+esc(openDir)+'</b>')+P.map((f,i)=>' › '+(i===P.length-1?'<b>'+esc(f.name)+'</b>':'<button data-crumb="'+esc(f.id)+'">'+esc(f.name)+'</button>')).join('')+'</div>';
+  h+='<div class="selrow"><button class="btn sm pri" id="f-new">+ Ny mapp</button>'+(openFolder?'<button class="btn sm" id="f-ren">Byt namn</button><button class="btn sm" id="f-del">Ta bort mapp</button>':'')+'</div>';
+  if(foldForm)h+='<div class="pknew" style="margin:0 0 12px"><label class="f" for="f-name">'+(foldForm==='new'?'Namn på ny mapp':'Nytt namn')+'</label><input id="f-name" autocomplete="off" placeholder="t.ex. Stammar"><div class="grid" style="gap:8px;margin-top:8px"><button class="btn" id="f-x">Avbryt</button><button class="btn pri" id="f-ok">'+(foldForm==='new'?'Skapa':'Spara')+'</button></div></div>';
+  if(L.length)h+='<div class="selrow"><button class="btn sm" id="sel-all">Markera alla</button><button class="btn sm" id="sel-uns">Ej skickade</button><button class="btn sm" id="sel-none">Avmarkera</button></div>';
+  bar.innerHTML=h;if(foldForm){const i=$('#f-name');if(foldForm==='ren')i.value=fPath(openFolder).pop().name;setTimeout(()=>i.focus(),30)}}
+ else{L=recs.filter(r=>filter==='all'||r.kind===filter);bar.innerHTML=L.length?'<div class="selrow"><button class="btn sm" id="sel-all">Markera alla</button><button class="btn sm" id="sel-uns">Ej skickade</button><button class="btn sm" id="sel-none">Avmarkera</button></div>':''}
+ const fh=kids.map(f=>{const D=recs.filter(r=>inF(r,openDir,f.id,true)),sub=fKids(openDir,f.id).length;return '<div class="it fold"><div class="im dir">'+I_FOLD+'</div><div><div class="t">'+esc(f.name)+'</div><div class="m">'+(stats(D)||'Tom')+(sub?' · '+sub+' undermapp'+(sub>1?'ar':''):'')+'</div><div class="b">'+(D.length?'<button class="btn sm pri" data-fsend="'+esc(f.id)+'">Skicka alla ('+D.length+')</button>':'')+'<button class="btn sm" data-fopen="'+esc(f.id)+'">Öppna</button></div></div></div>'}).join('');
+ $('#list').innerHTML=(fh||L.length)?fh+L.map(itemHtml2).join(''):'<div class="empty">'+(filter==='dir'?'Mappen är tom. Skapa undermappar med + Ny mapp, eller flytta hit egenkontroller med Flytta.':'Inget sparat här.')+'</div>';
+ const W=L.filter(firstPh);$$('#list .it:not(.fold) .im img').forEach((im,i)=>im.src=firstPh(W[i]).src);$('#sel-mv').hidden=filter!=='dir';drawSel()}
+function moveTo(ids){const r0=recs.find(r=>r.id===ids[0]);if(!r0)return;const pj=projOf(r0),T=fTree(pj);
+ openPicker({title:'Flytta '+(ids.length>1?ids.length+' dokument':'till mapp'),empty:'',items:()=>[{label:pj,sub:'Projektets huvudmapp'}].concat(T.map(t=>({label:' '.repeat(t.d)+t.f.name,sub:t.label}))),
+  pick:async i=>{const fid=i?T[i-1].f.id:null;for(const id of ids){const r=recs.find(x=>x.id===id);if(r&&projOf(r)===pj){r.folder=fid;await put(r)}}sel.clear();toast('Flyttat till '+(fid?T[i-1].label:pj));drawList()}})}
 function drawSel(){const n=sel.size;$('#selbar').hidden=!n;$('#sel-send').textContent=n>1?'Skicka '+n+' i en PDF':'Skicka vald';$('#sel-pdf').textContent='PDF ('+n+')'}
 const selList=()=>recs.filter(r=>sel.has(r.id));
 $('#dirbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const vis=$$('#list [data-sel]').map(c=>c.dataset.sel);
- if(b.id==='dir-back'){openDir=null;drawList();scrollTo(0,0)}
+ if(b.id==='dir-back'){openDir=null;openFolder=null;foldForm=null;drawList();scrollTo(0,0)}
+ if(b.dataset.crumb!=null){openFolder=b.dataset.crumb||null;foldForm=null;sel.clear();drawList()}
+ if(b.id==='f-new'){foldForm='new';drawList()}
+ if(b.id==='f-ren'){foldForm='ren';drawList()}
+ if(b.id==='f-x'){foldForm=null;drawList()}
+ if(b.id==='f-ok'){const n=$('#f-name').value.trim();if(!n){toast('Skriv ett namn');return}if(foldForm==='new'){if(fKids(openDir,openFolder).some(f=>f.name.toLowerCase()===n.toLowerCase())){toast('Det finns redan en mapp med det namnet här');return}folders.push({id:'f'+Date.now(),pj:openDir,parent:openFolder,name:n});toast('Mappen '+n+' skapad')}else{const f=folders.find(x=>x.id===openFolder);if(f)f.name=n;toast('Namn ändrat')}saveFolders();foldForm=null;drawList()}
+ if(b.id==='f-del'){const has=recs.some(r=>recFolder(r)===openFolder)||folders.some(f=>f.parent===openFolder);if(has){toast('Mappen är inte tom – flytta eller ta bort innehållet först');return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tryck igen';return}const f=folders.find(x=>x.id===openFolder);folders=folders.filter(x=>x.id!==openFolder);saveFolders();openFolder=f?f.parent||null:null;toast('Mappen borttagen');drawList()}
  if(b.id==='sel-all'){vis.forEach(i=>sel.add(i));drawList()}
  if(b.id==='sel-uns'){sel.clear();vis.forEach(i=>{const r=recs.find(x=>x.id===i);if(r&&!r.sent)sel.add(i)});drawList();if(!sel.size)toast('Allt här är redan skickat')}
  if(b.id==='sel-none'){sel.clear();drawList()}});
-$('#sel-send').onclick=()=>{if(sel.size)openSend(selList().map(r=>r.id))};
-$('#sel-pdf').onclick=()=>{if(sel.size)savePdf(selList(),false)};
+$('#sel-send').onclick=()=>{if(sel.size)openSend(selList().map(r=>r.id),filter==='dir'&&openDir?dirLabel(openDir,openFolder):null)};
+$('#sel-mv').onclick=()=>{if(sel.size)moveTo([...sel])};
+$('#sel-pdf').onclick=()=>{if(sel.size){sendLabel=filter==='dir'&&openDir?dirLabel(openDir,openFolder):null;savePdf(selList(),false)}};
 $('#list').addEventListener('change',e=>{const c=e.target.dataset.sel;if(!c)return;if(e.target.checked)sel.add(c);else sel.delete(c);drawSel()});
 $('#list').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.dopen!=null){openDir=dirs[+b.dataset.dopen];drawList();scrollTo(0,0);return}
- if(b.dataset.dsend!=null||b.dataset.dsendu!=null){const n=dirs[+(b.dataset.dsend??b.dataset.dsendu)],L=recs.filter(r=>projOf(r)===n&&(b.dataset.dsendu==null||!r.sent));openSend(L.map(r=>r.id));return}
+ if(b.dataset.dopen!=null){openDir=dirs[+b.dataset.dopen];openFolder=null;foldForm=null;drawList();scrollTo(0,0);return}
+ if(b.dataset.fopen){openFolder=b.dataset.fopen;foldForm=null;sel.clear();drawList();scrollTo(0,0);return}
+ if(b.dataset.fsend){const L=recs.filter(r=>inF(r,openDir,b.dataset.fsend,true));openSend(L.map(r=>r.id),dirLabel(openDir,b.dataset.fsend));return}
+ if(b.dataset.mv){moveTo([b.dataset.mv]);return}
+ if(b.dataset.dsend!=null||b.dataset.dsendu!=null){const n=dirs[+(b.dataset.dsend??b.dataset.dsendu)],L=recs.filter(r=>projOf(r)===n&&(b.dataset.dsendu==null||!r.sent));openSend(L.map(r=>r.id),n);return}
  const id=b.dataset.send||b.dataset.pdf||b.dataset.ed||b.dataset.del||b.dataset.cp,r=recs.find(x=>x.id===id);if(!r)return;
  if(b.dataset.cp){copyEk(r);return}
  if(b.dataset.send)openSend(id);
@@ -894,6 +940,7 @@ $('#bk-imp').addEventListener('change',async e=>{const f=e.target.files[0];e.tar
   const cur=await all(),ids=new Set(cur.map(x=>x.id));let nw=0,up=0;
   for(const it of j.items){if(!it||typeof it.id!=='string')continue;if(it.id==='_lists'){const L=cur.find(x=>x.id==='_lists');const m=(L&&L.v)||{};Object.entries(it.v||{}).forEach(([k,arr])=>{(arr||[]).slice().reverse().forEach(val=>{const A=m[k]||(m[k]=[]);if(!A.includes(val))A.push(val)})});await put({id:'_lists',v:m});continue}
    if(it.id==='_projects'){const P=cur.find(x=>x.id==='_projects');const arr=(P&&P.v)||[];(it.v||[]).forEach(p=>{if(!arr.some(q=>(q.pn||'').toLowerCase()===(p.pn||'').toLowerCase()))arr.push(p)});await put({id:'_projects',v:arr});continue}
+   if(it.id==='_folders'){const F=cur.find(x=>x.id==='_folders');const arr=(F&&F.v)||[];(it.v||[]).forEach(f=>{if(!arr.some(q=>q.id===f.id))arr.push(f)});await put({id:'_folders',v:arr});continue}
    if(it.id==='_settings'||it.id==='_defs'){if(!ids.has(it.id))await put(it);continue}
    if(ids.has(it.id))up++;else nw++;await put(it)}
   await load();drawSet();toast('Inläst: '+nw+' nya, '+up+' uppdaterade')}catch(_){toast('Filen är ingen säkerhetskopia från appen')}});
@@ -942,7 +989,7 @@ function Doc(kindLabel,footer,land,base){const {jsPDF}=window.jspdf,O=land?'l':'
 function obsTable(P,r,refL){if(!r.obs.length)return;P.h2('Avvikelser');P.table([{l:refL,w:12},{l:'Avvikelse',w:40,left:1},{l:'Åtgärdsförslag',w:30,left:1},{l:'Åtgärdad',w:18,left:1},{l:'Foto',w:9}],r.obs.map((o,i)=>[o.ref||'',o.text||'',o.fix||'',o.done||'',o.ph?'Avv. '+(i+1):'']),8.5)}
 function finishAll(base){const d=base.d,n=d.getNumberOfPages();let m=base.meta[1];for(let i=1;i<=n;i++){m=base.meta[i]||m;d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(...C.mute);d.text(m.footer,16,m.HH-8);d.text('Sida '+i+' av '+n,m.W-16,m.HH-8,{align:'right'})}return d}
 const projOf=r=>((r.kind==='ek'?r.head&&r.head.pn:r.proj)||'').trim()||'Utan projekt';
-function bundleName(L){const P=[...new Set(L.map(projOf))];return P.length===1?P[0]:'Flera projekt'}
+function bundleName(L){if(sendLabel)return sendLabel;const P=[...new Set(L.map(projOf))];return P.length===1?P[0]:'Flera projekt'}
 function pdfBundle(L){const name=bundleName(L),base={meta:{},bundle:true},P=Doc('Samlingsrapport','Samlingsrapport · '+name+' · '+today(),false,base),d=P.d;
  const ne=L.filter(r=>r.kind==='ek').length,na=L.length-ne;
  P.title('Samlingsrapport',name+'   ·   '+[ne?ne+' egenkontroll'+(ne>1?'er':''):'',na?na+' ÄTA':''].filter(Boolean).join(' · '));
@@ -961,8 +1008,8 @@ function pdfEk(r,base){const D=TPL[r.tpl],H=r.head,Ld=r.led||{},land=D.kind==='r
  P.box(D.head.map(x=>[hl(D,x),H[x[0]],x[2]?2:1]),land?5:3);
  if(D.led)P.box(D.led.map(([k,l])=>[l,k==='len'&&Ld[k]?Ld[k]+' m':Ld[k]]),5);
  if(D.kind==='check')D.sec.forEach(s=>{P.section(s.t);s.i.forEach(x=>{if(x.h){P.group(x.h);return}const it=r.it[x.n]||{};P.row(x.d??x.n,x.l,it.v?(it.v+(x.u?' '+x.u:'')):'',!!it.d,!!it.ph)});P.y+=6});
- if(D.kind==='multi'){const U=[...Array(r.units)].map((_,i)=>i+1);const cols=[{l:'Nr',w:8},{l:'Kontrollpunkt',w:44,left:1}].concat(U.map(u=>({l:D.unit+' '+u,w:24})));const rows=[];
-  D.sec.forEach(s=>{rows.push({sec:s.t});s.i.forEach(x=>{if(x.h)return;rows.push([x.d??x.n,x.l+(x.u?' ('+x.u+')':'')].concat(U.map(u=>{const it=r.it[u+'|'+x.n]||{};return it.v?it.v+(it.ph?' *':''):!!it.d})))})});P.table(cols,rows,8.5);P.legend(['Grön bock = utförd. * = foto finns i fotodokumentationen.'])}
+ if(D.kind==='multi'){const AU=[...Array(r.units)].map((_,i)=>i+1);for(let c0=0;c0<AU.length;c0+=3){const U=AU.slice(c0,c0+3);if(AU.length>3)P.h2(D.unit+' '+U[0]+(U.length>1?'–'+U[U.length-1]:'')+' av '+AU.length);const cols=[{l:'Nr',w:8},{l:'Kontrollpunkt',w:44,left:1}].concat(U.map(u=>({l:D.unit+' '+u,w:24})));const rows=[];
+  D.sec.forEach(s=>{rows.push({sec:s.t});s.i.forEach(x=>{if(x.h)return;rows.push([x.d??x.n,x.l+(x.u?' ('+x.u+')':'')].concat(U.map(u=>{const it=r.it[u+'|'+x.n]||{};return it.v?it.v+(it.ph?' *':''):!!it.d})))})});P.table(cols,rows,8.5)}P.legend(['Grön bock = utförd. * = foto finns i fotodokumentationen.'])}
  if(D.kind==='rows'){if(D.sec)D.sec.forEach(s=>{P.h2(s.t);const G=[];let g=null;s.i.forEach(x=>{if(x.h){g={h:x.h,c:[]};G.push(g)}else g.c.push(x)});P.table([{l:'',w:16,left:1},{l:'Typ',w:30},{l:'Bäst före',w:20},{l:'Batch nr',w:24}],G.map(g=>[g.h].concat(g.c.map(x=>{const it=r.it[x.n]||{};return (it.v||'')+(it.ph?' *':'')}))),8.5)});
   P.h2(D.row==='Gren'?'Grenar':'Lägenheter');const cols=D.cols.filter(c=>c.pdf!==0&&c.k!=='lm').map(c=>c.k==='lt'?{...c,l:'Typ',g:'Ledning'}:c);
   P.table(cols,r.rows.map(w=>cols.map(c=>c.k==='lt'?[w.lt,w.lm].filter(Boolean).join('/'):c.k==='dat'&&w.dat?w.dat.slice(2):w[c.k]||'')),7);
@@ -1003,7 +1050,7 @@ async function markSent(L){const t=today();for(const r of L){r.sent=t;await put(
 
 /* ---------- skicka ---------- */
 const sendList=()=>sendIds.map(i=>recs.find(x=>x.id===i)).filter(Boolean);
-function openSend(ids){sendIds=Array.isArray(ids)?ids:[ids];const L=sendList(),r=L[0];if(!r)return;const rc=settings.rc.filter(x=>x.e);$('#sh-what').textContent=L.length>1?'Samlingsrapport · '+bundleName(L)+' · '+L.length+' dokument i en PDF':titleOf(r)+' · '+metaOf(r);$('#sh-pdf').textContent=L.length>1?'Dela samlad PDF ('+L.length+' st)':'Dela PDF med foton';
+function openSend(ids,label){sendLabel=label||null;sendIds=Array.isArray(ids)?ids:[ids];const L=sendList(),r=L[0];if(!r)return;const rc=settings.rc.filter(x=>x.e);$('#sh-what').textContent=L.length>1?'Samlingsrapport · '+bundleName(L)+' · '+L.length+' dokument i en PDF':titleOf(r)+' · '+metaOf(r);$('#sh-pdf').textContent=L.length>1?'Dela samlad PDF ('+L.length+' st)':'Dela PDF med foton';
  $('#sh-list').innerHTML=rc.map((x,i)=>'<label class="rc"><input type="checkbox" class="c" value="'+esc(x.e)+'"'+(i===0?' checked':'')+'><span>'+esc(x.n||x.e)+'<small>'+esc(x.e)+'</small></span></label>').join('');
  $('#sh-none').hidden=!!rc.length;$('#sh-status').textContent='';$('#sheet').classList.add('on')}
 const chosen=()=>$$('#sh-list input:checked').map(i=>i.value);
@@ -1042,7 +1089,7 @@ function migrate(r){if(r.kind!=='ek')return r;if(!r.tpl){const it={};if(r.prod)i
  r={id:r.id,kind:'ek',tpl:'foder',created:r.created,head:{pn:r.proj,dat:r.date},led:{},it,ph:r.ph.mfg?[r.ph.mfg]:[],note:[r.mfg?'Tillverkningsdatum: '+r.mfg:'',r.note].filter(Boolean).join('\n'),by:r.by}}
  if(!r.obs)r.obs=(r.ph||[]).map(p=>({ph:p,text:''}));r.rows=r.rows||[];r.units=r.units||1;r.tx=r.tx||{};r.led=r.led||{};if(!TPL[r.tpl])r.tpl='foder';return r}
 async function load(){const a=await all();const s=a.find(x=>x.id==='_settings');if(s){settings={ocr:s.ocr,stamp:s.stamp,lastBackup:s.lastBackup,name:s.name||'',co:s.co||'',logo:s.logo||null,rc:(s.rc||[]).concat([{n:'',e:''},{n:'',e:''},{n:'',e:''}]).slice(0,3)}}
- const L=a.find(x=>x.id==='_lists');if(L)lists=L.v||{};const Df=a.find(x=>x.id==='_defs');if(Df)defs=Df.v||{};const P=a.find(x=>x.id==='_projects');if(P)projects=P.v||[];const MX=a.find(x=>x.id==='_mix');if(MX&&MX.v)mix=MX.v;mix.branches=mix.branches||{};mix.packs=mix.packs||[];if(!mix.res.some(r=>r.id==='r_ep'))mix.res.push({...RES0[1]});gInit();if(mu==='st')gLoad();drawMixLists();drawMixSel();
+ const L=a.find(x=>x.id==='_lists');if(L)lists=L.v||{};const Df=a.find(x=>x.id==='_defs');if(Df)defs=Df.v||{};const P=a.find(x=>x.id==='_projects');if(P)projects=P.v||[];const FO=a.find(x=>x.id==='_folders');if(FO)folders=FO.v||[];const MX=a.find(x=>x.id==='_mix');if(MX&&MX.v)mix=MX.v;mix.branches=mix.branches||{};Object.keys(mix.branches).forEach(k=>{if(!k.includes('|')){mix.branches[k+'||']=mix.branches[k];delete mix.branches[k]}});if(mix.lastG&&!String(mix.lastG).includes('|'))mix.lastG+='||';mix.packs=mix.packs||[];if(!mix.res.some(r=>r.id==='r_ep'))mix.res.push({...RES0[1]});gInit();if(mu==='st')gLoad();drawMixLists();drawMixSel();
  recs=a.filter(x=>x.id[0]!=='_').map(migrate).sort((x,y)=>y.created-x.created);drawList();drawProjects()}
 use('mcp').then(m=>{if(!m){$('#sh-ol').hidden=true;$('#sh-mail').hidden=false}}).catch(()=>{$('#sh-ol').hidden=true;$('#sh-mail').hidden=false});
 gInit();drawMixLists();drawMixSel();estCalc();
