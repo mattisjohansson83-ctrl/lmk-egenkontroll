@@ -22,13 +22,13 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f2f2f0,#121212);--card:light-dark(#fff,#1d1d1d);--ink:light-dark(#111827,#eef2f7);--mute:light-dark(#5f6b7a,#94a1b2);
 --line:light-dark(#e4e3e0,#2e2e2e);--acc:light-dark(#d64f00,#ff6a14);--accInk:light-dark(#fff,#1a0b02);--soft:light-dark(#fdeee4,#3a2416);
---ok:light-dark(#16a05a,#3fcf86);--warn:light-dark(#d6461f,#ff7a52);--sh:light-dark(0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.05),0 0 0 transparent)}
+--brand:#fe5e00;--ok:light-dark(#16a05a,#3fcf86);--warn:light-dark(#d6461f,#ff7a52);--sh:light-dark(0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.05),0 0 0 transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
 button{font:inherit;color:inherit}
-header{background:#212121;color:#fff;padding:12px max(5vw,16px) 46px;border-bottom:4px solid #fe5e00}
+header{background:#212121;color:#fff;padding:12px max(5vw,16px) 46px;border-bottom:4px solid var(--brand)}
 .hd{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .lg{height:56px;display:grid;place-items:center;flex:none}
 .lg img{height:56px;width:auto}
@@ -95,12 +95,12 @@ textarea{min-height:84px;resize:vertical}
 .btn svg{width:18px;height:18px}
 .ban{display:none;background:var(--acc);color:var(--accInk);border-radius:18px;padding:14px 16px;margin-bottom:12px;font-weight:600;box-shadow:var(--sh)}
 body.cust .ban{display:flex;gap:12px;align-items:center;position:sticky;top:8px;z-index:4}
-.ban span{flex:1;font-size:14px}.ban button{flex:none;background:#fff;color:#d64f00;border:0;min-height:44px;padding:0 18px;border-radius:12px;font-weight:800;cursor:pointer}
+.ban span{flex:1;font-size:14px}.ban button{flex:none;background:#fff;color:var(--acc);border:0;min-height:44px;padding:0 18px;border-radius:12px;font-weight:800;cursor:pointer}
 body.cust .vr,body.cust .pt,body.cust .fab,body.cust .bar,body.cust [data-grp],body.cust #obs-card,body.cust #sig-card{display:none}
 body.cust .c:checked{background:var(--acc);border-color:var(--acc)}
 .pin{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--acc);background:var(--soft);border-radius:10px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap}
 .pin svg{width:11px;height:11px}
-.fab{position:fixed;right:max(16px,calc(50% - 304px));bottom:168px;z-index:6;width:60px;height:60px;border-radius:50%;background:#212121;color:#fe5e00;border:3px solid #fe5e00;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+.fab{position:fixed;right:max(16px,calc(50% - 304px));bottom:168px;z-index:6;width:60px;height:60px;border-radius:50%;background:#212121;color:var(--brand);border:3px solid var(--brand);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 .fab svg{width:28px;height:28px}.fab input{position:absolute;opacity:0;width:1px;height:1px}
 .price{font-size:clamp(30px,9vw,42px);font-weight:800;text-align:right;white-space:nowrap;color:var(--acc)}
 .title{margin:-2px 0 14px;font-size:28px;font-weight:800;line-height:1.05}
@@ -159,6 +159,14 @@ body.cust .stbar,body.cust #mix-card{display:none}
 .crumbs button{border:0;background:none;color:var(--acc);font-weight:700;font-size:17px;padding:6px 2px;cursor:pointer;min-height:40px}
 .crumbs b{color:var(--ink);font-size:17px}
 .it.fold .im{background:var(--soft)}
+.keep{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;margin:12px 0 0;padding:12px 14px;border:2px dashed var(--line);border-radius:14px;background:var(--card);cursor:pointer}
+.keep:has(input:checked){border:2px solid var(--acc);background:var(--soft)}
+.keep b{display:block;font-size:17px}.keep small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.swb{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 16px inherit;font-family:inherit;cursor:pointer}
+.swb i{width:24px;height:24px;border-radius:50%;flex:0 0 auto}
+.swb.on{border-color:var(--acc);background:var(--soft)}
+.colin{width:100%;height:52px;padding:4px;border-radius:12px}
 .ut:has(.utd){flex:0 0 auto;flex-direction:column;gap:0;line-height:1.15;padding:4px 14px}
 .ut .utd{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:1px}
 .udc{padding-top:12px;padding-bottom:12px}
@@ -245,6 +253,7 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
   </div>
   <div class="ban" id="ban"></div>
   <div id="ek-form"></div>
+  <label class="keep" id="keep-w"><input type="checkbox" class="c" id="ek-keep"><span><b>Använd som mall till nästa</b><small id="keep-sub">Allt du skrivit följer med, numret räknas upp</small></span></label>
   <div class="stbar" id="stbar"><span>Status</span><div class="seg" style="margin:0;flex:1"><button data-st="draft">Påbörjad</button><button data-st="done">Färdig</button></div></div>
   <div class="bar"><button class="btn" id="ek-save">Spara</button><button class="btn pri" id="ek-send">Spara &amp; skicka</button></div>
   <p class="note" id="ek-edit"></p>
@@ -377,6 +386,10 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
   <div class="card"><div class="ch"><h3>Mottagare (1–3)</h3></div><div id="rcpts"></div></div>
   <div class="card"><div class="ch"><h3>Foton</h3></div><label class="ck" style="grid-template-columns:30px minmax(0,1fr)"><input type="checkbox" class="c" id="s-stamp"><span class="lbl">Stämpla datum, tid och projekt på nya foton</span></label><label class="ck" style="grid-template-columns:30px minmax(0,1fr);margin-top:6px"><input type="checkbox" class="c" id="s-ocr"><span class="lbl">Läs av batchnummer och bäst före-datum från foton automatiskt</span></label><p class="note">Avläsningen hämtar ett textigenkänningsprogram (ca 3 MB) första gången – gör det med täckning. Sedan fungerar den utan internet.</p></div>
   <button class="btn pri" id="s-save" style="width:100%">Spara inställningar</button>
+  <div class="card" style="margin-top:12px"><div class="ch"><h3>Färgtema</h3></div>
+    <p class="note" style="margin:0 0 8px">Välj företagets färg. Den används i appen och på PDF:erna.</p>
+    <div class="sw" id="sw"></div>
+    <div class="grid" style="gap:8px;margin-top:10px;align-items:end"><div><label class="f" for="s-col">Egen färg</label><input type="color" id="s-col" class="colin"></div><button class="btn" id="s-colr">Återställ</button></div></div>
   <div class="card" style="margin-top:12px"><div class="ch"><h3>Molnlagring</h3></div>
     <p class="note" style="margin:0 0 6px">Gäller mapparna under Sparade: där får du knappar för att spara mappen i molnet eller bara på telefonen. Molnappen måste vara installerad och inloggad. Inget konto behövs i den här appen.</p>
     <label class="f" for="s-cloud">Spara i</label><select id="s-cloud"><option value="">Ingen molnlagring</option><option>Dropbox</option><option>Google Drive</option><option>OneDrive</option><option>iCloud Drive</option><option value="molnet">Annan</option></select>
@@ -538,7 +551,7 @@ function all(){if(!db)return Promise.resolve(Object.values(mem));return new Prom
 const saveLists=()=>put({id:'_lists',v:lists}),saveProjects=()=>put({id:'_projects',v:projects});
 function addList(k,val){val=String(val||'').trim();if(!val)return false;const L=lists[k]||(lists[k]=[]);const i=L.findIndex(x=>x.toLowerCase()===val.toLowerCase());if(i===0)return false;if(i>0)L.splice(i,1);L.unshift(val);L.length=Math.min(L.length,40);return true}
 function stampTxt(...a){const d=new Date(),p=n=>String(n).padStart(2,'0');return [d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())].concat(a.filter(Boolean)).join('  ·  ')}
-function shrink(file,m=1400,type='image/jpeg',stamp){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,m/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');if(type==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,w,h)}g.drawImage(im,0,0,w,h);if(stamp&&settings.stamp!==false){const fs=Math.max(14,Math.round(w/42)),bh=Math.round(fs*1.9);g.fillStyle='rgba(0,0,0,.62)';g.fillRect(0,h-bh,w,bh);g.fillStyle='#fe5e00';g.fillRect(0,h-bh,Math.round(fs*.35),bh);g.font='600 '+fs+'px Archivo,system-ui,sans-serif';g.fillStyle='#fff';g.textBaseline='middle';let t=stamp;while(g.measureText(t).width>w-fs*1.6&&t.length>10)t=t.slice(0,-2);if(t!==stamp)t=t.slice(0,-1)+'…';g.fillText(t,Math.round(fs*.9),h-bh/2)}URL.revokeObjectURL(u);res({src:c.toDataURL(type,.8),w,h})};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+function shrink(file,m=1400,type='image/jpeg',stamp){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,m/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');if(type==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,w,h)}g.drawImage(im,0,0,w,h);if(stamp&&settings.stamp!==false){const fs=Math.max(14,Math.round(w/42)),bh=Math.round(fs*1.9);g.fillStyle='rgba(0,0,0,.62)';g.fillRect(0,h-bh,w,bh);g.fillStyle=brandHex();g.fillRect(0,h-bh,Math.round(fs*.35),bh);g.font='600 '+fs+'px Archivo,system-ui,sans-serif';g.fillStyle='#fff';g.textBaseline='middle';let t=stamp;while(g.measureText(t).width>w-fs*1.6&&t.length>10)t=t.slice(0,-2);if(t!==stamp)t=t.slice(0,-1)+'…';g.fillText(t,Math.round(fs*.9),h-bh/2)}URL.revokeObjectURL(u);res({src:c.toDataURL(type,.8),w,h})};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 const thumb=key=>'<span class="ph"><img alt="Foto"><button data-rm="'+esc(key)+'" aria-label="Ta bort foto">×</button></span>';
 
 /* ---------- rullista (bottenark) ---------- */
@@ -593,7 +606,7 @@ function fillItems(){const F=$('#ek-form');const ud=$('#ek-ud');if(ud&&T().kind=
 function drawUnits(){const D=T();let h='';const UD=ek.ud||{},sd=d=>d?(+d.slice(8,10))+'/'+(+d.slice(5,7)):'';for(let u=1;u<=ek.units;u++){const d=UD[u]||ek.head.dat;h+='<button class="ut'+(u===cu?' on':'')+'" data-u="'+u+'">'+D.unit+' '+u+(d?'<small class="utd">'+sd(d)+'</small>':'')+'</button>'}if(ek.units<D.max)h+='<button class="ut add1" data-u="+">'+I_PLUS+'Lägg till</button>';$('#units').innerHTML=h;const o=$('#units .ut.on');if(o){const w=$('#units');w.scrollLeft=Math.max(0,o.offsetLeft-w.clientWidth/2+o.offsetWidth)}}
 function drawFold(){const w=$('#ek-fold-w');if(!w)return;const pj=(ek.head.pn||'').trim();w.hidden=!pj;if(!pj)return;const T=fTree(pj);if(ek.folder&&!T.some(t=>t.f.id===ek.folder))ek.folder=null;
  $('#ek-fold').innerHTML='<option value="">'+esc(pj)+' (huvudmappen)</option>'+T.map(t=>'<option value="'+esc(t.f.id)+'">'+' '.repeat(t.d+1)+esc(t.f.name)+'</option>').join('')+'<option value="__new">+ Ny mapp …</option>';$('#ek-fold').value=ek.folder||''}
-function fillHead(){$$('[data-grp=head] [data-k]').forEach(i=>i.value=ek.head[i.dataset.k]||'');drawFold();const p=$('#ek-ppt');if(p)p.innerHTML=ek.head.pn?esc(ek.head.pn)+'<small>Byt projekt</small>':'Välj projekt<small>Fyller i all projektinfo</small>'}
+function fillHead(){const kk=$('#ek-keep');if(kk){kk.checked=!!settings.keepNext;keepSub()}$$('[data-grp=head] [data-k]').forEach(i=>i.value=ek.head[i.dataset.k]||'');drawFold();const p=$('#ek-ppt');if(p)p.innerHTML=ek.head.pn?esc(ek.head.pn)+'<small>Byt projekt</small>':'Välj projekt<small>Fyller i all projektinfo</small>'}
 function drawPh(n){const el=$('#pt-'+n);if(!el)return;const p=ek.it[ik(n)]&&ek.it[ik(n)].ph;el.innerHTML=p?thumb(n):'';if(p)el.querySelector('img').src=p.src}
 function drawObs(){const el=$('#obs'),D=T();el.innerHTML=ek.obs.map((o,i)=>'<div class="ob">'+(o.ph?thumb('_obs|'+i):'<span class="ph noph">Inget foto</span>')+'<div><div class="grid" style="gap:0 8px"><div><label class="f" for="ob-r'+i+'">'+(D.kind==='rows'?D.row+' nr':D.kind==='multi'?D.unit:'Plats/ref')+'</label><input id="ob-r'+i+'" data-ob="'+i+'" data-of="ref" autocomplete="off"></div><div><label class="f" for="ob-d'+i+'">Åtgärdad</label><input id="ob-d'+i+'" data-ob="'+i+'" data-of="done" placeholder="Datum/hur" autocomplete="off"></div></div><label class="f" for="ob-t'+i+'">Avvikelse</label><textarea id="ob-t'+i+'" data-ob="'+i+'" data-of="text" placeholder="Vad såg du?"></textarea><label class="f" for="ob-f'+i+'">Åtgärdsförslag</label><input id="ob-f'+i+'" data-ob="'+i+'" data-of="fix" autocomplete="off"><button class="btn sm" data-obdel="'+i+'" style="margin-top:8px">Ta bort avvikelse</button></div></div>').join('');
  ek.obs.forEach((o,i)=>{if(o.ph)el.querySelector('#obs .ob:nth-child('+(i+1)+') img').src=o.ph.src;['ref','done','text','fix'].forEach(f=>el.querySelector('[data-ob="'+i+'"][data-of="'+f+'"]').value=o[f]||'')});
@@ -606,7 +619,7 @@ function prog(){const D=T();let d,n,lab;
 const itm=n=>ek.it[ik(n)]||(ek.it[ik(n)]={d:false,v:'',ph:null});
 function setVal(n,val){const s=itm(n);s.v=val;const i=$('[data-v="'+n+'"]');if(i)i.value=val;if(val&&!s.d){s.d=true;$('[data-c="'+n+'"]').checked=true}prog()}
 $('#ek-form').addEventListener('input',e=>{const t=e.target,d=t.dataset;
- if(d.k){(t.closest('[data-grp]').dataset.grp==='head'?ek.head:ek.led)[d.k]=t.value;if(d.k==='pn'){prog();drawFold()}}
+ if(d.k){(t.closest('[data-grp]').dataset.grp==='head'?ek.head:ek.led)[d.k]=t.value;if(d.k==='pn'){prog();drawFold()}if(d.k==='str')keepSub()}
  else if(d.v){setVal(d.v,t.value)}
  else if(d.c){if(cust){const L=defs[ek.tpl]||(defs[ek.tpl]=[]),i=L.indexOf(d.c);if(t.checked&&i<0)L.push(d.c);if(!t.checked&&i>=0)L.splice(i,1);put({id:'_defs',v:defs});const s=itm(d.c);if(t.checked)s.d=true;else if(!s.v&&!s.ph)s.d=false;drawCust()}else{itm(d.c).d=t.checked;prog()}}
  else if(d.ob){ek.obs[+d.ob][d.of]=t.value}
@@ -715,7 +728,7 @@ async function saveEk(){if(!hasData(ek)&&!ek.led.str){toast('Fyll i något förs
  (D.led||[]).forEach(([k,,t])=>{if(t==='list'&&r.led[k])ch=addList('led:'+k,r.led[k])||ch});
  (D.cols||[]).forEach(c=>{if(c.list)r.rows.forEach(w=>{if(w[c.k])ch=addList(r.tpl+':r:'+c.k,w[c.k])||ch})});if(ch)saveLists();
  const H=r.head;if(H.pn&&!projects.some(p=>(p.pn||'').toLowerCase()===H.pn.toLowerCase())){projects.unshift({id:'p'+Date.now(),pn:H.pn,pnr:H.pnr||'',adr:H.adr||'',tek:H.tek||'',sm:H.sm||'',sa:H.sa||''});saveProjects();drawProjects()}
- await put(r);await load();delete drafts[r.tpl];newEk(r.tpl,{pn:H.pn,pnr:H.pnr,adr:H.adr,tek:H.tek,sm:H.sm,sa:H.sa});ek.folder=r.folder||null;drawEk();$('#ek-edit').textContent='';scrollTo(0,0);toast(r.status==='draft'?'Sparad som påbörjad':'Egenkontroll sparad');return r.id}
+ await put(r);await load();delete drafts[r.tpl];if(settings.keepNext){ek=nextFrom(r);cu=1}else{newEk(r.tpl,{pn:H.pn,pnr:H.pnr,adr:H.adr,tek:H.tek,sm:H.sm,sa:H.sa});ek.folder=r.folder||null}drawEk();$('#ek-edit').textContent=settings.keepNext?'Kopia av förra – ändra det som skiljer och spara.':'';scrollTo(0,0);const nx=settings.keepNext&&((ek.led&&ek.led.str)||((ek.rows||[])[0]||{}).str);toast((r.status==='draft'?'Sparad som påbörjad':'Egenkontroll sparad')+(settings.keepNext?' – nästa'+(nx?': '+nx:' är en kopia'):''));return r.id}
 
 /* ---------- projekt ---------- */
 const PF=[['pn','Projektnamn'],['pnr','Projektnr'],['adr','Projektadress','w'],['tek','Operatörer/tekniker'],['sm','Sign montör/tekniker'],['sa','Sign arbetsledare']];
@@ -951,6 +964,13 @@ $('#list').addEventListener('click',async e=>{const b=e.target.closest('button')
  if(b.dataset.ed)edit(r);
  if(b.dataset.del){if(b.dataset.sure){await del(id);sel.delete(id);await load();toast('Borttagen')}else{b.dataset.sure=1;b.textContent='Tryck igen';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Ta bort'}},3000)}}});
 $$('#v-list .seg button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;openDir=null;sel.clear();$$('#v-list .seg button').forEach(x=>x.classList.toggle('on',x===b));drawList()});
+function incStr(v){v=String(v||'');const m=v.match(/(\d+)(\D*)$/);if(!m)return v;const n=String(+m[1]+1).padStart(m[1].length,'0');return v.slice(0,m.index)+n+m[2]}
+function nextFrom(r){const c=JSON.parse(JSON.stringify(r));['id','created','sent','status','by'].forEach(k=>delete c[k]);c.head.dat=today();c.obs=[];c.mix=[];c.note='';
+ if(c.led&&c.led.str)c.led.str=incStr(c.led.str);Object.values(c.it||{}).forEach(x=>{if(x)x.ph=null});
+ if(c.rows&&c.rows.length){const S=[...new Set(c.rows.map(w=>w.str||''))];c.rows=c.rows.map(w=>{const n={...w,ph:[]};delete n.anm;delete n.atg;if(S.length===1&&n.str)n.str=incStr(n.str);return n})}
+ if(c.ud){Object.keys(c.ud).forEach(k=>c.ud[k]=today())}return c}
+function keepSub(){const e=$('#keep-sub');if(!e)return;const cur=(ek.led&&ek.led.str)||((ek.rows||[])[0]||{}).str||'';e.textContent=cur&&incStr(cur)!==cur?'Allt följer med – nästa blir '+incStr(cur):'Allt du skrivit följer med, foton och avvikelser nollställs'}
+$('#ek-keep').addEventListener('change',async e=>{settings.keepNext=e.target.checked;await put({id:'_settings',...settings});keepSub();toast(e.target.checked?'Nästa kontroll blir en kopia av denna':'Nästa kontroll blir tom')});
 function copyEk(r){drafts[ek.tpl]=ek;const c=JSON.parse(JSON.stringify(r));delete c.id;delete c.created;delete c.sent;c.sig={};c.mix=[];c.status='done';c.head.dat=today();c.obs=[];c.note='';c.rows=[];if(c.led)c.led.str='';
  Object.values(c.it).forEach(s=>{s.ph=null});ek=c;cu=1;drawEk();$('#ek-edit').textContent='Kopia av en sparad kontroll – ändra sträcka och det som skiljer, ta nya foton och spara.';go('ek');toast('Kopia skapad – typer och batchnummer är kvar')}
 function edit(r){if(r.kind==='ek'){drafts[ek.tpl]=ek;ek=JSON.parse(JSON.stringify(r));cu=1;drawEk();$('#ek-edit').textContent='Du ändrar en sparad egenkontroll.';go('ek')}
@@ -959,12 +979,26 @@ function go(n){if(cust&&n!=='ek'){cust=false;document.body.classList.remove('cus
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 
 /* ---------- inställningar ---------- */
+const PRESETS=[['LMK orange',''],['Blå','#1d5fd6'],['Marinblå','#1e3a8a'],['Turkos','#0e7490'],['Grön','#15803d'],['Röd','#c81e1e'],['Lila','#7c3aed'],['Grafit','#475569']];
+const h2r=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))},r2h=a=>'#'+a.map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,'0')).join('');
+const mixC=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),lumC=a=>{const f=a.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*f[0]+.7152*f[1]+.0722*f[2]},conC=(a,b)=>{const x=lumC(a),y=lumC(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const brandHex=()=>settings.brand||'#fe5e00',brandRGB=()=>h2r(brandHex());
+function accL(){if(!settings.brand)return[214,79,0];let a=h2r(settings.brand),g=0;while(conC(a,[255,255,255])<4.5&&g++<30)a=mixC(a,[0,0,0],.08);return a.map(Math.round)}
+const accRGB=accL;
+function applyTheme(){const R0=document.documentElement.style;if(!settings.brand){['--acc','--soft','--accInk','--brand'].forEach(k=>R0.removeProperty(k));return}
+ const b=h2r(settings.brand),L=accL();let D=b,g=0;while(conC(D,[18,18,18])<4.5&&g++<30)D=mixC(D,[255,255,255],.08);
+ R0.setProperty('--brand',settings.brand);R0.setProperty('--acc','light-dark('+r2h(L)+','+r2h(D)+')');R0.setProperty('--accInk','light-dark(#fff,'+(lumC(D)>.35?'#0b0b0b':'#fff')+')');R0.setProperty('--soft','light-dark('+r2h(mixC(b,[255,255,255],.88))+','+r2h(mixC(b,[29,29,29],.72))+')')}
+function drawSw(){$('#sw').innerHTML=PRESETS.map(([n,c])=>'<button class="swb'+((settings.brand||'')===c?' on':'')+'" data-col="'+c+'" aria-label="'+n+'"><i style="background:'+(c||'#fe5e00')+'"></i>'+n+'</button>').join('');$('#s-col').value=brandHex()}
+async function setBrand(c){settings.brand=c||'';applyTheme();drawSw();await put({id:'_settings',...settings})}
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(b)setBrand(b.dataset.col)});
+$('#s-col').addEventListener('input',e=>setBrand(e.target.value));
+$('#s-colr').onclick=()=>{setBrand('');toast('LMK-orange återställd')};
 const cloud=()=>settings.cloud||'';
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
 const cloudHow=c=>!c?'':isIOS?'När du sparar öppnas delningsmenyn. Välj <b>Spara i Filer</b> och sedan <b>'+esc(c==='molnet'?'din molntjänst':c)+'</b> och mapp.':'När du sparar öppnas delningsmenyn. Välj <b>'+esc(c==='Dropbox'?'Dropbox (Lägg till i Dropbox)':c==='Google Drive'?'Drive (Spara på Drive)':c==='molnet'?'din molntjänst':c)+'</b>. Första gången kan du behöva trycka <b>Mer</b> för att hitta den.';
 const cloudLbl=()=>cloud()?'Spara i '+(cloud()==='molnet'?'molnet':cloud()):'';
 function cloudHint(){if(cloud()&&!window.claude)toast(isIOS?'Välj Spara i Filer → '+(cloud()==='molnet'?'molntjänst':cloud()):'Välj '+(cloud()==='molnet'?'din molntjänst':cloud())+' i listan')}
-function drawSet(){$('#s-cloud').value=cloud();$('#s-cloud-how').innerHTML=cloudHow(cloud());$('#s-stamp').checked=settings.stamp!==false;$('#s-ocr').checked=settings.ocr!==false;const nb=recs.length;$('#bk-info').textContent=nb+' sparade dokument, '+projects.length+' projekt.'+(settings.lastBackup?' Senaste säkerhetskopia: '+settings.lastBackup+'.':' Ingen säkerhetskopia gjord än.');$('#s-name').value=settings.name;$('#s-co').value=settings.co;$('#s-logo-img').src=logo().src;$('#hlogo').src=logo().src;
+function drawSet(){drawSw();$('#s-cloud').value=cloud();$('#s-cloud-how').innerHTML=cloudHow(cloud());$('#s-stamp').checked=settings.stamp!==false;$('#s-ocr').checked=settings.ocr!==false;const nb=recs.length;$('#bk-info').textContent=nb+' sparade dokument, '+projects.length+' projekt.'+(settings.lastBackup?' Senaste säkerhetskopia: '+settings.lastBackup+'.':' Ingen säkerhetskopia gjord än.');$('#s-name').value=settings.name;$('#s-co').value=settings.co;$('#s-logo-img').src=logo().src;$('#hlogo').src=logo().src;
  $('#rcpts').innerHTML=settings.rc.map((r,i)=>'<div class="grid"><div><label class="f" for="rn'+i+'">Mottagare '+(i+1)+'</label><input id="rn'+i+'" placeholder="Namn"></div><div><label class="f" for="re'+i+'">E-post</label><input id="re'+i+'" type="email" inputmode="email" autocomplete="off"></div></div>').join('');
  settings.rc.forEach((r,i)=>{$('#rn'+i).value=r.n;$('#re'+i).value=r.e});$('#who').textContent=[settings.name,settings.co].filter(Boolean).join(' · ')||'Fota, spara och skicka direkt från jobbet'}
 let pendingLogo=null;
@@ -991,10 +1025,10 @@ $('#s-save').onclick=async()=>{const s={ocr:$('#s-ocr').checked,stamp:$('#s-stam
 /* ---------- PDF ---------- */
 const C={blue:[214,79,0],dark:[33,33,33],ink:[20,27,38],mute:[105,115,128],line:[220,226,234],soft:[245,244,242],ok:[27,127,75]};
 function fname(r){return((r.kind==='ek'?'Egenkontroll_'+TPL[r.tpl].name:'ATA')+'_'+(r.kind==='ek'?[r.head.pn,r.led.str,r.head.dat]:[r.proj,r.title,r.date]).filter(Boolean).join('_')).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf'}
-function Doc(kindLabel,footer,land,base){const {jsPDF}=window.jspdf,O=land?'l':'p';base=base||{meta:{}};let d;if(base.d){d=base.d;d.addPage('a4',O)}else d=base.d=new jsPDF({unit:'mm',format:'a4',orientation:land?'landscape':'portrait'});const W=land?297:210,HH=land?210:297,BOT=HH-19,M=16,L=logo();let y=0;
+function Doc(kindLabel,footer,land,base){C.blue=accRGB();const {jsPDF}=window.jspdf,O=land?'l':'p';base=base||{meta:{}};let d;if(base.d){d=base.d;d.addPage('a4',O)}else d=base.d=new jsPDF({unit:'mm',format:'a4',orientation:land?'landscape':'portrait'});const W=land?297:210,HH=land?210:297,BOT=HH-19,M=16,L=logo();let y=0;
  if(!d.__fx){const fx=s=>String(s).replace(/[–—]/g,'-').replace(/[   ]/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[^\x00-\xff]/g,'');const _t=d.text.bind(d),_s=d.splitTextToSize.bind(d);d.text=(t,...a)=>_t(Array.isArray(t)?t.map(fx):fx(t),...a);d.splitTextToSize=(t,...a)=>_s(fx(t),...a);d.__fx=1}
  const col=(c,f)=>f?d.setFillColor(...c):d.setTextColor(...c);
- function head(){base.meta[d.getNumberOfPages()]={footer,W,HH};col(C.dark,1);d.rect(0,0,W,30,'F');d.setFillColor(254,94,0);d.rect(0,30,W,1.2,'F');const lw=Math.min(24*L.w/L.h,60);try{d.addImage(L.src,L.src.startsWith('data:image/png')?'PNG':'JPEG',M,3,lw,lw*L.h/L.w)}catch(_){}
+ function head(){base.meta[d.getNumberOfPages()]={footer,W,HH};col(C.dark,1);d.rect(0,0,W,30,'F');d.setFillColor(...brandRGB());d.rect(0,30,W,1.2,'F');const lw=Math.min(24*L.w/L.h,60);try{d.addImage(L.src,L.src.startsWith('data:image/png')?'PNG':'JPEG',M,3,lw,lw*L.h/L.w)}catch(_){}
   d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(255,255,255);d.text(kindLabel,W-M,14,{align:'right'});d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(200,200,200);d.text(settings.co||'LMK Relining',W-M,19.5,{align:'right'});y=40}
  head();
  const need=h=>{if(y+h>BOT){d.addPage('a4',O);head();return true}return false};
@@ -1072,7 +1106,7 @@ function pdfAta(r,base){const P=Doc('ÄTA-arbete','ÄTA · '+[r.proj,r.title,r.d
  P.title('ÄTA-arbete',r.title||'');
  P.box([['Projekt',r.proj],['Datum',r.date],['Upprättad av',[r.by||settings.name,settings.co].filter(Boolean).join(', ')]],3);
  P.para(r.text,'Beskrivning');
- const d=P.d;P.need(30);d.setFillColor(...C.dark);d.roundedRect(16,P.y,178,24,2,2,'F');d.setTextColor(255,255,255);d.setFont('helvetica','normal');d.setFontSize(10);d.text('Pris',22,P.y+9);d.text(r.vat==='ex'?'exkl. moms':'inkl. moms',22,P.y+15);d.setFont('helvetica','bold');d.setFontSize(22);d.setTextColor(254,94,0);d.text(kr(r.price),188,P.y+15,{align:'right'});P.y+=34;
+ const d=P.d;P.need(30);d.setFillColor(...C.dark);d.roundedRect(16,P.y,178,24,2,2,'F');d.setTextColor(255,255,255);d.setFont('helvetica','normal');d.setFontSize(10);d.text('Pris',22,P.y+9);d.text(r.vat==='ex'?'exkl. moms':'inkl. moms',22,P.y+15);d.setFont('helvetica','bold');d.setFontSize(22);d.setTextColor(...accRGB());d.text(kr(r.price),188,P.y+15,{align:'right'});P.y+=34;
  P.h2('Godkännande beställare');
  P.signs([['Namnförtydligande',r.cname||''],['Underskrift','',r.sig],['Datum',r.sig||r.cname?(r.signedAt||r.date||''):'']]);
  P.photos(r.ph.map((p,i)=>['Foto '+(i+1),'',p]));return P.finish()}
@@ -1130,7 +1164,7 @@ $('#sh-ol').onclick=async()=>{const L=sendList(),to=chosen(),st=$('#sh-status');
 function migrate(r){if(r.kind!=='ek')return r;if(!r.tpl){const it={};if(r.prod)it['4A']={d:true,v:r.prod};if(r.bas||r.ph.bas)it['4B']={d:true,v:r.bas||'',ph:r.ph.bas||null};if(r.hard||r.ph.hard)it['5B']={d:true,v:r.hard||'',ph:r.ph.hard||null};
  r={id:r.id,kind:'ek',tpl:'foder',created:r.created,head:{pn:r.proj,dat:r.date},led:{},it,ph:r.ph.mfg?[r.ph.mfg]:[],note:[r.mfg?'Tillverkningsdatum: '+r.mfg:'',r.note].filter(Boolean).join('\n'),by:r.by}}
  if(!r.obs)r.obs=(r.ph||[]).map(p=>({ph:p,text:''}));r.rows=r.rows||[];r.units=r.units||1;r.tx=r.tx||{};r.led=r.led||{};if(!TPL[r.tpl])r.tpl='foder';return r}
-async function load(){const a=await all();const s=a.find(x=>x.id==='_settings');if(s){settings={ocr:s.ocr,stamp:s.stamp,lastBackup:s.lastBackup,cloud:s.cloud||'',name:s.name||'',co:s.co||'',logo:s.logo||null,rc:(s.rc||[]).concat([{n:'',e:''},{n:'',e:''},{n:'',e:''}]).slice(0,3)}}
+async function load(){const a=await all();const s=a.find(x=>x.id==='_settings');if(s){settings={ocr:s.ocr,stamp:s.stamp,lastBackup:s.lastBackup,cloud:s.cloud||'',keepNext:!!s.keepNext,brand:s.brand||'',name:s.name||'',co:s.co||'',logo:s.logo||null,rc:(s.rc||[]).concat([{n:'',e:''},{n:'',e:''},{n:'',e:''}]).slice(0,3)}}applyTheme();
  const L=a.find(x=>x.id==='_lists');if(L)lists=L.v||{};const Df=a.find(x=>x.id==='_defs');if(Df)defs=Df.v||{};const P=a.find(x=>x.id==='_projects');if(P)projects=P.v||[];const FO=a.find(x=>x.id==='_folders');if(FO)folders=FO.v||[];const MX=a.find(x=>x.id==='_mix');if(MX&&MX.v)mix=MX.v;mix.branches=mix.branches||{};Object.keys(mix.branches).forEach(k=>{if(!k.includes('|')){mix.branches[k+'||']=mix.branches[k];delete mix.branches[k]}});if(mix.lastG&&!String(mix.lastG).includes('|'))mix.lastG+='||';mix.packs=mix.packs||[];if(!mix.res.some(r=>r.id==='r_ep'))mix.res.push({...RES0[1]});gInit();if(mu==='st')gLoad();drawMixLists();drawMixSel();
  recs=a.filter(x=>x.id[0]!=='_').map(migrate).sort((x,y)=>y.created-x.created);drawList();drawProjects()}
 use('mcp').then(m=>{if(!m){$('#sh-ol').hidden=true;$('#sh-mail').hidden=false}}).catch(()=>{$('#sh-ol').hidden=true;$('#sh-mail').hidden=false});
