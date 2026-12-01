@@ -377,6 +377,10 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
   <div class="card"><div class="ch"><h3>Mottagare (1–3)</h3></div><div id="rcpts"></div></div>
   <div class="card"><div class="ch"><h3>Foton</h3></div><label class="ck" style="grid-template-columns:30px minmax(0,1fr)"><input type="checkbox" class="c" id="s-stamp"><span class="lbl">Stämpla datum, tid och projekt på nya foton</span></label><label class="ck" style="grid-template-columns:30px minmax(0,1fr);margin-top:6px"><input type="checkbox" class="c" id="s-ocr"><span class="lbl">Läs av batchnummer och bäst före-datum från foton automatiskt</span></label><p class="note">Avläsningen hämtar ett textigenkänningsprogram (ca 3 MB) första gången – gör det med täckning. Sedan fungerar den utan internet.</p></div>
   <button class="btn pri" id="s-save" style="width:100%">Spara inställningar</button>
+  <div class="card" style="margin-top:12px"><div class="ch"><h3>Molnlagring</h3></div>
+    <p class="note" style="margin:0 0 6px">Gäller mapparna under Sparade: där får du knappar för att spara mappen i molnet eller bara på telefonen. Molnappen måste vara installerad och inloggad. Inget konto behövs i den här appen.</p>
+    <label class="f" for="s-cloud">Spara i</label><select id="s-cloud"><option value="">Ingen molnlagring</option><option>Dropbox</option><option>Google Drive</option><option>OneDrive</option><option>iCloud Drive</option><option value="molnet">Annan</option></select>
+    <p class="note" id="s-cloud-how" style="margin:8px 0 0"></p></div>
   <div class="card" style="margin-top:12px"><div class="ch"><h3>Säkerhetskopia</h3></div>
     <p class="note" style="margin:0 0 10px">Allt du sparat ligger bara i den här telefonen. Gör en säkerhetskopia ibland – och alltid innan du byter telefon. Spara filen i Google Drive eller maila den till dig själv.</p>
     <div class="grid" style="gap:8px"><button class="btn" id="bk-exp">Exportera</button><label class="btn" style="position:relative">Läs in<input type="file" accept=".json,application/json" id="bk-imp" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
@@ -416,7 +420,7 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
 </div></div>
 <div class="sheet" id="pk"><div>
   <h3 id="pk-h"></h3>
-  <div class="pa" id="pk-add"><input id="pk-in" placeholder="Lägg till nytt värde" autocomplete="off"><button class="btn pri sm" id="pk-addb">Lägg till</button></div>
+  <div class="pa" id="pk-arow"><input id="pk-in" placeholder="Lägg till nytt värde" autocomplete="off"><button class="btn pri sm" id="pk-addb">Lägg till</button></div>
   <div id="pk-list"></div>
   <button class="btn" id="pk-close" style="width:100%;margin-top:12px">Stäng</button>
 </div></div>
@@ -539,19 +543,19 @@ const thumb=key=>'<span class="ph"><img alt="Foto"><button data-rm="'+esc(key)+'
 
 /* ---------- rullista (bottenark) ---------- */
 let PK=null;
-function openPicker(o){PK=o;$('#pk-h').textContent=o.title;$('#pk-add').hidden=!o.add;$('#pk-in').value='';drawPicker();$('#pk').classList.add('on')}
+function openPicker(o){PK=o;$('#pk-h').textContent=o.title;$('#pk-arow').hidden=!o.add;$('#pk-in').value='';$('#pk-in').placeholder=o.ph||'Lägg till nytt värde';drawPicker();$('#pk').classList.add('on')}
 function drawPicker(){const L=PK.items();$('#pk-list').innerHTML=L.length?L.map((x,i)=>'<div class="pr"><button class="pv" data-i="'+i+'">'+esc(x.label)+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'</button>'+(PK.del?'<button class="px" data-x="'+i+'" aria-label="Radera '+esc(x.label)+'">'+I_BIN+'</button>':'')+'</div>').join(''):'<div class="empty">'+esc(PK.empty||'Inget sparat ännu.')+'</div>'}
 $('#pk-list').addEventListener('click',e=>{const p=e.target.closest('.pv'),x=e.target.closest('.px');
  if(p){PK.pick(+p.dataset.i);$('#pk').classList.remove('on')}
  if(x){if(x.classList.contains('sure')){PK.del(+x.dataset.x);drawPicker()}else{$$('.px.sure').forEach(b=>{b.classList.remove('sure');b.innerHTML=I_BIN});x.classList.add('sure');x.textContent='Radera';setTimeout(()=>{if(x.isConnected&&x.classList.contains('sure')){x.classList.remove('sure');x.innerHTML=I_BIN}},3000)}}});
-$('#pk-addb').onclick=()=>{const v=$('#pk-in').value.trim();if(!v)return;PK.add(v);$('#pk-in').value='';drawPicker()};
+$('#pk-addb').onclick=()=>{const v=$('#pk-in').value.trim();if(!v||!PK||!PK.add)return;const keep=PK.add(v);$('#pk-in').value='';if(keep===false)$('#pk').classList.remove('on');else drawPicker()};
 $('#pk-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#pk-addb').click()}});
 $('#pk-close').onclick=()=>$('#pk').classList.remove('on');
 $('#pk').addEventListener('click',e=>{if(e.target.id==='pk')$('#pk').classList.remove('on')});
 function valuePicker(key,title,onPick){openPicker({title,empty:'Inga sparade värden ännu. Lägg till ovan – värden sparas också automatiskt när du sparar.',
  items:()=>(lists[key]||[]).map(v=>({label:v})),pick:i=>onPick(lists[key][i]),del:i=>{lists[key].splice(i,1);saveLists();toast('Raderad ur listan')},add:v=>{addList(key,v);saveLists()}})}
 function projectPicker(onPick){openPicker({title:'Välj projekt',empty:'Inga projekt ännu – lägg till under fliken Projekt, eller spara en egenkontroll så sparas projektet.',
- items:()=>projects.map(p=>({label:p.pn||'(namnlöst)',sub:[p.pnr,p.adr].filter(Boolean).join(' · ')})),pick:i=>onPick(projects[i]),del:i=>{projects.splice(i,1);saveProjects();drawProjects();toast('Projekt raderat')}})}
+ items:()=>projects.map(p=>({label:p.pn||'(namnlöst)',sub:[p.pnr,p.adr].filter(Boolean).join(' · ')})),pick:i=>onPick(projects[i]),del:i=>{projects.splice(i,1);saveProjects();drawProjects();toast('Projekt raderat')},ph:'Namn på nytt projekt',add:v=>{let p=projects.find(x=>(x.pn||'').trim().toLowerCase()===v.toLowerCase());if(!p){p={pn:v};projects.push(p);saveProjects();drawProjects();toast('Projekt '+v+' tillagt – fyll i resten nedan')}onPick(p);return false}})}
 
 /* ---------- egenkontroll: grund ---------- */
 function newEk(t,keepHead){ek={id:null,tpl:t,head:keepHead?{...keepHead}:{},led:{},it:{},units:1,rows:[],tx:{},obs:[],note:''};ek.head.dat=today();
@@ -883,7 +887,7 @@ function itemHtml2(r){const id=esc(r.id),ty=r.kind==='ek'?(TPL[r.tpl]?TPL[r.tpl]
  const meta=(r.kind==='ek'?[inP?'':r.head.pn,r.head.dat,TPL[r.tpl]&&TPL[r.tpl].kind==='rows'&&r.rows.length?r.rows.length+' '+(TPL[r.tpl].row==='Gren'?'gren'+(r.rows.length>1?'ar':''):'lgh'):'',r.obs&&r.obs.length?r.obs.length+' avvik.':'']:[inP?'':r.proj,r.date,kr(r.price)]).filter(Boolean).join(' · ');
  return '<div class="it sel cmp"><label class="sk"><input type="checkbox" class="c" data-sel="'+id+'"'+(sel.has(r.id)?' checked':'')+' aria-label="Markera"></label><button class="ic" data-ed="'+id+'" aria-label="Öppna">'+(firstPh(r)?'<span class="im"><img alt=""></span>':'')+'<span class="tt"><b class="ty ty-'+(r.kind==='ek'?r.tpl:'ata')+'">'+esc(ty)+'</b>'+(w&&r.kind==='ek'?'<span class="wh">'+esc(w)+'</span>':r.kind!=='ek'?'<span class="wh">'+esc(w)+'</span>':'<span class="wh no">Ingen plats angiven</span>')+'</span><span class="m">'+esc(meta)+(meta?' ':'')+(r.status==='draft'?'<span class="dft">Påbörjad</span> ':'')+sentTag(r)+'</span></button>'
  +'<div class="b"><button class="btn sm pri" data-send="'+id+'">Skicka</button><button class="btn sm" data-more="'+id+'" aria-label="Fler val">•••</button></div>'
- +'<div class="bx"><button class="btn sm" data-ed="'+id+'">Öppna</button><button class="btn sm" data-pdf="'+id+'">PDF</button>'+(filter==='dir'?'<button class="btn sm" data-mv="'+id+'">Flytta</button>':'')+(r.kind==='ek'?'<button class="btn sm" data-cp="'+id+'">Kopiera</button>':'')+'<button class="btn sm" data-del="'+id+'">Ta bort</button></div></div>'}
+ +'<div class="bx">'+'<button class="btn sm" data-ed="'+id+'">Öppna</button><button class="btn sm" data-pdf="'+id+'">PDF</button>'+(filter==='dir'?'<button class="btn sm" data-mv="'+id+'">Flytta</button>':'')+(r.kind==='ek'?'<button class="btn sm" data-cp="'+id+'">Kopiera</button>':'')+'<button class="btn sm" data-del="'+id+'">Ta bort</button></div></div>'}
 const saveFolders=()=>put({id:'_folders',v:folders});
 const fKids=(pj,pid)=>folders.filter(f=>f.pj===pj&&(f.parent||null)===(pid||null)).sort((a,b)=>a.name.localeCompare(b.name,'sv',{numeric:true}));
 const fPath=id=>{const a=[];let f=folders.find(x=>x.id===id),g=0;while(f&&g++<50){a.unshift(f);f=folders.find(x=>x.id===f.parent)}return a};
@@ -907,7 +911,7 @@ function drawList(){const bar=$('#dirbar');
   if(L.length)h+='<div class="selrow"><button class="btn sm" id="sel-all">Markera alla</button><button class="btn sm" id="sel-uns">Ej skickade</button><button class="btn sm" id="sel-none">Avmarkera</button></div>';
   bar.innerHTML=h;if(foldForm){const i=$('#f-name');if(foldForm==='ren')i.value=fPath(openFolder).pop().name;setTimeout(()=>i.focus(),30)}}
  else{L=recs.filter(r=>filter==='all'||r.kind===filter);bar.innerHTML=L.length?'<div class="selrow"><button class="btn sm" id="sel-all">Markera alla</button><button class="btn sm" id="sel-uns">Ej skickade</button><button class="btn sm" id="sel-none">Avmarkera</button></div>':''}
- const fh=kids.map(f=>{const D=recs.filter(r=>inF(r,openDir,f.id,true)),sub=fKids(openDir,f.id).length;return '<div class="it fold"><div class="im dir">'+I_FOLD+'</div><div><div class="t">'+esc(f.name)+'</div><div class="m">'+(stats(D)||'Tom')+(sub?' · '+sub+' undermapp'+(sub>1?'ar':''):'')+'</div><div class="b">'+(D.length?'<button class="btn sm pri" data-fsend="'+esc(f.id)+'">Skicka alla ('+D.length+')</button>':'')+'<button class="btn sm" data-fopen="'+esc(f.id)+'">Öppna</button></div></div></div>'}).join('');
+ const fh=kids.map(f=>{const D=recs.filter(r=>inF(r,openDir,f.id,true)),sub=fKids(openDir,f.id).length;return '<div class="it fold"><div class="im dir">'+I_FOLD+'</div><div><div class="t">'+esc(f.name)+'</div><div class="m">'+(stats(D)||'Tom')+(sub?' · '+sub+' undermapp'+(sub>1?'ar':''):'')+'</div><div class="b">'+(D.length?'<button class="btn sm pri" data-fsend="'+esc(f.id)+'">Skicka alla ('+D.length+')</button>'+(cloud()?'<button class="btn sm" data-fcloud="'+esc(f.id)+'">'+esc(cloudLbl())+'</button>':'')+'<button class="btn sm" data-fdev="'+esc(f.id)+'">Spara på telefonen</button>':'')+'<button class="btn sm" data-fopen="'+esc(f.id)+'">Öppna</button></div></div></div>'}).join('');
  $('#list').innerHTML=(fh||L.length)?fh+L.map(itemHtml2).join(''):'<div class="empty">'+(filter==='dir'?'Mappen är tom. Skapa undermappar med + Ny mapp, eller flytta hit egenkontroller med Flytta.':'Inget sparat här.')+'</div>';
  const W=L.filter(firstPh);$$('#list .it:not(.fold) .im img').forEach((im,i)=>im.src=firstPh(W[i]).src);$('#sel-mv').hidden=filter!=='dir';drawSel()}
 function moveTo(ids){const r0=recs.find(r=>r.id===ids[0]);if(!r0)return;const pj=projOf(r0),T=fTree(pj);
@@ -935,12 +939,15 @@ $('#list').addEventListener('click',async e=>{const b=e.target.closest('button')
  if(b.dataset.fopen){openFolder=b.dataset.fopen;foldForm=null;sel.clear();drawList();scrollTo(0,0);return}
  if(b.dataset.fsend){const L=recs.filter(r=>inF(r,openDir,b.dataset.fsend,true));openSend(L.map(r=>r.id),dirLabel(openDir,b.dataset.fsend));return}
  if(b.dataset.mv){moveTo([b.dataset.mv]);return}
+ if(b.dataset.fdev){const L=recs.filter(r=>inF(r,openDir,b.dataset.fdev,true));sendLabel=dirLabel(openDir,b.dataset.fdev);savePdf(L,false,true);return}
+ if(b.dataset.fcloud){const L=recs.filter(r=>inF(r,openDir,b.dataset.fcloud,true));sendLabel=dirLabel(openDir,b.dataset.fcloud);cloudHint();savePdf(L,false);return}
  if(b.dataset.more){const it=b.closest('.it');it.classList.toggle('ex');b.classList.toggle('on');return}
  if(b.dataset.dsend!=null||b.dataset.dsendu!=null){const n=dirs[+(b.dataset.dsend??b.dataset.dsendu)],L=recs.filter(r=>projOf(r)===n&&(b.dataset.dsendu==null||!r.sent));openSend(L.map(r=>r.id),n);return}
- const id=b.dataset.send||b.dataset.pdf||b.dataset.ed||b.dataset.del||b.dataset.cp,r=recs.find(x=>x.id===id);if(!r)return;
+ const id=b.dataset.send||b.dataset.cloud||b.dataset.pdf||b.dataset.ed||b.dataset.del||b.dataset.cp,r=recs.find(x=>x.id===id);if(!r)return;
  if(b.dataset.cp){copyEk(r);return}
  if(b.dataset.send)openSend(id);
  if(b.dataset.pdf)savePdf(r,false);
+ if(b.dataset.cloud){sendLabel=null;cloudHint();savePdf(r,false)}
  if(b.dataset.ed)edit(r);
  if(b.dataset.del){if(b.dataset.sure){await del(id);sel.delete(id);await load();toast('Borttagen')}else{b.dataset.sure=1;b.textContent='Tryck igen';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Ta bort'}},3000)}}});
 $$('#v-list .seg button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;openDir=null;sel.clear();$$('#v-list .seg button').forEach(x=>x.classList.toggle('on',x===b));drawList()});
@@ -952,7 +959,12 @@ function go(n){if(cust&&n!=='ek'){cust=false;document.body.classList.remove('cus
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 
 /* ---------- inställningar ---------- */
-function drawSet(){$('#s-stamp').checked=settings.stamp!==false;$('#s-ocr').checked=settings.ocr!==false;const nb=recs.length;$('#bk-info').textContent=nb+' sparade dokument, '+projects.length+' projekt.'+(settings.lastBackup?' Senaste säkerhetskopia: '+settings.lastBackup+'.':' Ingen säkerhetskopia gjord än.');$('#s-name').value=settings.name;$('#s-co').value=settings.co;$('#s-logo-img').src=logo().src;$('#hlogo').src=logo().src;
+const cloud=()=>settings.cloud||'';
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const cloudHow=c=>!c?'':isIOS?'När du sparar öppnas delningsmenyn. Välj <b>Spara i Filer</b> och sedan <b>'+esc(c==='molnet'?'din molntjänst':c)+'</b> och mapp.':'När du sparar öppnas delningsmenyn. Välj <b>'+esc(c==='Dropbox'?'Dropbox (Lägg till i Dropbox)':c==='Google Drive'?'Drive (Spara på Drive)':c==='molnet'?'din molntjänst':c)+'</b>. Första gången kan du behöva trycka <b>Mer</b> för att hitta den.';
+const cloudLbl=()=>cloud()?'Spara i '+(cloud()==='molnet'?'molnet':cloud()):'';
+function cloudHint(){if(cloud()&&!window.claude)toast(isIOS?'Välj Spara i Filer → '+(cloud()==='molnet'?'molntjänst':cloud()):'Välj '+(cloud()==='molnet'?'din molntjänst':cloud())+' i listan')}
+function drawSet(){$('#s-cloud').value=cloud();$('#s-cloud-how').innerHTML=cloudHow(cloud());$('#s-stamp').checked=settings.stamp!==false;$('#s-ocr').checked=settings.ocr!==false;const nb=recs.length;$('#bk-info').textContent=nb+' sparade dokument, '+projects.length+' projekt.'+(settings.lastBackup?' Senaste säkerhetskopia: '+settings.lastBackup+'.':' Ingen säkerhetskopia gjord än.');$('#s-name').value=settings.name;$('#s-co').value=settings.co;$('#s-logo-img').src=logo().src;$('#hlogo').src=logo().src;
  $('#rcpts').innerHTML=settings.rc.map((r,i)=>'<div class="grid"><div><label class="f" for="rn'+i+'">Mottagare '+(i+1)+'</label><input id="rn'+i+'" placeholder="Namn"></div><div><label class="f" for="re'+i+'">E-post</label><input id="re'+i+'" type="email" inputmode="email" autocomplete="off"></div></div>').join('');
  settings.rc.forEach((r,i)=>{$('#rn'+i).value=r.n;$('#re'+i).value=r.e});$('#who').textContent=[settings.name,settings.co].filter(Boolean).join(' · ')||'Fota, spara och skicka direkt från jobbet'}
 let pendingLogo=null;
@@ -973,7 +985,8 @@ $('#bk-imp').addEventListener('change',async e=>{const f=e.target.files[0];e.tar
    if(it.id==='_settings'||it.id==='_defs'){if(!ids.has(it.id))await put(it);continue}
    if(ids.has(it.id))up++;else nw++;await put(it)}
   await load();drawSet();toast('Inläst: '+nw+' nya, '+up+' uppdaterade')}catch(_){toast('Filen är ingen säkerhetskopia från appen')}});
-$('#s-save').onclick=async()=>{const s={ocr:$('#s-ocr').checked,stamp:$('#s-stamp').checked,name:v('s-name'),co:v('s-co'),logo:pendingLogo||settings.logo,rc:[0,1,2].map(i=>({n:v('rn'+i),e:v('re'+i)}))};const bad=s.rc.find(r=>r.e&&!/^\S+@\S+\.\S+$/.test(r.e));if(bad){toast('Kontrollera e-postadressen: '+bad.e);return}settings=s;pendingLogo=null;await put({id:'_settings',...settings});drawSet();toast('Inställningar sparade')};
+$('#s-cloud').addEventListener('change',async e=>{settings.cloud=e.target.value;await put({id:'_settings',...settings});drawSet();drawList();toast(settings.cloud?'Molnlagring: '+(settings.cloud==='molnet'?'annan':settings.cloud):'Molnlagring av')});
+$('#s-save').onclick=async()=>{const s={ocr:$('#s-ocr').checked,stamp:$('#s-stamp').checked,name:v('s-name'),co:v('s-co'),logo:pendingLogo||settings.logo,rc:[0,1,2].map(i=>({n:v('rn'+i),e:v('re'+i)}))};const bad=s.rc.find(r=>r.e&&!/^\S+@\S+\.\S+$/.test(r.e));if(bad){toast('Kontrollera e-postadressen: '+bad.e);return}settings={...settings,...s};pendingLogo=null;await put({id:'_settings',...settings});drawSet();toast('Inställningar sparade')};
 
 /* ---------- PDF ---------- */
 const C={blue:[214,79,0],dark:[33,33,33],ink:[20,27,38],mute:[105,115,128],line:[220,226,234],soft:[245,244,242],ok:[27,127,75]};
@@ -1063,7 +1076,7 @@ function pdfAta(r,base){const P=Doc('ÄTA-arbete','ÄTA · '+[r.proj,r.title,r.d
  P.h2('Godkännande beställare');
  P.signs([['Namnförtydligande',r.cname||''],['Underskrift','',r.sig],['Datum',r.sig||r.cname?(r.signedAt||r.date||''):'']]);
  P.photos(r.ph.map((p,i)=>['Foto '+(i+1),'',p]));return P.finish()}
-async function savePdf(x,share){if(!window.jspdf){toast('PDF-verktyget kunde inte laddas – kontrollera internet');return}
+async function savePdf(x,share,dev){if(!window.jspdf){toast('PDF-verktyget kunde inte laddas – kontrollera internet');return}
  const L=Array.isArray(x)?x:[x];if(!L.length)return;const multi=L.length>1;
  const build=()=>(multi?pdfBundle(L):L[0].kind==='ek'?pdfEk(L[0]):pdfAta(L[0])).output('blob');
  const name=multi?('Samlingsrapport_'+bundleName(L)+'_'+today()).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf':fname(L[0]);
@@ -1071,8 +1084,8 @@ async function savePdf(x,share){if(!window.jspdf){toast('PDF-verktyget kunde int
  const dl=await use('downloads').catch(()=>null);
  if(!dl){let blob;try{blob=build()}catch(_){toast('Kunde inte skapa PDF');return}
   const file=new File([blob],name,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});if(share)markSent(L);toast(share?'Klart':'PDF delad');return}catch(e){if(e&&e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('PDF sparad i Hämtade filer');return}
+  if(!dev&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});if(share)markSent(L);toast(share?'Klart':'PDF delad');return}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(dev?'Sparad på telefonen i Hämtade filer'+(isIOS?' (Filer-appen)':''):'PDF sparad i Hämtade filer');return}
  try{const blob=build();await dl.save({filename:name,data:blob});if(share)markSent(L);toast(share?'PDF klar – välj Mail och klistra in adresserna':'PDF sparad')}
  catch(e){const c=e&&e.code;toast(c==='declined'?'Avbrutet':c==='host_unavailable'?'Öppna appen i en webbläsare för att spara filer':c==='rate_limited'?'Vänta ett ögonblick och försök igen':'Kunde inte skapa PDF')}}
 async function markSent(L){const t=today();for(const r of L){r.sent=t;await put(r)}drawList()}
@@ -1117,7 +1130,7 @@ $('#sh-ol').onclick=async()=>{const L=sendList(),to=chosen(),st=$('#sh-status');
 function migrate(r){if(r.kind!=='ek')return r;if(!r.tpl){const it={};if(r.prod)it['4A']={d:true,v:r.prod};if(r.bas||r.ph.bas)it['4B']={d:true,v:r.bas||'',ph:r.ph.bas||null};if(r.hard||r.ph.hard)it['5B']={d:true,v:r.hard||'',ph:r.ph.hard||null};
  r={id:r.id,kind:'ek',tpl:'foder',created:r.created,head:{pn:r.proj,dat:r.date},led:{},it,ph:r.ph.mfg?[r.ph.mfg]:[],note:[r.mfg?'Tillverkningsdatum: '+r.mfg:'',r.note].filter(Boolean).join('\n'),by:r.by}}
  if(!r.obs)r.obs=(r.ph||[]).map(p=>({ph:p,text:''}));r.rows=r.rows||[];r.units=r.units||1;r.tx=r.tx||{};r.led=r.led||{};if(!TPL[r.tpl])r.tpl='foder';return r}
-async function load(){const a=await all();const s=a.find(x=>x.id==='_settings');if(s){settings={ocr:s.ocr,stamp:s.stamp,lastBackup:s.lastBackup,name:s.name||'',co:s.co||'',logo:s.logo||null,rc:(s.rc||[]).concat([{n:'',e:''},{n:'',e:''},{n:'',e:''}]).slice(0,3)}}
+async function load(){const a=await all();const s=a.find(x=>x.id==='_settings');if(s){settings={ocr:s.ocr,stamp:s.stamp,lastBackup:s.lastBackup,cloud:s.cloud||'',name:s.name||'',co:s.co||'',logo:s.logo||null,rc:(s.rc||[]).concat([{n:'',e:''},{n:'',e:''},{n:'',e:''}]).slice(0,3)}}
  const L=a.find(x=>x.id==='_lists');if(L)lists=L.v||{};const Df=a.find(x=>x.id==='_defs');if(Df)defs=Df.v||{};const P=a.find(x=>x.id==='_projects');if(P)projects=P.v||[];const FO=a.find(x=>x.id==='_folders');if(FO)folders=FO.v||[];const MX=a.find(x=>x.id==='_mix');if(MX&&MX.v)mix=MX.v;mix.branches=mix.branches||{};Object.keys(mix.branches).forEach(k=>{if(!k.includes('|')){mix.branches[k+'||']=mix.branches[k];delete mix.branches[k]}});if(mix.lastG&&!String(mix.lastG).includes('|'))mix.lastG+='||';mix.packs=mix.packs||[];if(!mix.res.some(r=>r.id==='r_ep'))mix.res.push({...RES0[1]});gInit();if(mu==='st')gLoad();drawMixLists();drawMixSel();
  recs=a.filter(x=>x.id[0]!=='_').map(migrate).sort((x,y)=>y.created-x.created);drawList();drawProjects()}
 use('mcp').then(m=>{if(!m){$('#sh-ol').hidden=true;$('#sh-mail').hidden=false}}).catch(()=>{$('#sh-ol').hidden=true;$('#sh-mail').hidden=false});
