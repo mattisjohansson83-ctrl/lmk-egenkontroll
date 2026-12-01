@@ -176,7 +176,7 @@ body.cust .stbar,body.cust #mix-card{display:none}
 .it.cmp .ic .im{width:44px;height:44px;grid-row:span 2;border-radius:10px}
 .it.cmp .tt{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
 .it.cmp .ty{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
-.it.cmp .wh{font-size:21px;font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.it.cmp .wh{font-size:17px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .it.cmp .wh.no{font-size:15px;font-weight:600;color:var(--mute)}
 .it.cmp .ic.hp .m{grid-column:2}
 .it.cmp .m{font-size:14px;color:var(--mute);margin-top:2px}
@@ -916,7 +916,7 @@ function drawList(){const bar=$('#dirbar');
   bar.innerHTML='';sel.clear();drawSel();
   $('#list').innerHTML=dirs.length?dirs.map((n,i)=>{const L=G[n],un=L.filter(r=>!r.sent).length,nf=fKids(n,null).length;return '<div class="it"><div class="im dir">'+I_DIR+'</div><div><div class="t">'+esc(n)+'</div><div class="m">'+(stats(L)||'Tom')+(nf?' · '+nf+' mapp'+(nf>1?'ar':''):'')+'</div><div class="b">'+(L.length?'<button class="btn sm pri" data-dsend="'+i+'">Skicka alla ('+L.length+')</button>':'')+(un&&un<L.length?'<button class="btn sm" data-dsendu="'+i+'">Ej skickade ('+un+')</button>':'')+'<button class="btn sm" data-dopen="'+i+'">Öppna</button></div></div></div>'}).join(''):'<div class="empty">Inget sparat ännu.</div>';$('#sel-mv').hidden=true;return}
  let L,kids=[];
- if(filter==='dir'){if(openFolder&&!folders.some(f=>f.id===openFolder))openFolder=null;L=recs.filter(r=>inF(r,openDir,openFolder,false));kids=fKids(openDir,openFolder);
+ if(filter==='dir'){if(openFolder&&!folders.some(f=>f.id===openFolder))openFolder=null;L=recs.filter(r=>inF(r,openDir,openFolder,false)).sort((a,b)=>{const x=whereOf(a),y=whereOf(b);if(!x!==!y)return x?-1:1;return (a.kind===b.kind?0:a.kind==='ek'?-1:1)||(a.tpl||'').localeCompare(b.tpl||'')||x.localeCompare(y,'sv',{numeric:true,sensitivity:'base'})||(a.created-b.created)});kids=fKids(openDir,openFolder);
   const P=openFolder?fPath(openFolder):[];
   let h='<div class="dirh"><button class="btn sm" id="dir-back">‹ Alla projekt</button></div><div class="crumbs">'+(P.length?'<button data-crumb="">'+esc(openDir)+'</button>':'<b>'+esc(openDir)+'</b>')+P.map((f,i)=>' › '+(i===P.length-1?'<b>'+esc(f.name)+'</b>':'<button data-crumb="'+esc(f.id)+'">'+esc(f.name)+'</button>')).join('')+'</div>';
   h+='<div class="selrow"><button class="btn sm pri" id="f-new">+ Ny mapp</button>'+(openFolder?'<button class="btn sm" id="f-ren">Byt namn</button><button class="btn sm" id="f-del">Ta bort mapp</button>':'')+'</div>';
