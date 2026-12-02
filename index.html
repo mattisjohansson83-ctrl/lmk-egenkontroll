@@ -159,6 +159,7 @@ body.cust .stbar,body.cust #mix-card{display:none}
 .crumbs button{border:0;background:none;color:var(--acc);font-weight:700;font-size:17px;padding:6px 2px;cursor:pointer;min-height:40px}
 .crumbs b{color:var(--ink);font-size:17px}
 .it.fold .im{background:var(--soft)}
+.padr{color:var(--ink);font-weight:600}.padr.no{color:var(--mute);font-style:italic}
 .dcs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
 .dc{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
 .dc.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
@@ -522,7 +523,7 @@ const TPL={
   cols:[{k:'nr',l:'Gren nr',w:9},{k:'str',l:'Sträcka/ våning',w:15,list:1},{k:'lt',l:'Ledning',g:'Ledning typ',t:'sel',o:['','S','D','Ö'],w:8},{k:'lm',l:'Material',g:'Ledning typ',t:'sel',o:['','GJ','P','B','K'],w:8},
    {k:'ren',l:'Rensning',t:'sel',o:KX,w:9},{k:'dim',l:'Dim. grenledn.',w:10,list:1},{k:'fix',l:'Fixtur',w:10,list:1},{k:'fod',l:'Foder',w:11,list:1},{k:'ep',l:'Epoxi nr',t:'sel',o:['','1','2'],w:7},{k:'ha',l:'Härdar nr',t:'sel',o:['','1','2'],w:7},
    {k:'imp',l:'Impreg kg/m',w:9,num:1,list:1},{k:'mb',l:'Bar',g:'Montagetryck',w:7,num:1,list:1},{k:'mt',l:'Tid',g:'Montagetryck',w:8,list:1},{k:'hte',l:'Temp',g:'Härdning värme',w:7,num:1,list:1},{k:'ht',l:'Tid',g:'Härdning värme',w:9,list:1},
-   {k:'ati',l:'Tid',g:'Avkylning',w:7,list:1},{k:'kg',l:'Fr. gren',g:'Kontroll film',t:'sel',o:KX,w:8},{k:'ks',l:'Fr. stam',g:'Kontroll film',t:'sel',o:KX,w:8},
+   {k:'ati',l:'Tid',g:'Avkylning',w:7,list:1},{k:'kg',l:'Fr. gren',g:'Kontroll film',t:'yn',w:8},{k:'ks',l:'Fr. stam',g:'Kontroll film',t:'yn',w:8},
    {k:'ak',l:'Återmont. kontroll',t:'sel',o:KX,w:9},{k:'dat',l:'Utfört datum',t:'date',w:14},{k:'sign',l:'Sign',w:8,list:1},{k:'anm',l:'Avvikelse',t:'area',pdf:0,avv:1},{k:'atg',l:'Åtgärd / förslag',pdf:0,avv:1}],
   legend:['Ledning: S = Spillvatten, D = Dagvatten, Ö = Övrigt','Material: GJ = Gjutjärn, P = Plast, B = Betong, K = Keramik','Kontroll: X = Utan avvikelse, A = Se avvikelse']},
  spray:{name:'Spray',desc:'Lägenheter, en rad per lgh',kind:'rows',row:'Lgh',rowKey:'lgh',
@@ -586,8 +587,12 @@ $('#pk-close').onclick=()=>$('#pk').classList.remove('on');
 $('#pk').addEventListener('click',e=>{if(e.target.id==='pk')$('#pk').classList.remove('on')});
 function valuePicker(key,title,onPick){openPicker({title,empty:'Inga sparade värden ännu. Lägg till ovan – värden sparas också automatiskt när du sparar.',
  items:()=>(lists[key]||[]).map(v=>({label:v})),pick:i=>onPick(lists[key][i]),del:i=>{lists[key].splice(i,1);saveLists();toast('Raderad ur listan')},add:v=>{addList(key,v);saveLists()}})}
+let lpT=null;function liveProj(F){clearTimeout(lpT);lpT=setTimeout(()=>{const pn=(F.pn||'').trim();if(pn&&projects.some(x=>(x.pn||'').trim().toLowerCase()===pn.toLowerCase()))syncProj(F)},800)}
+function syncProj(F){const pn=(F.pn||'').trim();if(!pn)return;let p=projects.find(x=>(x.pn||'').trim().toLowerCase()===pn.toLowerCase()),ch=false;
+ if(!p){p={id:'p'+Date.now(),pn};projects.unshift(p);ch=true}
+ ['pnr','adr','tek','sm','sa'].forEach(k=>{const v=(F[k]||'').trim();if(v&&p[k]!==v){p[k]=v;ch=true}});if(ch){saveProjects();drawProjects()}}
 function projectPicker(onPick){openPicker({title:'Välj projekt',empty:'Inga projekt ännu – lägg till under fliken Projekt, eller spara en egenkontroll så sparas projektet.',
- items:()=>projects.map(p=>({label:p.pn||'(namnlöst)',sub:[p.pnr,p.adr].filter(Boolean).join(' · ')})),pick:i=>onPick(projects[i]),del:i=>{projects.splice(i,1);saveProjects();drawProjects();toast('Projekt raderat')},ph:'Namn på nytt projekt',add:v=>{let p=projects.find(x=>(x.pn||'').trim().toLowerCase()===v.toLowerCase());if(!p){p={pn:v};projects.push(p);saveProjects();drawProjects();toast('Projekt '+v+' tillagt – fyll i resten nedan')}onPick(p);return false}})}
+ items:()=>projects.map(p=>({label:p.pn||'(namnlöst)',sub:[p.adr,p.pnr].filter(Boolean).join(' · ')||'Ingen adress ännu – fylls i när du sparar'})),pick:i=>onPick(projects[i]),del:i=>{projects.splice(i,1);saveProjects();drawProjects();toast('Projekt raderat')},ph:'Namn på nytt projekt',add:v=>{let p=projects.find(x=>(x.pn||'').trim().toLowerCase()===v.toLowerCase());if(!p){p={id:'p'+Date.now(),pn:v};projects.push(p);saveProjects();drawProjects();toast('Projekt '+v+' tillagt – fyll i resten nedan')}onPick(p);return false}})}
 
 /* ---------- egenkontroll: grund ---------- */
 function newEk(t,keepHead){ek={id:null,tpl:t,head:keepHead?{...keepHead}:{},led:{},it:{},units:1,rows:[],tx:{},obs:[],note:''};ek.head.dat=today();
@@ -625,7 +630,7 @@ function fillItems(){const F=$('#ek-form');const ud=$('#ek-ud');if(ud&&T().kind=
 function drawUnits(){const D=T();let h='';const UD=ek.ud||{},sd=d=>d?(+d.slice(8,10))+'/'+(+d.slice(5,7)):'';for(let u=1;u<=ek.units;u++){const d=UD[u]||ek.head.dat;h+='<button class="ut'+(u===cu?' on':'')+'" data-u="'+u+'">'+D.unit+' '+u+(d?'<small class="utd">'+sd(d)+'</small>':'')+'</button>'}if(ek.units<D.max)h+='<button class="ut add1" data-u="+">'+I_PLUS+'Lägg till</button>';$('#units').innerHTML=h;const o=$('#units .ut.on');if(o){const w=$('#units');w.scrollLeft=Math.max(0,o.offsetLeft-w.clientWidth/2+o.offsetWidth)}}
 function drawFold(){const w=$('#ek-fold-w');if(!w)return;const pj=(ek.head.pn||'').trim();w.hidden=!pj;if(!pj)return;const T=fTree(pj);if(ek.folder&&!T.some(t=>t.f.id===ek.folder))ek.folder=null;
  $('#ek-fold').innerHTML='<option value="">'+esc(pj)+' (huvudmappen)</option>'+T.map(t=>'<option value="'+esc(t.f.id)+'">'+' '.repeat(t.d+1)+esc(t.f.name)+'</option>').join('')+'<option value="__new">+ Ny mapp …</option>';$('#ek-fold').value=ek.folder||''}
-function fillHead(){const kk=$('#ek-keep');if(kk){kk.checked=!!settings.keepNext;keepSub()}$$('[data-grp=head] [data-k]').forEach(i=>i.value=ek.head[i.dataset.k]||'');drawFold();const p=$('#ek-ppt');if(p)p.innerHTML=ek.head.pn?esc(ek.head.pn)+'<small>Byt projekt</small>':'Välj projekt<small>Fyller i all projektinfo</small>'}
+function fillHead(){const kk=$('#ek-keep');if(kk){kk.checked=!!settings.keepNext;keepSub()}$$('[data-grp=head] [data-k]').forEach(i=>i.value=ek.head[i.dataset.k]||'');drawFold();const p=$('#ek-ppt');if(p)p.innerHTML=ek.head.pn?esc(ek.head.pn)+'<small>'+esc(ek.head.adr||'Byt projekt')+'</small>':'Välj projekt<small>Fyller i all projektinfo</small>'}
 function drawPh(n){const el=$('#pt-'+n);if(!el)return;const p=ek.it[ik(n)]&&ek.it[ik(n)].ph;el.innerHTML=p?thumb(n):'';if(p)el.querySelector('img').src=p.src}
 function drawObs(){const el=$('#obs'),D=T();el.innerHTML=ek.obs.map((o,i)=>'<div class="ob">'+(o.ph?thumb('_obs|'+i):'<span class="ph noph">Inget foto</span>')+'<div><div class="grid" style="gap:0 8px"><div><label class="f" for="ob-r'+i+'">'+(D.kind==='rows'?D.row+' nr':D.kind==='multi'?D.unit:'Plats/ref')+'</label><input id="ob-r'+i+'" data-ob="'+i+'" data-of="ref" autocomplete="off"></div><div><label class="f" for="ob-d'+i+'">Åtgärdad</label><input id="ob-d'+i+'" data-ob="'+i+'" data-of="done" placeholder="Datum/hur" autocomplete="off"></div></div><label class="f" for="ob-t'+i+'">Avvikelse</label><textarea id="ob-t'+i+'" data-ob="'+i+'" data-of="text" placeholder="Vad såg du?"></textarea><label class="f" for="ob-f'+i+'">Åtgärdsförslag</label><input id="ob-f'+i+'" data-ob="'+i+'" data-of="fix" autocomplete="off"><button class="btn sm" data-obdel="'+i+'" style="margin-top:8px">Ta bort avvikelse</button></div></div>').join('');
  ek.obs.forEach((o,i)=>{if(o.ph)el.querySelector('#obs .ob:nth-child('+(i+1)+') img').src=o.ph.src;['ref','done','text','fix'].forEach(f=>el.querySelector('[data-ob="'+i+'"][data-of="'+f+'"]').value=o[f]||'')});
@@ -638,7 +643,7 @@ function prog(){const D=T();let d,n,lab;
 const itm=n=>ek.it[ik(n)]||(ek.it[ik(n)]={d:false,v:'',ph:null});
 function setVal(n,val){const s=itm(n);s.v=val;const i=$('[data-v="'+n+'"]');if(i)i.value=val;if(val&&!s.d){s.d=true;$('[data-c="'+n+'"]').checked=true}prog()}
 $('#ek-form').addEventListener('input',e=>{const t=e.target,d=t.dataset;
- if(d.k){(t.closest('[data-grp]').dataset.grp==='head'?ek.head:ek.led)[d.k]=t.value;if(d.k==='pn'){prog();drawFold()}if(d.k==='str')keepSub()}
+ if(d.k){const hg=t.closest('[data-grp]').dataset.grp==='head';(hg?ek.head:ek.led)[d.k]=t.value;if(hg&&['pn','pnr','adr','tek','sm','sa'].includes(d.k))liveProj(ek.head);if(d.k==='pn'){prog();drawFold()}if(d.k==='str')keepSub()}
  else if(d.v){setVal(d.v,t.value)}
  else if(d.c){if(cust){const L=defs[ek.tpl]||(defs[ek.tpl]=[]),i=L.indexOf(d.c);if(t.checked&&i<0)L.push(d.c);if(!t.checked&&i>=0)L.splice(i,1);put({id:'_defs',v:defs});const s=itm(d.c);if(t.checked)s.d=true;else if(!s.v&&!s.ph)s.d=false;drawCust()}else{itm(d.c).d=t.checked;prog()}}
  else if(d.ob){ek.obs[+d.ob][d.of]=t.value}
@@ -710,7 +715,8 @@ function openRow(i){const D=T();let r;
  $('#rw-h').textContent=i<0?'Ny '+(D.row==='Gren'?'gren':'lägenhet'):rowTitle(r);
  let h='',g=null;D.cols.forEach(c=>{if(c.avv)return;if(c.g!==g){if(g)h+='</div></div>';g=c.g;if(g)h+='<div class="rg"><div class="gh">'+esc(g)+'</div><div class="grid3">'}
   const id='rw-'+c.k;let inp;
-  if(c.t==='sel')inp='<select id="'+id+'" data-rk="'+c.k+'">'+c.o.map(o=>'<option'+(o===''?' value=""':'')+'>'+esc(o)+'</option>').join('')+'</select>';
+  if(c.t==='yn')inp='<div class="seg ryn" style="margin:0">'+['Ja','Nej'].map(v=>'<button type="button" data-ryn="'+c.k+'" data-v="'+v+'"'+(r[c.k]===v?' class="on"':'')+'>'+v+'</button>').join('')+'</div>';
+  else if(c.t==='sel')inp='<select id="'+id+'" data-rk="'+c.k+'">'+c.o.map(o=>'<option'+(o===''?' value=""':'')+'>'+esc(o)+'</option>').join('')+'</select>';
   else if(c.t==='area')inp='<textarea id="'+id+'" data-rk="'+c.k+'"></textarea>';
   else{inp='<input id="'+id+'" data-rk="'+c.k+'"'+(c.t==='date'?' type="date"':'')+(c.num?' inputmode="decimal"':'')+' autocomplete="off">';if(c.list)inp='<div class="vr" style="margin:0;grid-template-columns:minmax(0,1fr) auto">'+inp+'<button class="ib" data-rl="'+c.k+'" aria-label="Välj sparat värde">'+I_LIST+'</button></div>'}
   h+='<div class="'+(g?'':'rf ')+(c.t==='area'?'w':'')+'"><label class="f" for="'+id+'">'+esc(c.l)+'</label>'+inp+'</div>'});
@@ -721,6 +727,7 @@ function openRow(i){const D=T();let r;
  $('#rw-form').innerHTML=h;D.cols.forEach(c=>{const el=$('#rw-'+c.k);if(el)el.value=r[c.k]||''});drawRowPh();
  $('#rw-del').hidden=i<0;$('#rw-del').textContent='Ta bort';delete $('#rw-del').dataset.sure;$('#rw').classList.add('on');$('#rw>div').scrollTop=0}
 function drawRowPh(){const P=rowEdit.r.ph||[];[['#rw-ph',0],['#rw-aph',1]].forEach(([s,a])=>{const el=$(s);if(!el)return;const I=P.map((p,i)=>[p,i]).filter(([p])=>!!p.a===!!a);el.innerHTML=I.map(([p,i])=>thumb('r|'+i)).join('');el.querySelectorAll('img').forEach((im,j)=>im.src=I[j][0].src)})}
+$('#rw-form').addEventListener('click',e=>{const b=e.target.closest('[data-ryn]');if(!b)return;const k=b.dataset.ryn,on=rowEdit.r[k]===b.dataset.v;rowEdit.r[k]=on?'':b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',!on&&x===b))});
 $('#rw-form').addEventListener('input',e=>{const k=e.target.dataset.rk;if(k)rowEdit.r[k]=e.target.value});
 $('#rw-form').addEventListener('change',async e=>{if(e.target.id!=='rw-file')return;const f=e.target.files[0];e.target.value='';if(!f)return;try{(rowEdit.r.ph||(rowEdit.r.ph=[])).push(await shrink(f,1400,'image/jpeg',stampTxt(ek.head.pn,T().row+' '+(rowEdit.r[T().rowKey]||''))));drawRowPh()}catch(_){toast('Kunde inte läsa bilden')}});
 $('#rw').addEventListener('change',async e=>{if(e.target.id!=='rw-afile')return;const f=e.target.files[0];e.target.value='';if(!f)return;try{const p=await shrink(f,1400,'image/jpeg',stampTxt(ek.head.pn,T().row+' '+(rowEdit.r[T().rowKey]||'')+' · Avvikelse'));p.a=1;(rowEdit.r.ph||(rowEdit.r.ph=[])).push(p);drawRowPh();toast('Foto på avvikelsen tillagt')}catch(_){toast('Kunde inte läsa bilden')}});
@@ -746,13 +753,13 @@ async function saveEk(){if(!hasData(ek)&&!ek.led.str){toast('Fyll i något förs
  let ch=false;items(r.tpl).forEach(x=>{if(!x.v)return;Object.keys(r.it).filter(k=>k===x.n||k.endsWith('|'+x.n)).forEach(k=>{if(r.it[k].v)ch=addList(r.tpl+':'+x.n,r.it[k].v)||ch})});
  (D.led||[]).forEach(([k,,t])=>{if(t==='list'&&r.led[k])ch=addList('led:'+k,r.led[k])||ch});
  (D.cols||[]).forEach(c=>{if(c.list)r.rows.forEach(w=>{if(w[c.k])ch=addList(r.tpl+':r:'+c.k,w[c.k])||ch})});if(ch)saveLists();
- const H=r.head;if(H.pn&&!projects.some(p=>(p.pn||'').toLowerCase()===H.pn.toLowerCase())){projects.unshift({id:'p'+Date.now(),pn:H.pn,pnr:H.pnr||'',adr:H.adr||'',tek:H.tek||'',sm:H.sm||'',sa:H.sa||''});saveProjects();drawProjects()}
+ const H=r.head;syncProj(H);
  await put(r);await load();delete drafts[r.tpl];if(settings.keepNext){ek=nextFrom(r);cu=1}else{newEk(r.tpl,{pn:H.pn,pnr:H.pnr,adr:H.adr,tek:H.tek,sm:H.sm,sa:H.sa});ek.folder=r.folder||null}drawEk();$('#ek-edit').textContent=settings.keepNext?'Kopia av förra – ändra det som skiljer och spara.':'';scrollTo(0,0);const nx=settings.keepNext&&((ek.led&&ek.led.str)||((ek.rows||[])[0]||{}).str);toast((r.status==='draft'?'Sparad som påbörjad':'Egenkontroll sparad')+(settings.keepNext?' – nästa'+(nx?': '+nx:' är en kopia'):''));return r.id}
 
 /* ---------- projekt ---------- */
 const PF=[['pn','Projektnamn'],['pnr','Projektnr'],['adr','Projektadress','w'],['tek','Operatörer/tekniker'],['sm','Sign montör/tekniker'],['sa','Sign arbetsledare']];
 $('#pj-fields').innerHTML=PF.map(([k,l,t])=>'<div'+(t==='w'?' class="w"':'')+'><label class="f" for="pj-'+k+'">'+esc(l)+'</label><input id="pj-'+k+'" autocomplete="off"></div>').join('');
-function drawProjects(){$('#pj-list').innerHTML=projects.length?projects.map((p,i)=>'<div class="it"><div class="im">'+I_PROJ.replace('<svg','<svg width="26" height="26"')+'</div><div><div class="t">'+esc(p.pn||'(namnlöst)')+'</div><div class="m">'+esc([p.pnr,p.adr,p.tek].filter(Boolean).join(' · '))+'</div><div class="b"><button class="btn sm pri" data-pu="'+i+'">Ny egenkontroll</button><button class="btn sm" data-pe="'+i+'">Ändra</button><button class="btn sm" data-pd="'+i+'">Radera</button></div></div></div>').join(''):'<div class="empty">Inga projekt ännu. Fyll i nedan och spara.</div>'}
+function drawProjects(){$('#pj-list').innerHTML=projects.length?projects.map((p,i)=>'<div class="it"><div class="im">'+I_PROJ.replace('<svg','<svg width="26" height="26"')+'</div><div><div class="t">'+esc(p.pn||'(namnlöst)')+'</div><div class="m">'+(p.adr?'<b class="padr">'+esc(p.adr)+'</b>':'<span class="padr no">Ingen adress – tryck Ändra</span>')+(p.pnr||p.tek?'<br>'+esc([p.pnr&&'Nr '+p.pnr,p.tek].filter(Boolean).join(' · ')):'')+'</div><div class="b"><button class="btn sm pri" data-pu="'+i+'">Ny egenkontroll</button><button class="btn sm" data-pe="'+i+'">Ändra</button><button class="btn sm" data-pd="'+i+'">Radera</button></div></div></div>').join(''):'<div class="empty">Inga projekt ännu. Fyll i nedan och spara.</div>'}
 function pjForm(p){pjEdit=p?p.id:null;PF.forEach(([k])=>$('#pj-'+k).value=p?p[k]||'':'');$('#pj-h').textContent=p?'Ändra projekt':'Nytt projekt';$('#pj-new').hidden=!p}
 $('#pj-new').onclick=()=>pjForm(null);
 $('#pj-save').onclick=()=>{const o={};PF.forEach(([k])=>o[k]=$('#pj-'+k).value.trim());if(!o.pn){toast('Skriv ett projektnamn');return}
@@ -927,7 +934,7 @@ const dgal=k=>'<div class="pt" id="dg-gal-'+k+'" style="margin:8px 0 0"></div><l
 const hrs=['2','3','4','5','6','7','8','9','10','11','12'];
 function drawDag(){if(!dag)newDag();const D=dag,tot=D.staff.reduce((a,p)=>a+num(p.h),0);
  let h='<div class="card"><div class="ch"><h3>Projekt och dag</h3></div>'
- +'<button class="pick" id="dg-pp">'+I_PROJ+'<span><b>'+esc(D.pn||'Välj projekt')+'</b><small>'+(D.pn?'Byt projekt':'Från listan – eller skriv eget nedan')+'</small></span>'+I_LIST+'</button>'
+ +'<button class="pick" id="dg-pp">'+I_PROJ+'<span><b>'+esc(D.pn||'Välj projekt')+'</b><small>'+(D.pn?esc(D.adr||'Byt projekt'):'Från listan – eller skriv eget nedan')+'</small></span>'+I_LIST+'</button>'
  +'<div class="grid"><div><label class="f" for="dg-pn">Projektnamn</label><input id="dg-pn" data-dk="pn" value="'+esc(D.pn)+'" autocomplete="off" placeholder="Eget projekt"></div><div><label class="f" for="dg-pnr">Projektnr</label><input id="dg-pnr" data-dk="pnr" value="'+esc(D.pnr)+'" autocomplete="off"></div>'
  +'<div class="w"><label class="f" for="dg-adr">Adress</label><input id="dg-adr" data-dk="adr" value="'+esc(D.adr)+'" autocomplete="off"></div>'
  +'<div><label class="f" for="dg-dat">Datum</label><input type="date" id="dg-dat" data-dk="dat" value="'+esc(D.dat)+'"></div><div><label class="f">Veckodag</label><div class="ro">'+esc(wday(D.dat))+'</div></div>'
@@ -949,7 +956,7 @@ function drawDag(){if(!dag)newDag();const D=dag,tot=D.staff.reduce((a,p)=>a+num(
  h+='<div class="card"><div class="ch"><h3>Signering</h3></div><label class="f" for="dg-sname">Namnförtydligande</label><input id="dg-sname" data-dk="sname" value="'+esc(D.sname)+'" autocomplete="off"><div id="dg-sig"></div></div>';
  $('#dag-form').innerHTML=h;['ph','hph'].forEach(dGal);const el=$('#dg-sig');el.innerHTML=sigSlot('Underskrift',D.sig,'dag');const im=el.querySelector('img');if(im)im.src=D.sig.src}
 function dGal(k){const el=$('#dg-gal-'+k);if(!el)return;el.innerHTML=dag[k].map((p,i)=>thumb('d'+k+'|'+i)).join('');el.querySelectorAll('img').forEach((im,i)=>im.src=dag[k][i].src)}
-$('#dag-form').addEventListener('input',e=>{const k=e.target.dataset.dk;if(k){dag[k]=e.target.value;if(k==='dat'){const w=$('#dag-form .ro');if(w)w.textContent=wday(dag.dat)}dagDraft()}});
+$('#dag-form').addEventListener('input',e=>{const k=e.target.dataset.dk;if(k){dag[k]=e.target.value;if(['pnr','adr'].includes(k))liveProj(dag);if(k==='dat'){const w=$('#dag-form .ro');if(w)w.textContent=wday(dag.dat)}dagDraft()}});
 $('#dag-form').addEventListener('change',async e=>{const t=e.target;if(t.dataset.dk){dag[t.dataset.dk]=t.value;dagDraft()}
  if(t.dataset.sth!=null){dag.staff[+t.dataset.sth].h=t.value;drawDag();dagDraft()}
  if(t.dataset.dph){const k=t.dataset.dph,f=t.files[0];t.value='';if(!f)return;try{dag[k].push(await shrink(f,1400,'image/jpeg',stampTxt(dag.pn,k==='hph'?'Hinder':'Dagbok')));dGal(k);dagDraft()}catch(_){toast('Kunde inte läsa bilden')}}});
@@ -971,7 +978,7 @@ $('#dag-form').addEventListener('click',e=>{const b=e.target.closest('button');i
 async function saveDag(){const D=dag;D.pn=(D.pn||'').trim();if(!D.pn&&!D.work&&!D.mom.length){toast('Välj projekt eller fyll i arbete');return null}
  const r={...JSON.parse(JSON.stringify(D)),id:D.id||'dag'+Date.now(),kind:'dag',created:D.created||Date.now(),by:settings.name,proj:D.pn,date:D.dat,title:'Byggdagbok '+D.dat};
  let ch=false;['ue','where','besok','hinfo'].forEach(k=>{if(r[k])ch=addList('dag:t:'+k,r[k])||ch});if(ch)saveLists();
- if(r.pn&&!projects.some(p=>(p.pn||'').toLowerCase()===r.pn.toLowerCase())){projects.unshift({id:'p'+Date.now(),pn:r.pn,pnr:r.pnr||'',adr:r.adr||''});saveProjects();drawProjects()}
+ syncProj({pn:r.pn,pnr:r.pnr,adr:r.adr});
  await put(r);await load();newDag({pn:r.pn,pnr:r.pnr,adr:r.adr,t1:r.t1,t2:r.t2});await put({id:'_dagdraft',v:dag});drawDag();$('#dag-edit').textContent='';scrollTo(0,0);toast('Dagboken sparad');return r.id}
 $('#dag-save').onclick=saveDag;$('#dag-send').onclick=async()=>{const id=await saveDag();if(id)openSend(id)};
 function dagRows(r){return [['Väder',[(r.weather||[]).join(', '),r.temp!==''&&r.temp!=null?r.temp+' °C':''].filter(Boolean).join(', ')+(r.wImp==='ja'?' (påverkade arbetet)':'')],['Bemanning',(r.staff||[]).map(p=>p.n+' '+p.h+' h').join(', ')+(r.ue?' · '+r.ue:'')],['Moment',(r.mom||[]).join(', ')],['Plats',r.where],['Utfört',r.work],['Maskiner',(r.mask||[]).join(', ')],['Leveranser',r.lev],['Hinder',r.hinder==='ja'?[(r.htyp||[]).join(', '),r.hloss?'tidsförlust '+r.hloss+(r.hloss==='Hela dagen'?'':' h'):'',r.htext,r.hinfo?'meddelat '+r.hinfo:''].filter(Boolean).join(' – '):'Nej'],['Tillbud',r.till==='ja'?r.ttext||'Ja':'Nej'],['ÄTA',r.ata==='ja'?r.atext||'Ja':'Nej'],['Besök',r.besok],['Övrigt',r.note]].filter(x=>x[1])}
@@ -1265,7 +1272,7 @@ function migrate(r){if(r.kind!=='ek')return r;if(!r.tpl){const it={};if(r.prod)i
  r={id:r.id,kind:'ek',tpl:'foder',created:r.created,head:{pn:r.proj,dat:r.date},led:{},it,ph:r.ph.mfg?[r.ph.mfg]:[],note:[r.mfg?'Tillverkningsdatum: '+r.mfg:'',r.note].filter(Boolean).join('\n'),by:r.by}}
  if(!r.obs)r.obs=(r.ph||[]).map(p=>({ph:p,text:''}));r.rows=r.rows||[];r.units=r.units||1;r.tx=r.tx||{};r.led=r.led||{};if(!TPL[r.tpl])r.tpl='foder';return r}
 async function load(){const a=await all();const s=a.find(x=>x.id==='_settings');if(s){settings={ocr:s.ocr,stamp:s.stamp,lastBackup:s.lastBackup,cloud:s.cloud||'',keepNext:!!s.keepNext,brand:s.brand||'',name:s.name||'',co:s.co||'',logo:s.logo||null,rc:(s.rc||[]).concat([{n:'',e:''},{n:'',e:''},{n:'',e:''}]).slice(0,3)}}applyTheme();
- const L=a.find(x=>x.id==='_lists');if(L)lists=L.v||{};const Df=a.find(x=>x.id==='_defs');if(Df)defs=Df.v||{};const P=a.find(x=>x.id==='_projects');if(P)projects=P.v||[];const DD=a.find(x=>x.id==='_dagdraft');if(DD&&DD.v&&!dag){dag=DD.v;['hph','ph','staff','weather','mom','mask','htyp'].forEach(k=>dag[k]=dag[k]||[])}const FO=a.find(x=>x.id==='_folders');if(FO)folders=FO.v||[];const MX=a.find(x=>x.id==='_mix');if(MX&&MX.v)mix=MX.v;mix.branches=mix.branches||{};Object.keys(mix.branches).forEach(k=>{if(!k.includes('|')){mix.branches[k+'||']=mix.branches[k];delete mix.branches[k]}});if(mix.lastG&&!String(mix.lastG).includes('|'))mix.lastG+='||';mix.packs=mix.packs||[];if(!mix.res.some(r=>r.id==='r_ep'))mix.res.push({...RES0[1]});gInit();if(mu==='st')gLoad();drawMixLists();drawMixSel();
+ const L=a.find(x=>x.id==='_lists');if(L)lists=L.v||{};const Df=a.find(x=>x.id==='_defs');if(Df)defs=Df.v||{};const P=a.find(x=>x.id==='_projects');if(P)projects=P.v||[];projects.forEach((p,i)=>{if(!p.id)p.id='p'+(Date.now()+i)});{let ch=false;projects.forEach(p=>{if(p.adr&&p.pnr)return;const R0=a.filter(x=>(x.kind==='ek'&&x.head&&(x.head.pn||'').trim().toLowerCase()===(p.pn||'').trim().toLowerCase())||(x.kind==='dag'&&(x.pn||'').trim().toLowerCase()===(p.pn||'').trim().toLowerCase())).sort((x,y)=>(y.created||0)-(x.created||0));for(const x of R0){const h=x.kind==='ek'?x.head:x;['adr','pnr'].forEach(k=>{if(!p[k]&&h[k]){p[k]=h[k];ch=true}})}});if(ch)put({id:'_projects',v:projects})}const DD=a.find(x=>x.id==='_dagdraft');if(DD&&DD.v&&!dag){dag=DD.v;['hph','ph','staff','weather','mom','mask','htyp'].forEach(k=>dag[k]=dag[k]||[])}const FO=a.find(x=>x.id==='_folders');if(FO)folders=FO.v||[];const MX=a.find(x=>x.id==='_mix');if(MX&&MX.v)mix=MX.v;mix.branches=mix.branches||{};Object.keys(mix.branches).forEach(k=>{if(!k.includes('|')){mix.branches[k+'||']=mix.branches[k];delete mix.branches[k]}});if(mix.lastG&&!String(mix.lastG).includes('|'))mix.lastG+='||';mix.packs=mix.packs||[];if(!mix.res.some(r=>r.id==='r_ep'))mix.res.push({...RES0[1]});gInit();if(mu==='st')gLoad();drawMixLists();drawMixSel();
  recs=a.filter(x=>x.id[0]!=='_').map(migrate).sort((x,y)=>y.created-x.created);drawList();drawProjects()}
 use('mcp').then(m=>{if(!m){$('#sh-ol').hidden=true;$('#sh-mail').hidden=false}}).catch(()=>{$('#sh-ol').hidden=true;$('#sh-mail').hidden=false});
 gInit();drawMixLists();drawMixSel();estCalc();
