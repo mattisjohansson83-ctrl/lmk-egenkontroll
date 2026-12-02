@@ -159,6 +159,17 @@ body.cust .stbar,body.cust #mix-card{display:none}
 .crumbs button{border:0;background:none;color:var(--acc);font-weight:700;font-size:17px;padding:6px 2px;cursor:pointer;min-height:40px}
 .crumbs b{color:var(--ink);font-size:17px}
 .it.fold .im{background:var(--soft)}
+.dcs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.dc{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.dc.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.dc.ed{border-style:dashed;color:var(--mute);background:none}
+.dyn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px}.dyn span{font-weight:600}.dyn .seg{flex:0 0 150px}
+.dtb{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}.dtb .btn svg{width:18px;height:18px;margin-right:4px}
+.dst{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.ro{min-height:52px;display:flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:700;text-transform:capitalize}
+.hcard{border:2px solid #fca5a5}
+.cnt{font-size:14px;color:var(--mute);font-weight:600}
+.ty-dag{color:#0e7490!important}
 .keep{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;margin:12px 0 0;padding:12px 14px;border:2px dashed var(--line);border-radius:14px;background:var(--card);cursor:pointer}
 .keep:has(input:checked){border:2px solid var(--acc);background:var(--soft)}
 .keep b{display:block;font-size:17px}.keep small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
@@ -186,9 +197,9 @@ body.cust .stbar,body.cust #mix-card{display:none}
 .it.cmp [data-more].on{background:var(--soft)}
 .empty{color:var(--mute);text-align:center;padding:22px 8px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-nav button i{width:46px!important}
-nav button{min-height:68px;border:0;background:none;color:var(--mute);font-size:11px;font-weight:600;display:grid;place-items:center;align-content:center;gap:3px;cursor:pointer}
+nav div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+nav button i{width:42px!important}
+nav button{min-height:68px;border:0;background:none;color:var(--mute);font-size:10.5px;letter-spacing:-.01em;padding:0;font-weight:600;display:grid;place-items:center;align-content:center;gap:3px;cursor:pointer}
 nav button i{display:grid;place-items:center;width:52px;height:30px;border-radius:15px}
 nav button svg{width:22px;height:22px}
 nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
@@ -294,6 +305,13 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
   <p class="note" id="ata-edit"></p>
 </section>
 
+<section class="view" id="v-dag">
+  <h2 class="title" style="color:#fff">Byggdagbok</h2>
+  <div id="dag-form"></div>
+  <div class="bar"><button class="btn" id="dag-save">Spara</button><button class="btn pri" id="dag-send">Spara &amp; skicka</button></div>
+  <p class="note" id="dag-edit"></p>
+</section>
+
 <section class="view" id="v-mix">
   <h2 class="title" style="color:#fff">Blandning</h2>
   <div class="card">
@@ -367,7 +385,7 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
 
 <section class="view" id="v-list">
   <h2 class="title" style="color:#fff">Sparade</h2>
-  <div class="seg"><button class="on" data-f="dir">Projekt</button><button data-f="all">Alla</button><button data-f="ek">Kontroller</button><button data-f="ata">ÄTA</button></div>
+  <div class="seg"><button class="on" data-f="dir">Projekt</button><button data-f="all">Alla</button><button data-f="ek">Kontroller</button><button data-f="ata">ÄTA</button><button data-f="dag">Dagbok</button></div>
   <div id="dirbar"></div>
   <div class="card list" id="list"></div>
   <div class="bar" id="selbar" hidden style="grid-template-columns:auto auto minmax(0,1fr)"><button class="btn" id="sel-mv">Flytta</button><button class="btn" id="sel-pdf">PDF</button><button class="btn pri" id="sel-send">Skicka valda</button></div>
@@ -405,6 +423,7 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
 <nav><div>
   <button data-v="ek" class="on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM8.5 13l2.5 2.5 4.5-5"/></svg></i>Kontroll</button>
   <button data-v="ata"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></i>ÄTA</button>
+  <button data-v="dag"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg></i>Dagbok</button>
   <button data-v="mix"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></i>Blandning</button>
   <button data-v="proj"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></i>Projekt</button>
   <button data-v="list"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></i>Sparade</button>
@@ -889,16 +908,97 @@ $('#ek-save').onclick=saveEk;$('#ata-save').onclick=saveAta;
 $('#ek-send').onclick=async()=>{ek.status='done';const id=await saveEk();if(id)openSend(id)};
 $('#ata-send').onclick=async()=>{const id=await saveAta();if(id)openSend(id)};
 
+
+/* ---------- byggdagbok ---------- */
+const DAGDEF={'dag:vader':['Sol','Halvklart','Mulet','Regn','Snö','Blåsigt','Dimma','Frost'],
+ 'dag:mom':['Etablering','Rensning/spolning','Filmning före','Fräsning','Foderinstallation','Härdning','Grenrenovering','Packare','Sprayrenovering','Återmontering','Filmning efter','Täthetsprovning','Städning','Avetablering'],
+ 'dag:mask':['Spolbil','Filmutrustning','Fräsrobot','Inversionstrumma','Ångpanna/värmeaggregat','Kompressor','Generator','Servicebil','Släpvagn'],
+ 'dag:hind':['Väntan på tillträde','Boende ej hemma','Vatten/avlopp ej avstängt','Material saknas','Ritning/beslut saknas','Annan entreprenör i vägen','Fel i befintligt rör','Maskinfel','Väder'],
+ 'dag:pers':[]};
+const dL=k=>{if(!lists[k]){lists[k]=(DAGDEF[k]||[]).slice();if(k==='dag:pers'&&settings.name)lists[k].unshift(settings.name)}return lists[k]};
+const WD=['sön','mån','tis','ons','tor','fre','lör'],wday=d=>{try{return WD[new Date(d+'T12:00').getDay()]}catch(_){return ''}};
+let dag=null,dagT=null;
+function newDag(keep){dag={id:null,pn:'',pnr:'',adr:'',dat:today(),t1:'07:00',t2:'16:00',weather:[],temp:'',wImp:'nej',staff:[],ue:'',mom:[],where:'',work:'',mask:[],lev:'',hinder:'nej',htyp:[],hloss:'',htext:'',hinfo:'',hph:[],till:'nej',ttext:'',ata:'nej',atext:'',besok:'',note:'',ph:[],sig:null,sname:settings.name||'',...(keep||{})}}
+const dagDraft=()=>{clearTimeout(dagT);dagT=setTimeout(()=>put({id:'_dagdraft',v:dag}),400)};
+const dchips=(k,sel,multi=true)=>'<div class="dcs">'+dL(k).map(x=>'<button class="dc'+(sel.includes(x)?' on':'')+'" data-dc="'+esc(k)+'" data-dv="'+esc(x)+'">'+esc(x)+'</button>').join('')+'<button class="dc ed" data-dce="'+esc(k)+'">+ Ändra lista</button></div>';
+const dyn=(k,lab)=>'<div class="dyn"><span>'+esc(lab)+'</span><div class="seg" style="margin:0"><button data-yn="'+k+'" data-yv="nej"'+(dag[k]==='nej'?' class="on"':'')+'>Nej</button><button data-yn="'+k+'" data-yv="ja"'+(dag[k]==='ja'?' class="on"':'')+'>Ja</button></div></div>';
+const dtxt=(k,lab,ph,area=true)=>'<label class="f" for="dg-'+k+'">'+esc(lab)+'</label>'+(area?'<textarea id="dg-'+k+'" data-dk="'+k+'" placeholder="'+esc(ph||'')+'">'+esc(dag[k]||'')+'</textarea>':'<input id="dg-'+k+'" data-dk="'+k+'" autocomplete="off" placeholder="'+esc(ph||'')+'" value="'+esc(dag[k]||'')+'">')+'<div class="dtb"><button class="btn sm" data-dtp="'+k+'">'+I_LIST+'Sparade texter</button><button class="btn sm" data-dts="'+k+'">Spara texten</button></div>';
+const dgal=k=>'<div class="pt" id="dg-gal-'+k+'" style="margin:8px 0 0"></div><label class="add"><input type="file" accept="image/*" capture="environment" data-dph="'+k+'">'+I_CAM+(k==='hph'?'Fota hindret':'Ta foto')+'</label>';
+const hrs=['2','3','4','5','6','7','8','9','10','11','12'];
+function drawDag(){if(!dag)newDag();const D=dag,tot=D.staff.reduce((a,p)=>a+num(p.h),0);
+ let h='<div class="card"><div class="ch"><h3>Projekt och dag</h3></div>'
+ +'<button class="pick" id="dg-pp">'+I_PROJ+'<span><b>'+esc(D.pn||'Välj projekt')+'</b><small>'+(D.pn?'Byt projekt':'Från listan – eller skriv eget nedan')+'</small></span>'+I_LIST+'</button>'
+ +'<div class="grid"><div><label class="f" for="dg-pn">Projektnamn</label><input id="dg-pn" data-dk="pn" value="'+esc(D.pn)+'" autocomplete="off" placeholder="Eget projekt"></div><div><label class="f" for="dg-pnr">Projektnr</label><input id="dg-pnr" data-dk="pnr" value="'+esc(D.pnr)+'" autocomplete="off"></div>'
+ +'<div class="w"><label class="f" for="dg-adr">Adress</label><input id="dg-adr" data-dk="adr" value="'+esc(D.adr)+'" autocomplete="off"></div>'
+ +'<div><label class="f" for="dg-dat">Datum</label><input type="date" id="dg-dat" data-dk="dat" value="'+esc(D.dat)+'"></div><div><label class="f">Veckodag</label><div class="ro">'+esc(wday(D.dat))+'</div></div>'
+ +'<div><label class="f" for="dg-t1">Start</label><input type="time" id="dg-t1" data-dk="t1" value="'+esc(D.t1)+'"></div><div><label class="f" for="dg-t2">Slut</label><input type="time" id="dg-t2" data-dk="t2" value="'+esc(D.t2)+'"></div></div>'
+ +'<button class="btn" id="dg-prev" style="width:100%;margin-top:12px">Samma som förra dagen</button></div>';
+ h+='<div class="card"><div class="ch"><h3>Väder</h3></div>'+dchips('dag:vader',D.weather)
+ +'<div class="grid" style="margin-top:8px"><div><label class="f" for="dg-temp">Temperatur</label><select id="dg-temp" data-dk="temp"><option value="">–</option>'+Array.from({length:56},(_,i)=>i-20).map(t=>'<option'+(String(t)===String(D.temp)?' selected':'')+' value="'+t+'">'+t+' °C</option>').join('')+'</select></div></div>'
+ +dyn('wImp','Påverkade vädret arbetet?')+'</div>';
+ h+='<div class="card"><div class="ch"><h3>Bemanning</h3><span class="cnt">'+D.staff.length+' pers · '+fnum(tot)+' h</span></div>'+dchips('dag:pers',D.staff.map(p=>p.n))
+ +D.staff.map((p,i)=>'<div class="dst"><b>'+esc(p.n)+'</b><select data-sth="'+i+'" aria-label="Timmar för '+esc(p.n)+'">'+hrs.concat(hrs.includes(String(p.h))?[]:[String(p.h)]).map(x=>'<option'+(String(p.h)===x?' selected':'')+' value="'+x+'">'+x+' h</option>').join('')+'</select></div>').join('')
+ +dtxt('ue','Underentreprenörer / andra på plats','t.ex. Rörfirma AB, 2 pers',false)+'</div>';
+ h+='<div class="card"><div class="ch"><h3>Utfört arbete</h3></div>'+dchips('dag:mom',D.mom)+dtxt('where','Var (stammar, lägenheter, plan)','t.ex. S7–S9, lgh 1101–1104',false)+dtxt('work','Beskrivning','Vad gjordes idag?')+'</div>';
+ h+='<div class="card"><div class="ch"><h3>Maskiner och material</h3></div>'+dchips('dag:mask',D.mask)+dtxt('lev','Leveranser / material','t.ex. 2 st foder DN100 levererade')+'</div>';
+ h+='<div class="card'+(D.hinder==='ja'?' hcard':'')+'"><div class="ch"><h3>Hinder och störningar</h3></div>'+dyn('hinder','Stötte ni på hinder idag?')
+ +(D.hinder==='ja'?dchips('dag:hind',D.htyp)+'<div class="grid" style="margin-top:8px"><div><label class="f" for="dg-hloss">Tidsförlust (timmar)</label><select id="dg-hloss" data-dk="hloss"><option value="">–</option>'+['0,5','1','1,5','2','3','4','5','6','8','Hela dagen'].map(x=>'<option'+(x===D.hloss?' selected':'')+'>'+x+'</option>').join('')+'</select></div><div><label class="f" for="dg-hinfo">Meddelat till</label><input id="dg-hinfo" data-dk="hinfo" value="'+esc(D.hinfo)+'" autocomplete="off" placeholder="t.ex. beställare"></div></div>'+dtxt('htext','Beskriv hindret','Vad hände och hur påverkar det tidplanen?')+dgal('hph'):'')+'</div>';
+ h+='<div class="card"><div class="ch"><h3>Säkerhet och ÄTA</h3></div>'+dyn('till','Tillbud eller olycka?')+(D.till==='ja'?dtxt('ttext','Beskriv tillbudet','Vad hände, åtgärd'):'')
+ +dyn('ata','ÄTA-arbete idag?')+(D.ata==='ja'?dtxt('atext','Beskriv ÄTA','Görs som eget ÄTA-dokument under fliken ÄTA'):'')+'</div>';
+ h+='<div class="card"><div class="ch"><h3>Besök och övrigt</h3></div>'+dtxt('besok','Besök / möten','t.ex. Besiktning med beställaren',false)+dtxt('note','Övrigt','Övrigt att notera')+'<label class="f">Foton</label>'+dgal('ph')+'</div>';
+ h+='<div class="card"><div class="ch"><h3>Signering</h3></div><label class="f" for="dg-sname">Namnförtydligande</label><input id="dg-sname" data-dk="sname" value="'+esc(D.sname)+'" autocomplete="off"><div id="dg-sig"></div></div>';
+ $('#dag-form').innerHTML=h;['ph','hph'].forEach(dGal);const el=$('#dg-sig');el.innerHTML=sigSlot('Underskrift',D.sig,'dag');const im=el.querySelector('img');if(im)im.src=D.sig.src}
+function dGal(k){const el=$('#dg-gal-'+k);if(!el)return;el.innerHTML=dag[k].map((p,i)=>thumb('d'+k+'|'+i)).join('');el.querySelectorAll('img').forEach((im,i)=>im.src=dag[k][i].src)}
+$('#dag-form').addEventListener('input',e=>{const k=e.target.dataset.dk;if(k){dag[k]=e.target.value;if(k==='dat'){const w=$('#dag-form .ro');if(w)w.textContent=wday(dag.dat)}dagDraft()}});
+$('#dag-form').addEventListener('change',async e=>{const t=e.target;if(t.dataset.dk){dag[t.dataset.dk]=t.value;dagDraft()}
+ if(t.dataset.sth!=null){dag.staff[+t.dataset.sth].h=t.value;drawDag();dagDraft()}
+ if(t.dataset.dph){const k=t.dataset.dph,f=t.files[0];t.value='';if(!f)return;try{dag[k].push(await shrink(f,1400,'image/jpeg',stampTxt(dag.pn,k==='hph'?'Hinder':'Dagbok')));dGal(k);dagDraft()}catch(_){toast('Kunde inte läsa bilden')}}});
+function dToggle(k,v){const D=dag;if(k==='dag:pers'){const i=D.staff.findIndex(p=>p.n===v);if(i>=0)D.staff.splice(i,1);else D.staff.push({n:v,h:'8'})}else{const a=k==='dag:vader'?D.weather:k==='dag:mom'?D.mom:k==='dag:mask'?D.mask:D.htyp;const i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v)}drawDag();dagDraft()}
+$('#dag-form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.dc){dToggle(b.dataset.dc,b.dataset.dv);return}
+ if(b.dataset.dce){const k=b.dataset.dce;dL(k);valuePicker(k,{'dag:vader':'Väder','dag:pers':'Personal','dag:mom':'Moment','dag:mask':'Maskiner','dag:hind':'Hinder'}[k]||'Lista',v=>{dToggle(k,v)});return}
+ if(b.dataset.yn){dag[b.dataset.yn]=b.dataset.yv;drawDag();dagDraft();return}
+ if(b.dataset.dtp){const k=b.dataset.dtp;valuePicker('dag:t:'+k,'Sparade texter',v=>{const cur=(dag[k]||'').trim();dag[k]=cur&&!cur.includes(v)&&b.closest('.card').querySelector('textarea[data-dk="'+k+'"]')?cur+'\n'+v:v;drawDag();dagDraft()});return}
+ if(b.dataset.dts){const k=b.dataset.dts,val=(dag[k]||'').trim();if(!val){toast('Skriv något först');return}addList('dag:t:'+k,val);saveLists();toast('Texten sparad – välj den under Sparade texter');return}
+ if(b.dataset.rm){const[g,i]=b.dataset.rm.split('|');const k=g.slice(1);if(dag[k]){dag[k].splice(+i,1);dGal(k);dagDraft()}return}
+ if(b.dataset.sig==='dag'){openSig('Underskrift',sg=>{dag.sig=sg;drawDag();dagDraft()});return}
+ if(b.dataset.sigdel==='dag'){dag.sig=null;drawDag();dagDraft();return}
+ if(b.id==='dg-pp'){projectPicker(p=>{dag.pn=p.pn||'';dag.pnr=p.pnr||'';dag.adr=p.adr||'';drawDag();dagDraft()});return}
+ if(b.id==='dg-prev'){const P=recs.filter(r=>r.kind==='dag'&&r.id!==dag.id&&(!dag.pn||r.pn===dag.pn)).sort((a,b)=>(b.dat||'').localeCompare(a.dat||'')||b.created-a.created)[0];
+  if(!P){toast('Ingen tidigare dagbok'+(dag.pn?' för '+dag.pn:''));return}
+  const keep={pn:P.pn,pnr:P.pnr,adr:P.adr,t1:P.t1,t2:P.t2,staff:JSON.parse(JSON.stringify(P.staff||[])),ue:P.ue||'',mom:[...(P.mom||[])],where:P.where||'',work:P.work||'',mask:[...(P.mask||[])],weather:[...(P.weather||[])],temp:P.temp||''};
+  newDag({...keep,id:dag.id,created:dag.created});drawDag();dagDraft();toast('Hämtat från '+P.dat+' – ändra det som skiljer');return}});
+async function saveDag(){const D=dag;D.pn=(D.pn||'').trim();if(!D.pn&&!D.work&&!D.mom.length){toast('Välj projekt eller fyll i arbete');return null}
+ const r={...JSON.parse(JSON.stringify(D)),id:D.id||'dag'+Date.now(),kind:'dag',created:D.created||Date.now(),by:settings.name,proj:D.pn,date:D.dat,title:'Byggdagbok '+D.dat};
+ let ch=false;['ue','where','besok','hinfo'].forEach(k=>{if(r[k])ch=addList('dag:t:'+k,r[k])||ch});if(ch)saveLists();
+ if(r.pn&&!projects.some(p=>(p.pn||'').toLowerCase()===r.pn.toLowerCase())){projects.unshift({id:'p'+Date.now(),pn:r.pn,pnr:r.pnr||'',adr:r.adr||''});saveProjects();drawProjects()}
+ await put(r);await load();newDag({pn:r.pn,pnr:r.pnr,adr:r.adr,t1:r.t1,t2:r.t2});await put({id:'_dagdraft',v:dag});drawDag();$('#dag-edit').textContent='';scrollTo(0,0);toast('Dagboken sparad');return r.id}
+$('#dag-save').onclick=saveDag;$('#dag-send').onclick=async()=>{const id=await saveDag();if(id)openSend(id)};
+function dagRows(r){return [['Väder',[(r.weather||[]).join(', '),r.temp!==''&&r.temp!=null?r.temp+' °C':''].filter(Boolean).join(', ')+(r.wImp==='ja'?' (påverkade arbetet)':'')],['Bemanning',(r.staff||[]).map(p=>p.n+' '+p.h+' h').join(', ')+(r.ue?' · '+r.ue:'')],['Moment',(r.mom||[]).join(', ')],['Plats',r.where],['Utfört',r.work],['Maskiner',(r.mask||[]).join(', ')],['Leveranser',r.lev],['Hinder',r.hinder==='ja'?[(r.htyp||[]).join(', '),r.hloss?'tidsförlust '+r.hloss+(r.hloss==='Hela dagen'?'':' h'):'',r.htext,r.hinfo?'meddelat '+r.hinfo:''].filter(Boolean).join(' – '):'Nej'],['Tillbud',r.till==='ja'?r.ttext||'Ja':'Nej'],['ÄTA',r.ata==='ja'?r.atext||'Ja':'Nej'],['Besök',r.besok],['Övrigt',r.note]].filter(x=>x[1])}
+function pdfDag(r,base){const P=Doc('Byggdagbok','Byggdagbok · '+[r.pn,r.dat].filter(Boolean).join(' · '),false,base);
+ P.title('Byggdagbok',[r.pn,r.dat+' ('+wday(r.dat)+')'].filter(Boolean).join(' · '));
+ P.box([['Projekt',r.pn],['Projektnr',r.pnr],['Adress',r.adr],['Datum',r.dat+' '+wday(r.dat)],['Arbetstid',[r.t1,r.t2].filter(Boolean).join('–')],['Upprättad av',[r.by||settings.name,settings.co].filter(Boolean).join(', ')]],3);
+ P.h2('Väder');P.box([['Väder',(r.weather||[]).join(', ')],['Temperatur',r.temp!==''&&r.temp!=null?r.temp+' °C':''],['Påverkade arbetet',r.wImp==='ja'?'Ja':'Nej']],3);
+ const st=r.staff||[];if(st.length){P.h2('Bemanning');P.table([{l:'Namn',w:75,left:1},{l:'Timmar',w:25}],st.map(p=>[p.n,p.h+' h']).concat([['Totalt',fnum(st.reduce((a,p)=>a+num(p.h),0))+' h']]),9)}
+ P.para(r.ue,'Underentreprenörer / andra på plats');
+ P.h2('Utfört arbete');P.box([['Moment',(r.mom||[]).join(', '),3],['Plats',r.where,3]],3);P.para(r.work,'');
+ P.para((r.mask||[]).join(', '),'Maskiner och utrustning');P.para(r.lev,'Leveranser / material');
+ P.h2('Hinder och störningar');if(r.hinder==='ja'){P.box([['Typ',(r.htyp||[]).join(', ')],['Tidsförlust',r.hloss?(r.hloss+(r.hloss==='Hela dagen'?'':' h')):''],['Meddelat till',r.hinfo]],3);P.para(r.htext,'')}else P.para('Inga hinder eller störningar.','');
+ P.h2('Säkerhet och ÄTA');P.box([['Tillbud/olycka',r.till==='ja'?'Ja':'Nej'],['ÄTA-arbete',r.ata==='ja'?'Ja':'Nej']],2);if(r.till==='ja')P.para(r.ttext,'Tillbud');if(r.ata==='ja')P.para(r.atext,'ÄTA');
+ P.para(r.besok,'Besök / möten');P.para(r.note,'Övrigt');
+ P.h2('Signering');P.signs([['Namnförtydligande',r.sname||r.by||''],['Underskrift','',r.sig],['Datum',r.dat||'']]);
+ P.photos((r.hph||[]).map((p,i)=>['Hinder '+(i+1),r.htext||'',p]).concat((r.ph||[]).map((p,i)=>['Foto '+(i+1),'',p])));return P.finish()}
+
 /* ---------- lista ---------- */
-const titleOf=r=>r.kind==='ek'?'Egenkontroll '+(TPL[r.tpl]?TPL[r.tpl].name.toLowerCase():'')+(r.led&&r.led.str?' – '+r.led.str:''):(r.title||'ÄTA');
-const metaOf=r=>r.kind==='ek'?[r.head.pn,r.head.dat,TPL[r.tpl].kind==='rows'&&r.rows.length?r.rows.length+' '+(TPL[r.tpl].row==='Gren'?'grenar':'lgh'):''].filter(Boolean).join(' · '):[r.proj,r.date,kr(r.price)].filter(Boolean).join(' · ');
-const firstPh=r=>r.kind==='ek'?(Object.values(r.it).map(s=>s.ph).find(Boolean)||(r.rows.find(w=>w.ph&&w.ph[0])||{ph:[]}).ph[0]||(r.obs.find(o=>o.ph)||{}).ph):r.ph[0];
+const titleOf=r=>r.kind==='dag'?'Byggdagbok '+(r.dat||''):r.kind==='ek'?'Egenkontroll '+(TPL[r.tpl]?TPL[r.tpl].name.toLowerCase():'')+(r.led&&r.led.str?' – '+r.led.str:''):(r.title||'ÄTA');
+const metaOf=r=>r.kind==='dag'?[r.pn,(r.staff||[]).length?r.staff.length+' pers':'',r.hinder==='ja'?'hinder':''].filter(Boolean).join(' · '):r.kind==='ek'?[r.head.pn,r.head.dat,TPL[r.tpl].kind==='rows'&&r.rows.length?r.rows.length+' '+(TPL[r.tpl].row==='Gren'?'grenar':'lgh'):''].filter(Boolean).join(' · '):[r.proj,r.date,kr(r.price)].filter(Boolean).join(' · ');
+const firstPh=r=>r.kind==='dag'?((r.hph||[])[0]||(r.ph||[])[0]):r.kind==='ek'?(Object.values(r.it).map(s=>s.ph).find(Boolean)||(r.rows.find(w=>w.ph&&w.ph[0])||{ph:[]}).ph[0]||(r.obs.find(o=>o.ph)||{}).ph):r.ph[0];
 const I_DIR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/></svg>';
 const sentTag=r=>r.sent?'<span class="sent">Skickad '+esc(r.sent.slice(8)+'/'+r.sent.slice(5,7))+'</span>':'';
-function whereOf(r){if(r.kind!=='ek')return r.title||'';const D=TPL[r.tpl]||{};if(r.led&&r.led.str)return r.led.str;if(D.kind==='rows'&&r.rows&&r.rows.length){const k=D.row==='Gren'?'str':'lgh',v=[...new Set(r.rows.map(w=>(w[k]||'').trim()).filter(Boolean))];if(v.length)return (D.row==='Gren'?'':'Lgh ')+v.slice(0,3).join(', ')+(v.length>3?' +'+(v.length-3):'')}return ''}
-function itemHtml2(r){const id=esc(r.id),ty=r.kind==='ek'?(TPL[r.tpl]?TPL[r.tpl].name:''):'ÄTA',w=whereOf(r),inP=filter==='dir'&&openDir;
- const meta=(r.kind==='ek'?[inP?'':r.head.pn,r.head.dat,TPL[r.tpl]&&TPL[r.tpl].kind==='rows'&&r.rows.length?r.rows.length+' '+(TPL[r.tpl].row==='Gren'?'gren'+(r.rows.length>1?'ar':''):'lgh'):'',r.obs&&r.obs.length?r.obs.length+' avvik.':'']:[inP?'':r.proj,r.date,kr(r.price)]).filter(Boolean).join(' · ');
- return '<div class="it sel cmp"><label class="sk"><input type="checkbox" class="c" data-sel="'+id+'"'+(sel.has(r.id)?' checked':'')+' aria-label="Markera"></label><button class="ic" data-ed="'+id+'" aria-label="Öppna">'+(firstPh(r)?'<span class="im"><img alt=""></span>':'')+'<span class="tt"><b class="ty ty-'+(r.kind==='ek'?r.tpl:'ata')+'">'+esc(ty)+'</b>'+(w&&r.kind==='ek'?'<span class="wh">'+esc(w)+'</span>':r.kind!=='ek'?'<span class="wh">'+esc(w)+'</span>':'<span class="wh no">Ingen plats angiven</span>')+'</span><span class="m">'+esc(meta)+(meta?' ':'')+(r.status==='draft'?'<span class="dft">Påbörjad</span> ':'')+sentTag(r)+'</span></button>'
+function whereOf(r){if(r.kind==='dag')return (r.dat||'')+(r.dat?' '+wday(r.dat):'');if(r.kind!=='ek')return r.title||'';const D=TPL[r.tpl]||{};if(r.led&&r.led.str)return r.led.str;if(D.kind==='rows'&&r.rows&&r.rows.length){const k=D.row==='Gren'?'str':'lgh',v=[...new Set(r.rows.map(w=>(w[k]||'').trim()).filter(Boolean))];if(v.length)return (D.row==='Gren'?'':'Lgh ')+v.slice(0,3).join(', ')+(v.length>3?' +'+(v.length-3):'')}return ''}
+function itemHtml2(r){const id=esc(r.id),ty=r.kind==='ek'?(TPL[r.tpl]?TPL[r.tpl].name:''):r.kind==='dag'?'Dagbok':'ÄTA',w=whereOf(r),inP=filter==='dir'&&openDir;
+ const meta=(r.kind==='ek'?[inP?'':r.head.pn,r.head.dat,TPL[r.tpl]&&TPL[r.tpl].kind==='rows'&&r.rows.length?r.rows.length+' '+(TPL[r.tpl].row==='Gren'?'gren'+(r.rows.length>1?'ar':''):'lgh'):'',r.obs&&r.obs.length?r.obs.length+' avvik.':'']:r.kind==='dag'?[inP?'':r.pn,(r.staff||[]).length?r.staff.length+' pers':'',r.hinder==='ja'?'hinder':''].filter(Boolean).concat([]):[inP?'':r.proj,r.date,kr(r.price)]).filter(Boolean).join(' · ');
+ return '<div class="it sel cmp"><label class="sk"><input type="checkbox" class="c" data-sel="'+id+'"'+(sel.has(r.id)?' checked':'')+' aria-label="Markera"></label><button class="ic" data-ed="'+id+'" aria-label="Öppna">'+(firstPh(r)?'<span class="im"><img alt=""></span>':'')+'<span class="tt"><b class="ty ty-'+(r.kind==='ek'?r.tpl:r.kind)+'">'+esc(ty)+'</b>'+(w&&r.kind==='ek'?'<span class="wh">'+esc(w)+'</span>':r.kind!=='ek'?'<span class="wh">'+esc(w)+'</span>':'<span class="wh no">Ingen plats angiven</span>')+'</span><span class="m">'+esc(meta)+(meta?' ':'')+(r.status==='draft'?'<span class="dft">Påbörjad</span> ':'')+sentTag(r)+'</span></button>'
  +'<div class="b"><button class="btn sm pri" data-send="'+id+'">Skicka</button><button class="btn sm" data-more="'+id+'" aria-label="Fler val">•••</button></div>'
  +'<div class="bx">'+'<button class="btn sm" data-ed="'+id+'">Öppna</button><button class="btn sm" data-pdf="'+id+'">PDF</button>'+(filter==='dir'?'<button class="btn sm" data-mv="'+id+'">Flytta</button>':'')+(r.kind==='ek'?'<button class="btn sm" data-cp="'+id+'">Kopiera</button>':'')+'<button class="btn sm" data-del="'+id+'">Ta bort</button></div></div>'}
 const saveFolders=()=>put({id:'_folders',v:folders});
@@ -910,13 +1010,13 @@ const inF=(r,pj,fid,deep)=>projOf(r)===pj&&(deep?(fid==null||fDesc(fid).includes
 function fTree(pj){const out=[];const walk=(pid,d)=>fKids(pj,pid).forEach(f=>{out.push({f,d,label:fPath(f.id).map(x=>x.name).join(' › ')});walk(f.id,d+1)});walk(null,0);return out}
 const dirLabel=(pj,fid)=>pj+(fid?' – '+fPath(fid).map(x=>x.name).join(' › '):'');
 const I_FOLD='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/><path d="M3 10h18"/></svg>';
-function stats(L){const ek=L.filter(r=>r.kind==='ek').length,un=L.filter(r=>!r.sent).length,dr=L.filter(r=>r.status==='draft').length;return [ek?ek+' egenkontroll'+(ek>1?'er':''):'',L.length-ek?(L.length-ek)+' ÄTA':''].filter(Boolean).join(' · ')+(dr?' · <span class="dft">'+dr+' påbörjad'+(dr>1?'e':'')+'</span>':'')+(L.length?(un?' · <b class="uns">'+un+' ej skickad'+(un>1?'e':'')+'</b>':' · <span class="sent">Alla skickade</span>'):'')}
+function stats(L){const dg=L.filter(r=>r.kind==='dag').length,ek=L.filter(r=>r.kind==='ek').length,un=L.filter(r=>!r.sent).length,dr=L.filter(r=>r.status==='draft').length;return [ek?ek+' egenkontroll'+(ek>1?'er':''):'',L.length-ek-dg?(L.length-ek-dg)+' ÄTA':'',dg?dg+' dagbok'+(dg>1?'sblad':''):''].filter(Boolean).join(' · ')+(dr?' · <span class="dft">'+dr+' påbörjad'+(dr>1?'e':'')+'</span>':'')+(L.length?(un?' · <b class="uns">'+un+' ej skickad'+(un>1?'e':'')+'</b>':' · <span class="sent">Alla skickade</span>'):'')}
 function drawList(){const bar=$('#dirbar');
  if(filter==='dir'&&!openDir){const G={};recs.forEach(r=>{(G[projOf(r)]=G[projOf(r)]||[]).push(r)});folders.forEach(f=>{G[f.pj]=G[f.pj]||[]});const mx=n=>Math.max(0,...G[n].map(r=>r.created));dirs=Object.keys(G).sort((a,b)=>(a==='Utan projekt')-(b==='Utan projekt')||mx(b)-mx(a));
   bar.innerHTML='';sel.clear();drawSel();
   $('#list').innerHTML=dirs.length?dirs.map((n,i)=>{const L=G[n],un=L.filter(r=>!r.sent).length,nf=fKids(n,null).length;return '<div class="it"><div class="im dir">'+I_DIR+'</div><div><div class="t">'+esc(n)+'</div><div class="m">'+(stats(L)||'Tom')+(nf?' · '+nf+' mapp'+(nf>1?'ar':''):'')+'</div><div class="b">'+(L.length?'<button class="btn sm pri" data-dsend="'+i+'">Skicka alla ('+L.length+')</button>':'')+(un&&un<L.length?'<button class="btn sm" data-dsendu="'+i+'">Ej skickade ('+un+')</button>':'')+'<button class="btn sm" data-dopen="'+i+'">Öppna</button></div></div></div>'}).join(''):'<div class="empty">Inget sparat ännu.</div>';$('#sel-mv').hidden=true;return}
  let L,kids=[];
- if(filter==='dir'){if(openFolder&&!folders.some(f=>f.id===openFolder))openFolder=null;L=recs.filter(r=>inF(r,openDir,openFolder,false)).sort((a,b)=>{const x=whereOf(a),y=whereOf(b);if(!x!==!y)return x?-1:1;return (a.kind===b.kind?0:a.kind==='ek'?-1:1)||(a.tpl||'').localeCompare(b.tpl||'')||x.localeCompare(y,'sv',{numeric:true,sensitivity:'base'})||(a.created-b.created)});kids=fKids(openDir,openFolder);
+ if(filter==='dir'){if(openFolder&&!folders.some(f=>f.id===openFolder))openFolder=null;L=recs.filter(r=>inF(r,openDir,openFolder,false)).sort((a,b)=>{const x=whereOf(a),y=whereOf(b);if(!x!==!y)return x?-1:1;const ko={ek:0,dag:1,ata:2};return (ko[a.kind]-ko[b.kind])||(a.tpl||'').localeCompare(b.tpl||'')||x.localeCompare(y,'sv',{numeric:true,sensitivity:'base'})||(a.created-b.created)});kids=fKids(openDir,openFolder);
   const P=openFolder?fPath(openFolder):[];
   let h='<div class="dirh"><button class="btn sm" id="dir-back">‹ Alla projekt</button></div><div class="crumbs">'+(P.length?'<button data-crumb="">'+esc(openDir)+'</button>':'<b>'+esc(openDir)+'</b>')+P.map((f,i)=>' › '+(i===P.length-1?'<b>'+esc(f.name)+'</b>':'<button data-crumb="'+esc(f.id)+'">'+esc(f.name)+'</button>')).join('')+'</div>';
   h+='<div class="selrow"><button class="btn sm pri" id="f-new">+ Ny mapp</button>'+(openFolder?'<button class="btn sm" id="f-ren">Byt namn</button><button class="btn sm" id="f-del">Ta bort mapp</button>':'')+'</div>';
@@ -973,9 +1073,9 @@ function keepSub(){const e=$('#keep-sub');if(!e)return;const cur=(ek.led&&ek.led
 $('#ek-keep').addEventListener('change',async e=>{settings.keepNext=e.target.checked;await put({id:'_settings',...settings});keepSub();toast(e.target.checked?'Nästa kontroll blir en kopia av denna':'Nästa kontroll blir tom')});
 function copyEk(r){drafts[ek.tpl]=ek;const c=JSON.parse(JSON.stringify(r));delete c.id;delete c.created;delete c.sent;c.sig={};c.mix=[];c.status='done';c.head.dat=today();c.obs=[];c.note='';c.rows=[];if(c.led)c.led.str='';
  Object.values(c.it).forEach(s=>{s.ph=null});ek=c;cu=1;drawEk();$('#ek-edit').textContent='Kopia av en sparad kontroll – ändra sträcka och det som skiljer, ta nya foton och spara.';go('ek');toast('Kopia skapad – typer och batchnummer är kvar')}
-function edit(r){if(r.kind==='ek'){drafts[ek.tpl]=ek;ek=JSON.parse(JSON.stringify(r));cu=1;drawEk();$('#ek-edit').textContent='Du ändrar en sparad egenkontroll.';go('ek')}
+function edit(r){if(r.kind==='dag'){dag=JSON.parse(JSON.stringify(r));['hph','ph','staff','weather','mom','mask','htyp'].forEach(k=>dag[k]=dag[k]||[]);drawDag();$('#dag-edit').textContent='Du ändrar en sparad dagbok.';go('dag');return}if(r.kind==='ek'){drafts[ek.tpl]=ek;ek=JSON.parse(JSON.stringify(r));cu=1;drawEk();$('#ek-edit').textContent='Du ändrar en sparad egenkontroll.';go('ek')}
  else{ata={id:r.id,created:r.created,ph:[...r.ph],sig:r.sig||null};$('#ata-cname').value=r.cname||'';drawAtaSig();$('#ata-proj').value=r.proj;$('#ata-date').value=r.date;$('#ata-title').value=r.title;$('#ata-text').value=r.text;$('#ata-price').value=r.price||'';$('#ata-vat').value=r.vat;drawGal();showPrice();$('#ata-edit').textContent='Du ändrar ett sparat ÄTA-arbete.';go('ata')}}
-function go(n){if(cust&&n!=='ek'){cust=false;document.body.classList.remove('cust');drawEk()}$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+n));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===n));if(n==='list')drawList();if(n==='proj')drawProjects();scrollTo(0,0)}
+function go(n){if(cust&&n!=='ek'){cust=false;document.body.classList.remove('cust');drawEk()}$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+n));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===n));if(n==='list')drawList();if(n==='proj')drawProjects();if(n==='dag'&&!$('#dag-form').innerHTML)drawDag();scrollTo(0,0)}
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 
 /* ---------- inställningar ---------- */
@@ -1024,7 +1124,7 @@ $('#s-save').onclick=async()=>{const s={ocr:$('#s-ocr').checked,stamp:$('#s-stam
 
 /* ---------- PDF ---------- */
 const C={blue:[214,79,0],dark:[33,33,33],ink:[20,27,38],mute:[105,115,128],line:[220,226,234],soft:[245,244,242],ok:[27,127,75]};
-function fname(r){return((r.kind==='ek'?'Egenkontroll_'+TPL[r.tpl].name:'ATA')+'_'+(r.kind==='ek'?[r.head.pn,r.led.str,r.head.dat]:[r.proj,r.title,r.date]).filter(Boolean).join('_')).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf'}
+function fname(r){if(r.kind==='dag')return ('Byggdagbok_'+[r.pn,r.dat].filter(Boolean).join('_')).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf';return((r.kind==='ek'?'Egenkontroll_'+TPL[r.tpl].name:'ATA')+'_'+(r.kind==='ek'?[r.head.pn,r.led.str,r.head.dat]:[r.proj,r.title,r.date]).filter(Boolean).join('_')).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf'}
 function Doc(kindLabel,footer,land,base){C.blue=accRGB();const {jsPDF}=window.jspdf,O=land?'l':'p';base=base||{meta:{}};let d;if(base.d){d=base.d;d.addPage('a4',O)}else d=base.d=new jsPDF({unit:'mm',format:'a4',orientation:land?'landscape':'portrait'});const W=land?297:210,HH=land?210:297,BOT=HH-19,M=16,L=logo();let y=0;
  if(!d.__fx){const fx=s=>String(s).replace(/[–—]/g,'-').replace(/[   ]/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[^\x00-\xff]/g,'');const _t=d.text.bind(d),_s=d.splitTextToSize.bind(d);d.text=(t,...a)=>_t(Array.isArray(t)?t.map(fx):fx(t),...a);d.splitTextToSize=(t,...a)=>_s(fx(t),...a);d.__fx=1}
  const col=(c,f)=>f?d.setFillColor(...c):d.setTextColor(...c);
@@ -1071,8 +1171,8 @@ function pdfBundle(L){const name=bundleName(L),base={meta:{},bundle:true},P=Doc(
  P.title('Samlingsrapport',name+'   ·   '+[ne?ne+' egenkontroll'+(ne>1?'er':''):'',na?na+' ÄTA':''].filter(Boolean).join(' · '));
  const e=L.find(r=>r.kind==='ek');P.box(e?[['Projektnamn',e.head.pn],['Projektnr',e.head.pnr],['Projektadress',e.head.adr],['Sammanställd',today()]]:[['Projekt',name],['Sammanställd',today()]],e?4:2);
  P.h2('Innehåll');const hd=()=>{d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(...C.mute);d.text('Nr',16,P.y+3.5);d.text('Dokument',26,P.y+3.5);d.text('Datum',140,P.y+3.5);d.text('Sida',194,P.y+3.5,{align:'right'});P.y+=5;d.setDrawColor(...C.blue);d.setLineWidth(.3);d.line(16,P.y,194,P.y);P.y+=1};hd();
- const pos=[];L.forEach((r,i)=>{if(P.need(9))hd();const y=P.y;d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...C.mute);d.text(String(i+1),16,y+5.5);d.setTextColor(...C.ink);d.text(d.splitTextToSize(titleOf(r),108)[0],26,y+5.5);d.setFont('helvetica','normal');d.setTextColor(...C.mute);d.text(String((r.kind==='ek'?r.head.dat:r.date)||''),140,y+5.5);pos.push({p:d.getNumberOfPages(),y});d.setDrawColor(...C.line);d.setLineWidth(.2);d.line(16,y+8,194,y+8);P.y+=8});
- const st=[];L.forEach(r=>{st.push(d.getNumberOfPages()+1);r.kind==='ek'?pdfEk(r,base):pdfAta(r,base)});
+ const pos=[];L.forEach((r,i)=>{if(P.need(9))hd();const y=P.y;d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...C.mute);d.text(String(i+1),16,y+5.5);d.setTextColor(...C.ink);d.text(d.splitTextToSize(titleOf(r),108)[0],26,y+5.5);d.setFont('helvetica','normal');d.setTextColor(...C.mute);d.text(String((r.kind==='ek'?r.head.dat:r.kind==='dag'?r.dat:r.date)||''),140,y+5.5);pos.push({p:d.getNumberOfPages(),y});d.setDrawColor(...C.line);d.setLineWidth(.2);d.line(16,y+8,194,y+8);P.y+=8});
+ const st=[];L.forEach(r=>{st.push(d.getNumberOfPages()+1);r.kind==='ek'?pdfEk(r,base):r.kind==='dag'?pdfDag(r,base):pdfAta(r,base)});
  pos.forEach((q,i)=>{d.setPage(q.p);d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...C.blue);d.text(String(st[i]),194,q.y+5.5,{align:'right'})});
  return finishAll(base)}
 function pdfEk(r,base){const D=TPL[r.tpl],H=r.head,Ld=r.led||{},land=D.kind==='rows',nm=D.name.toLowerCase(),P=Doc('Egenkontroll '+nm,'Egenkontroll '+nm+' · '+[H.pn,Ld.str,H.dat].filter(Boolean).join(' · '),land,base);
@@ -1112,7 +1212,7 @@ function pdfAta(r,base){const P=Doc('ÄTA-arbete','ÄTA · '+[r.proj,r.title,r.d
  P.photos(r.ph.map((p,i)=>['Foto '+(i+1),'',p]));return P.finish()}
 async function savePdf(x,share,dev){if(!window.jspdf){toast('PDF-verktyget kunde inte laddas – kontrollera internet');return}
  const L=Array.isArray(x)?x:[x];if(!L.length)return;const multi=L.length>1;
- const build=()=>(multi?pdfBundle(L):L[0].kind==='ek'?pdfEk(L[0]):pdfAta(L[0])).output('blob');
+ const build=()=>(multi?pdfBundle(L):L[0].kind==='ek'?pdfEk(L[0]):L[0].kind==='dag'?pdfDag(L[0]):pdfAta(L[0])).output('blob');
  const name=multi?('Samlingsrapport_'+bundleName(L)+'_'+today()).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf':fname(L[0]);
  if(multi)toast('Skapar samlingsrapport med '+L.length+' dokument …');
  const dl=await use('downloads').catch(()=>null);
@@ -1145,9 +1245,9 @@ function ekLines(r){const D=TPL[r.tpl],H=r.head,Ld=r.led||{},out=[['h','Egenkont
  (r.mix||[]).forEach((m,i)=>{if(!i)out.push(['s','Blandningsunderlag']);out.push(['kv',m.name+' '+m.dn,fnum(m.qty,m.qty%1?1:0)+' '+(m.unit==='m'?'m':'st')+': '+fnum(m.tot)+' kg = '+fnum(m.b)+' bas + '+fnum(m.h)+' härdare'+(m.roll?', valsmått '+fnum(m.roll,1)+' mm':'')+' ('+m.res+')'])});
  if(r.status==='draft')out.splice(1,0,['kv','Status','Påbörjad – ej färdigställd']);
  if(r.note)out.push(['kv','Kommentar',r.note]);return out}
-function mailText(r){if(r.kind==='ata')return ['ÄTA-arbete','Projekt: '+(r.proj||'-'),'Datum: '+(r.date||'-'),'Rubrik: '+(r.title||'-'),'Beskrivning: '+(r.text||'-'),'Pris: '+kr(r.price)+' '+(r.vat==='ex'?'exkl. moms':'inkl. moms')].join('\n');
+function mailText(r){if(r.kind==='dag')return ['BYGGDAGBOK','Projekt: '+(r.pn||'-'),'Datum: '+r.dat+' ('+wday(r.dat)+')','Arbetstid: '+[r.t1,r.t2].filter(Boolean).join('–')].concat(dagRows(r).map(x=>x[0]+': '+x[1])).join('\n');if(r.kind==='ata')return ['ÄTA-arbete','Projekt: '+(r.proj||'-'),'Datum: '+(r.date||'-'),'Rubrik: '+(r.title||'-'),'Beskrivning: '+(r.text||'-'),'Pris: '+kr(r.price)+' '+(r.vat==='ex'?'exkl. moms':'inkl. moms')].join('\n');
  return ekLines(r).map(l=>l[0]==='h'?l[1].toUpperCase():l[0]==='s'?'\n'+l[1].toUpperCase():l[0]==='kv'?l[1]+': '+(l[2]||'-'):l[1]+' '+l[2]+': '+l[3]+(l[4]?' [Utförd]':' [-]')).join('\n')}
-function mailHtml(r){if(r.kind==='ata'){const row=(k,x)=>'<tr><td>'+esc(k)+'</td><td><b>'+esc(x||'-').replace(/\n/g,'<br>')+'</b></td></tr>';return '<h2>ÄTA-arbete</h2><table>'+row('Projekt',r.proj)+row('Datum',r.date)+row('Rubrik',r.title)+row('Beskrivning',r.text)+row('Pris',kr(r.price)+' '+(r.vat==='ex'?'exkl. moms':'inkl. moms'))+'</table>'+sig()}
+function mailHtml(r){if(r.kind==='dag'){const row=(k,x)=>'<tr><td>'+esc(k)+'</td><td><b>'+esc(x||'-').replace(/\n/g,'<br>')+'</b></td></tr>';return '<h2>Byggdagbok</h2><table>'+row('Projekt',r.pn)+row('Datum',r.dat+' ('+wday(r.dat)+')')+row('Arbetstid',[r.t1,r.t2].filter(Boolean).join('–'))+dagRows(r).map(x=>row(x[0],x[1])).join('')+'</table>'+sig()}if(r.kind==='ata'){const row=(k,x)=>'<tr><td>'+esc(k)+'</td><td><b>'+esc(x||'-').replace(/\n/g,'<br>')+'</b></td></tr>';return '<h2>ÄTA-arbete</h2><table>'+row('Projekt',r.proj)+row('Datum',r.date)+row('Rubrik',r.title)+row('Beskrivning',r.text)+row('Pris',kr(r.price)+' '+(r.vat==='ex'?'exkl. moms':'inkl. moms'))+'</table>'+sig()}
  let h='',open=false;const close=()=>{if(open){h+='</table>';open=false}},tb=()=>{if(!open){h+='<table>';open=true}};
  ekLines(r).forEach(l=>{if(l[0]==='h'){close();h+='<h2>'+esc(l[1])+'</h2>'}else if(l[0]==='s'){close();h+='<h3>'+esc(l[1])+'</h3>'}else if(l[0]==='kv'){tb();h+='<tr><td>'+esc(l[1])+'</td><td><b>'+esc(l[2]||'-').replace(/\n/g,'<br>')+'</b></td></tr>'}else{tb();h+='<tr><td>'+esc(l[1])+'</td><td>'+esc(l[2])+'</td><td><b>'+esc(l[3])+'</b></td><td>'+(l[4]?'Utförd':'-')+'</td></tr>'}});close();return h+sig()}
 const sig=()=>'<p>Foton finns i PDF-rapporten.</p><p>Hälsningar<br>'+esc([settings.name,settings.co].filter(Boolean).join(', '))+'</p>';
@@ -1165,7 +1265,7 @@ function migrate(r){if(r.kind!=='ek')return r;if(!r.tpl){const it={};if(r.prod)i
  r={id:r.id,kind:'ek',tpl:'foder',created:r.created,head:{pn:r.proj,dat:r.date},led:{},it,ph:r.ph.mfg?[r.ph.mfg]:[],note:[r.mfg?'Tillverkningsdatum: '+r.mfg:'',r.note].filter(Boolean).join('\n'),by:r.by}}
  if(!r.obs)r.obs=(r.ph||[]).map(p=>({ph:p,text:''}));r.rows=r.rows||[];r.units=r.units||1;r.tx=r.tx||{};r.led=r.led||{};if(!TPL[r.tpl])r.tpl='foder';return r}
 async function load(){const a=await all();const s=a.find(x=>x.id==='_settings');if(s){settings={ocr:s.ocr,stamp:s.stamp,lastBackup:s.lastBackup,cloud:s.cloud||'',keepNext:!!s.keepNext,brand:s.brand||'',name:s.name||'',co:s.co||'',logo:s.logo||null,rc:(s.rc||[]).concat([{n:'',e:''},{n:'',e:''},{n:'',e:''}]).slice(0,3)}}applyTheme();
- const L=a.find(x=>x.id==='_lists');if(L)lists=L.v||{};const Df=a.find(x=>x.id==='_defs');if(Df)defs=Df.v||{};const P=a.find(x=>x.id==='_projects');if(P)projects=P.v||[];const FO=a.find(x=>x.id==='_folders');if(FO)folders=FO.v||[];const MX=a.find(x=>x.id==='_mix');if(MX&&MX.v)mix=MX.v;mix.branches=mix.branches||{};Object.keys(mix.branches).forEach(k=>{if(!k.includes('|')){mix.branches[k+'||']=mix.branches[k];delete mix.branches[k]}});if(mix.lastG&&!String(mix.lastG).includes('|'))mix.lastG+='||';mix.packs=mix.packs||[];if(!mix.res.some(r=>r.id==='r_ep'))mix.res.push({...RES0[1]});gInit();if(mu==='st')gLoad();drawMixLists();drawMixSel();
+ const L=a.find(x=>x.id==='_lists');if(L)lists=L.v||{};const Df=a.find(x=>x.id==='_defs');if(Df)defs=Df.v||{};const P=a.find(x=>x.id==='_projects');if(P)projects=P.v||[];const DD=a.find(x=>x.id==='_dagdraft');if(DD&&DD.v&&!dag){dag=DD.v;['hph','ph','staff','weather','mom','mask','htyp'].forEach(k=>dag[k]=dag[k]||[])}const FO=a.find(x=>x.id==='_folders');if(FO)folders=FO.v||[];const MX=a.find(x=>x.id==='_mix');if(MX&&MX.v)mix=MX.v;mix.branches=mix.branches||{};Object.keys(mix.branches).forEach(k=>{if(!k.includes('|')){mix.branches[k+'||']=mix.branches[k];delete mix.branches[k]}});if(mix.lastG&&!String(mix.lastG).includes('|'))mix.lastG+='||';mix.packs=mix.packs||[];if(!mix.res.some(r=>r.id==='r_ep'))mix.res.push({...RES0[1]});gInit();if(mu==='st')gLoad();drawMixLists();drawMixSel();
  recs=a.filter(x=>x.id[0]!=='_').map(migrate).sort((x,y)=>y.created-x.created);drawList();drawProjects()}
 use('mcp').then(m=>{if(!m){$('#sh-ol').hidden=true;$('#sh-mail').hidden=false}}).catch(()=>{$('#sh-ol').hidden=true;$('#sh-mail').hidden=false});
 gInit();drawMixLists();drawMixSel();estCalc();
