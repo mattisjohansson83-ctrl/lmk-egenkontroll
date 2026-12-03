@@ -1122,16 +1122,35 @@ async function saveTid(){const T=tid,D=perDays(T.per),days={};D.forEach(k=>{if(d
  await put(r);await load();D.forEach(k=>delete T.days[k]);delete T.id;delete T.created;const[y,m]=T.per.split('-').map(Number);if(today().slice(0,7)>T.per)T.per=iso(new Date(Date.UTC(y,m,1))).slice(0,7);await put({id:'_tid',v:T});drawTid();scrollTo(0,0);toast('Tidrapport '+perName(r.per)+' sparad');return r.id}
 $('#td-save').onclick=saveTid;$('#td-send').onclick=async()=>{const id=await saveTid();if(id)openSend(id)};
 function tidRows(r){const S=tSum(r.days||{});return [['Arbetad tid',fh(S.work)+' h'],['Övertid',S.ot?fh(S.ot)+' h':''],['Restid',S.rt?fh(S.rt)+' h':'']].concat(Object.entries(S.abs).map(([k,v])=>[absN(k),fh(v)+' h'])).concat([['Körda km',S.km?fh(S.km)+' km':''],['Traktamente',S.hel||S.halv?[S.hel&&S.hel+' hel',S.halv&&S.halv+' halv'].filter(Boolean).join(', '):''],['Utlägg',S.ut?kr(S.ut):'']]).filter(x=>x[1])}
-function pdfTid(r,base){const P=Doc('Tidrapport','Tidrapport · '+[r.name,perName(r.per)].filter(Boolean).join(' · '),true,base),S=tSum(r.days||{}),H=hol(+r.per.slice(0,4)),absT=Object.values(S.abs).reduce((a,b)=>a+b,0);
- P.title('Tidrapport',[r.name,perName(r.per)].filter(Boolean).join(' · '));
- P.box([['Namn',r.name],['Anställningsnr',r.anr],['Period',perName(r.per)],['Företag',settings.co]],4);
- P.h2('Sammanställning');P.box([['Arbetad tid',fh(S.work)+' h'],['Frånvaro',fh(absT)+' h'],['Övertid',fh(S.ot)+' h'],['Schema',fh(schemaH(r.per))+' h'],['Restid',fh(S.rt)+' h'],['Körda km',fh(S.km)+' km'],['Traktamente',(S.hel||0)+' hel / '+(S.halv||0)+' halv'],['Utlägg',kr(S.ut)]],4);
- const AB=Object.entries(S.abs),PR=Object.entries(S.proj).sort((a,b)=>b[1]-a[1]);
- if(PR.length){P.h2('Timmar per projekt');P.table([{l:'Projekt',w:80,left:1},{l:'Timmar',w:20}],PR.map(([p,v])=>[p,fh(v)+' h']),9)}
- if(AB.length){P.h2('Frånvaro per typ');P.table([{l:'Typ',w:80,left:1},{l:'Timmar',w:20}],AB.map(([k,v])=>[absN(k),fh(v)+' h']),9)}
- P.h2('Dag för dag');P.table([{l:'Datum',w:9},{l:'Dag',w:6},{l:'Projekt',w:24,left:1},{l:'Arbetat',w:9},{l:'ÖT',w:5},{l:'Restid',w:6},{l:'Frånvaro',w:13,left:1},{l:'Km',w:5},{l:'Trakt.',w:6},{l:'Anteckning',w:15,left:1}],
-  perDays(r.per).filter(k=>dHas(r.days[k])||H[k]).map(k=>{const d=r.days[k]||{},w=new Date(k+'T12:00').getDay();return [k.slice(5),WD[w],d.pn||'',dWork(d)?fh(dWork(d)):'',num(d.ot)?fh(num(d.ot)):'',num(d.rt)?fh(num(d.rt)):'',(d.abs||[]).map(x=>absN(x.t)+' '+fh(num(x.h))).join(', '),num(d.km)?fh(num(d.km)):'',d.tr==='hel'?'Hel':d.tr==='halv'?'Halv':'',[H[k],d.note].filter(Boolean).join(' · ')]}).concat([['Summa','','',fh(S.work),fh(S.ot),fh(S.rt),fh(absT)+' h',fh(S.km),'','']]),8);
- P.h2('Underskrift');P.signs([['Anställd',r.name||''],['Underskrift',''],['Attesterad av arbetsledare','']]);return P.finish()}
+function pdfTid(r,base){const P=Doc('Tidrapport','Tidrapport · '+[r.name,perName(r.per)].filter(Boolean).join(' · '),false,base),d=P.d,W=210,M=16,TW=W-2*M,S=tSum(r.days||{}),H=hol(+r.per.slice(0,4)),absT=Object.values(S.abs).reduce((a,b)=>a+b,0);
+ const tc=c=>d.setTextColor(...c),fc=c=>d.setFillColor(...c),B=(z)=>{d.setFont('helvetica','bold');d.setFontSize(z)},N=(z)=>{d.setFont('helvetica','normal');d.setFontSize(z)};let y=P.y;
+ // rubrik
+ B(17);tc(C.ink);d.text('Tidrapport '+perName(r.per),M,y+5);N(9);tc(C.mute);d.text([r.name||'-',r.anr?'Anst.nr '+r.anr:'',settings.co].filter(Boolean).join('   ·   '),M,y+11);y+=16;
+ // lönesammanställning
+ const AB=ABS.filter(([k])=>S.abs[k]).map(([k,n])=>[n,S.abs[k]]),boxH=Math.max(34,16+Math.max(3,AB.length+1)*5.2);
+ fc(C.soft);d.roundedRect(M,y,TW,boxH,2,2,'F');const cw=TW/3;
+ // kolumn 1: arbetat
+ N(7.5);tc(C.mute);d.text('ARBETAD TID',M+5,y+6);B(22);tc(C.ink);d.text(fh(S.work)+' h',M+5,y+16);N(8.5);tc(C.mute);
+ [['Övertid',fh(S.ot)+' h'],['Restid',fh(S.rt)+' h'],['Schema',fh(schemaH(r.per))+' h']].forEach((x,i)=>{N(8.5);tc(C.mute);d.text(x[0],M+5,y+23+i*4.6);B(8.5);tc(C.ink);d.text(x[1],M+cw-6,y+23+i*4.6,{align:'right'})});
+ // kolumn 2: frånvaro
+ const x2=M+cw+4;N(7.5);tc(C.mute);d.text('FRÅNVARO',x2,y+6);B(22);tc(absT?C.blue:C.ink);d.text(fh(absT)+' h',x2,y+16);
+ (AB.length?AB:[['Ingen frånvaro','']]).forEach((x,i)=>{N(8.5);tc(C.mute);d.text(x[0],x2,y+23+i*4.6);B(8.5);tc(C.ink);if(x[1]!=='')d.text(fh(x[1])+' h',x2+cw-10,y+23+i*4.6,{align:'right'})});
+ // kolumn 3: ersättningar
+ const x3=M+2*cw+4;N(7.5);tc(C.mute);d.text('ERSÄTTNINGAR',x3,y+6);
+ [['Traktamente hel',(S.hel||0)+' st'],['Traktamente halv',(S.halv||0)+' st'],['Körda km',fh(S.km)+' km'],['Utlägg',kr(S.ut)]].forEach((x,i)=>{N(8.5);tc(C.mute);d.text(x[0],x3,y+12+i*4.6);B(8.5);tc(C.ink);d.text(x[1],W-M-5,y+12+i*4.6,{align:'right'})});
+ d.setDrawColor(...C.line);d.setLineWidth(.3);d.line(M+cw,y+4,M+cw,y+boxH-4);d.line(M+2*cw,y+4,M+2*cw,y+boxH-4);y+=boxH+4;
+ const PR=Object.entries(S.proj).sort((a,b)=>b[1]-a[1]);if(PR.length){N(8);tc(C.mute);const t=d.splitTextToSize('Timmar per projekt:  '+PR.map(([p,v])=>p+' '+fh(v)+' h').join('   ·   '),TW);d.text(t.slice(0,2),M,y+3);y+=Math.min(2,t.length)*3.8+2}
+ // dag för dag
+ const cols=[['Dag',15],['Projekt',43],['Arbetat',15,1],['Frånvaro',36],['Övertid',14,1],['Restid',13,1],['Km',11,1],['Trakt.',11,1],['Anteckning',20]];let xx=M;cols.forEach(c=>{c.x=xx;xx+=c[1]*TW/178;c.w=c[1]*TW/178});
+ const days=perDays(r.per),rh=Math.min(4.7,(278-y-7-6-24)/days.length);
+ fc(C.dark);d.rect(M,y,TW,6,'F');B(7.5);d.setTextColor(255,255,255);cols.forEach(c=>d.text(c[0],c[2]?c.x+c.w-2:c.x+2,y+4.1,c[2]?{align:'right'}:{}));y+=6;
+ days.forEach((k,i)=>{const dd=r.days[k]||{},w=new Date(k+'T12:00').getDay(),we=!w||w===6||H[k];if(we){fc([236,236,236]);d.rect(M,y,TW,rh,'F')}else if(i%2){fc([248,248,248]);d.rect(M,y,TW,rh,'F')}
+  const ty=y+rh*.72,fs=Math.min(7.5,rh*1.75),ab=(dd.abs||[]).map(x=>absN(x.t)+' '+fh(num(x.h))).join(', '),txt=(v,c,bold,col)=>{if(!v)return;d.setFont('helvetica',bold?'bold':'normal');d.setFontSize(fs);tc(col||C.ink);const t=d.splitTextToSize(String(v),c.w-3)[0];d.text(t,c[2]?c.x+c.w-2:c.x+2,ty,c[2]?{align:'right'}:{})};
+  txt(new Date(k+'T12:00').getDate()+' '+WD[w],cols[0],0,we?C.mute:C.ink);txt(dd.pn,cols[1]);txt(dWork(dd)?fh(dWork(dd)):'',cols[2],1);txt(ab,cols[3],1,C.blue);txt(num(dd.ot)?fh(num(dd.ot)):'',cols[4]);txt(num(dd.rt)?fh(num(dd.rt)):'',cols[5]);txt(num(dd.km)?fh(num(dd.km)):'',cols[6]);txt(dd.tr==='hel'?'Hel':dd.tr==='halv'?'Halv':'',cols[7]);txt([H[k],dd.note].filter(Boolean).join(' · '),cols[8],0,C.mute);y+=rh});
+ d.setDrawColor(...C.ink);d.setLineWidth(.4);d.line(M,y,W-M,y);B(8);tc(C.ink);const ty=y+4.3;d.text('Summa',cols[0].x+2,ty);d.text(fh(S.work)+' h',cols[2].x+cols[2].w-2,ty,{align:'right'});tc(C.blue);d.text(fh(absT)+' h',cols[3].x+2,ty);tc(C.ink);d.text(fh(S.ot),cols[4].x+cols[4].w-2,ty,{align:'right'});d.text(fh(S.rt),cols[5].x+cols[5].w-2,ty,{align:'right'});d.text(fh(S.km),cols[6].x+cols[6].w-2,ty,{align:'right'});d.text(String((S.hel||0)+(S.halv||0)),cols[7].x+cols[7].w-2,ty,{align:'right'});y+=7;
+ // underskrifter
+ y=Math.max(y+8,262);const sw=(TW-12)/3;['Anställd','Underskrift','Attesterad av arbetsledare'].forEach((t,i)=>{const x=M+i*(sw+6);d.setDrawColor(...C.mute);d.setLineWidth(.3);d.line(x,y,x+sw,y);N(7.5);tc(C.mute);d.text(t+(i===0&&r.name?': '+r.name:''),x,y+4)});
+ P.y=y+8;return P.finish()}
 $('#go-proj').onclick=()=>go('proj');
 $('#nav-reset').onclick=async()=>{settings.navOrder=['ek','ata','dag','mix','tid','list','set'];applyNav();await put({id:'_settings',...settings});toast('Menyn återställd')};
 
