@@ -159,6 +159,26 @@ body.cust .stbar,body.cust #mix-card{display:none}
 .crumbs button{border:0;background:none;color:var(--acc);font-weight:700;font-size:17px;padding:6px 2px;cursor:pointer;min-height:40px}
 .crumbs b{color:var(--ink);font-size:17px}
 .it.fold .im{background:var(--soft)}
+.lnk{border:0;background:none;color:var(--acc);font:inherit;font-weight:700;padding:0;cursor:pointer;text-decoration:underline}
+nav button.drag{transform:translateY(-8px) scale(1.12);color:var(--acc);z-index:2}nav button.drag i{background:var(--soft);box-shadow:0 6px 16px rgba(0,0,0,.25)}nav div.dragging button:not(.drag){opacity:.6}
+.tdper{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;text-align:center}.tdper b{font-size:21px}.tdper .btn{font-size:24px;padding:0}
+.tdset{margin-top:10px}.tdset summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:40px;display:flex;align-items:center}.tdset .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tdk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 10px}.tdk div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}.tdk b{display:block;font-size:22px}.tdk small{color:var(--mute);font-size:13px}
+.tdl div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.tdl span{color:var(--mute)}
+#td-days{padding:4px 12px}
+.tdd{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) 26px;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);cursor:pointer;min-height:56px}
+.tdd:last-child{border-bottom:0}.tdn{text-align:center;line-height:1.05}.tdn small{display:block;font-size:12px;color:var(--mute);text-transform:capitalize}.tdn b{font-size:20px}
+.tds{font-size:15px;font-weight:600;min-width:0}.tds i{font-style:normal;color:var(--mute);font-weight:400}.tds small{display:block;color:var(--mute);font-weight:400;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdok{width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--card)}.tdok svg{width:16px;height:16px}
+.tdd.has{background:light-dark(rgba(22,160,90,.06),rgba(63,207,134,.08))}
+.tdd.we{opacity:.55}.tdd.we.has{opacity:1}.tdd.has .tdn b{color:var(--acc)}.tdd.now{background:var(--soft);border-radius:12px}
+.tdd .chev{width:18px;height:18px;transform:rotate(-90deg);color:var(--mute)}
+.tdq{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}.tdsec{border-top:1px solid var(--line);padding:10px 0 4px}.tdt{font-weight:800;color:var(--acc);font-size:16px;margin-bottom:2px}
+.hin{font-size:24px!important;font-weight:700;text-align:center}.hin.sm{font-size:20px!important}
+.hgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 2px}.hgrid .dc{padding:0;min-height:46px;font-size:16px;border-radius:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}.tdw{margin:8px 0;font-size:16px}.tdw b{font-size:18px}
+.ty-tid{color:#7c3aed!important}
+#v-list>.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#v-list>.seg button{padding:0 4px;white-space:nowrap}
 .provout{margin-top:12px;padding:12px;border-radius:12px;background:var(--soft);font:600 14px/1.4 ui-monospace,monospace;word-break:break-all;color:var(--ink)}
 #trialbar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:60;background:#111;color:#fff;font:700 13px system-ui,sans-serif;padding:5px 14px;border-radius:0 0 12px 12px;border:2px solid var(--brand);border-top:0;pointer-events:none}
 .padr{color:var(--ink);font-weight:600}.padr.no{color:var(--mute);font-style:italic}
@@ -202,7 +222,7 @@ body.cust .stbar,body.cust #mix-card{display:none}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 nav button i{width:42px!important}
-nav button{min-height:68px;border:0;background:none;color:var(--mute);font-size:10.5px;letter-spacing:-.01em;padding:0;font-weight:600;display:grid;place-items:center;align-content:center;gap:3px;cursor:pointer}
+nav button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;transition:transform .15s;min-height:68px;border:0;background:none;color:var(--mute);font-size:10.5px;letter-spacing:-.01em;padding:0;font-weight:600;display:grid;place-items:center;align-content:center;gap:3px;cursor:pointer}
 nav button i{display:grid;place-items:center;width:52px;height:30px;border-radius:15px}
 nav button svg{width:22px;height:22px}
 nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
@@ -315,6 +335,17 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
   <p class="note" id="dag-edit"></p>
 </section>
 
+<section class="view" id="v-tid">
+  <h2 class="title" style="color:#fff">Tidrapport</h2>
+  <div class="card tdhead"><div class="tdper"><button class="btn sm" id="td-prev" aria-label="Förra månaden">‹</button><b id="td-per"></b><button class="btn sm" id="td-next" aria-label="Nästa månad">›</button></div>
+    <div class="grid" style="margin-top:6px"><div><label class="f" for="td-name">Namn</label><input id="td-name" autocomplete="name"></div><div><label class="f" for="td-anr">Anställningsnr</label><input id="td-anr" autocomplete="off"></div></div>
+    <details class="tdset"><summary>Normal arbetsdag</summary><label class="f" for="td-dh">Timmar en normal dag</label><input id="td-dh" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" class="hin" placeholder="8"></details></div>
+  <div class="card" id="td-sum"></div>
+  <div class="card list" id="td-days"></div>
+  <div class="bar"><button class="btn" id="td-save">Spara</button><button class="btn pri" id="td-send">Spara &amp; skicka</button></div>
+  <p class="note" id="td-note">Rapporten ligger öppen – fyll i när du har tid. Allt sparas automatiskt tills du trycker Spara.</p>
+</section>
+
 <section class="view" id="v-mix">
   <h2 class="title" style="color:#fff">Blandning</h2>
   <div class="card">
@@ -388,7 +419,7 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
 
 <section class="view" id="v-list">
   <h2 class="title" style="color:#fff">Sparade</h2>
-  <div class="seg"><button class="on" data-f="dir">Projekt</button><button data-f="all">Alla</button><button data-f="ek">Kontroller</button><button data-f="ata">ÄTA</button><button data-f="dag">Dagbok</button></div>
+  <div class="seg"><button class="on" data-f="dir">Projekt</button><button data-f="all">Alla</button><button data-f="ek">Kontroller</button><button data-f="ata">ÄTA</button><button data-f="dag">Dagbok</button><button data-f="tid">Tidrapporter</button></div>
   <div id="dirbar"></div>
   <div class="card list" id="list"></div>
   <div class="bar" id="selbar" hidden style="grid-template-columns:auto auto minmax(0,1fr)"><button class="btn" id="sel-mv">Flytta</button><button class="btn" id="sel-pdf">PDF</button><button class="btn pri" id="sel-send">Skicka valda</button></div>
@@ -397,6 +428,8 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
 
 <section class="view" id="v-set">
   <h2 class="title" style="color:#fff">Inställningar</h2>
+  <button class="pick" id="go-proj" style="margin-bottom:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg><span><b>Projekt</b><small>Lägg till, ändra och ta bort projekt</small></span></button>
+  <p class="note" style="margin:-4px 0 12px">Tips: håll in en flik i menyn längst ner och dra den åt höger eller vänster för att flytta den. <button class="lnk" id="nav-reset">Återställ ordningen</button></p>
   <div class="card">
     <div class="ch"><h3>Om mig</h3></div>
     <label class="f" for="s-name">Namn</label><input id="s-name" autocomplete="name">
@@ -434,7 +467,7 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
   <button data-v="ata"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></i>ÄTA</button>
   <button data-v="dag"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg></i>Dagbok</button>
   <button data-v="mix"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></i>Blandning</button>
-  <button data-v="proj"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></i>Projekt</button>
+  <button data-v="tid"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Tid</button>
   <button data-v="list"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></i>Sparade</button>
   <button data-v="set"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></i>Mer</button>
 </div></nav>
@@ -458,6 +491,11 @@ nav button.on{color:var(--acc)}nav button.on i{background:var(--soft)}
   <p class="note" style="margin:0 0 8px">Skriv med fingret i rutan.</p>
   <canvas id="sg-c" class="sgc"></canvas>
   <div class="rwb" style="position:static;grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr)"><button class="btn" id="sg-x">Avbryt</button><button class="btn" id="sg-clr">Rensa</button><button class="btn pri" id="sg-ok">Spara signatur</button></div>
+</div></div>
+<div class="sheet full" id="td"><div>
+  <h3 id="td-h"></h3>
+  <div id="td-form"></div>
+  <div class="rwb" style="grid-template-columns:auto minmax(0,1fr)"><button class="btn" id="td-clr">Rensa dagen</button><button class="btn pri" id="td-ok">Klar</button></div>
 </div></div>
 <div class="sheet" id="pk"><div>
   <h3 id="pk-h"></h3>
@@ -541,8 +579,8 @@ const TPL={
    {h:'Härdare 2'},{n:'H2T',d:'',l:'Typ',v:1},{n:'H2D',d:'',l:'Bäst före',v:1,ph:1,p:'ÅÅMMDD'},{n:'H2B',d:'',l:'Batchnr',v:1,ph:1}]}],
   cols:[{k:'nr',l:'Gren nr',w:9},{k:'str',l:'Sträcka/ våning',w:15,list:1},{k:'lt',l:'Ledning',g:'Ledning typ',t:'sel',o:['','S','D','Ö'],w:8},{k:'lm',l:'Material',g:'Ledning typ',t:'sel',o:['','GJ','P','B','K'],w:8},
    {k:'ren',l:'Rensning',t:'yn',yo:['Utförd','Ej utförd'],w:9},{k:'dim',l:'Dim. grenledn.',w:10,list:1},{k:'fix',l:'Fixtur',w:10,list:1},{k:'fod',l:'Foder',w:11,list:1},{k:'ep',l:'Epoxi nr',t:'sel',o:['','1','2'],w:7},{k:'ha',l:'Härdar nr',t:'sel',o:['','1','2'],w:7},
-   {k:'imp',l:'Impreg kg/m',w:9,num:1,list:1},{k:'mb',l:'Bar',g:'Montagetryck',w:7,num:1,list:1},{k:'mt',l:'Tid',g:'Montagetryck',w:8,list:1},{k:'hte',l:'Temp',g:'Härdning värme',w:7,num:1,list:1},{k:'ht',l:'Tid',g:'Härdning värme',w:9,list:1},
-   {k:'ati',l:'Tid',g:'Avkylning',w:7,list:1},{k:'kg',l:'Fr. gren',g:'Kontroll film',t:'yn',w:8},{k:'ks',l:'Fr. stam',g:'Kontroll film',t:'yn',w:8},
+   {k:'imp',l:'Impreg kg/m',w:9,num:1,list:1},{k:'mb',l:'Bar',g:'Montagetryck',w:7,num:1,list:1},{k:'mt',l:'Tid',g:'Montagetryck',w:8,num:1,list:1},{k:'hte',l:'Temp',g:'Härdning värme',w:7,num:1,list:1},{k:'ht',l:'Tid',g:'Härdning värme',w:9,num:1,list:1},
+   {k:'ati',l:'Tid',g:'Avkylning',w:7,num:1,list:1},{k:'kg',l:'Fr. gren',g:'Kontroll film',t:'yn',w:8},{k:'ks',l:'Fr. stam',g:'Kontroll film',t:'yn',w:8},
    {k:'ak',l:'Återmont. kontroll',t:'yn',yo:['Utförd','Ej utförd'],w:9},{k:'dat',l:'Utfört datum',t:'date',w:14},{k:'sign',l:'Sign',w:8,list:1},{k:'anm',l:'Avvikelse',t:'area',pdf:0,avv:1},{k:'atg',l:'Åtgärd / förslag',pdf:0,avv:1}],
   legend:['Ledning: S = Spillvatten, D = Dagvatten, Ö = Övrigt','Material: GJ = Gjutjärn, P = Plast, B = Betong, K = Keramik','Kontroll: X = Utan avvikelse, A = Se avvikelse']},
  spray:{name:'Spray',desc:'Lägenheter, en rad per lgh',kind:'rows',row:'Lgh',rowKey:'lgh',
@@ -1015,15 +1053,97 @@ function pdfDag(r,base){const P=Doc('Byggdagbok','Byggdagbok · '+[r.pn,r.dat].f
  P.h2('Signering');P.signs([['Namnförtydligande',r.sname||r.by||''],['Underskrift','',r.sig],['Datum',r.dat||'']]);
  P.photos((r.hph||[]).map((p,i)=>['Hinder '+(i+1),r.htext||'',p]).concat((r.ph||[]).map((p,i)=>['Foto '+(i+1),'',p])));return P.finish()}
 
+
+/* ---------- tidrapport ---------- */
+const ABS=[['atf','ATF'],['vab','VAB'],['sjuk','Sjuk'],['sem','Semester'],['perm','Permission'],['fl','Föräldraledig'],['komp','Komp'],['tjl','Tjänstledig'],['ann','Annan frånvaro']];
+const absN=k=>(ABS.find(x=>x[0]===k)||[k,k])[1];
+const fh=n=>{n=Math.round(n*100)/100;return fnum(n,n%1?(Math.round(n*10)%10===n*10%10&&Math.round(n*10)===n*10?1:2):0)};
+const TIMES=[];for(let m=4*60;m<=23*60+45;m+=15)TIMES.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
+const tmin=t=>{const[a,b]=String(t||'').split(':');return (+a||0)*60+(+b||0)};
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(Date.UTC(y,mo-1,da))}
+const iso=d=>d.toISOString().slice(0,10),addD=(d,n)=>new Date(d.getTime()+n*864e5);
+const HOL={};function hol(y){if(HOL[y])return HOL[y];const E=easter(y),H={};H[y+'-01-01']='Nyårsdagen';H[y+'-01-06']='Trettondedag jul';H[iso(addD(E,-2))]='Långfredagen';H[iso(addD(E,1))]='Annandag påsk';H[y+'-05-01']='Första maj';H[iso(addD(E,39))]='Kristi himmelsfärd';H[y+'-06-06']='Nationaldagen';
+ for(let d=19;d<=25;d++){const x=new Date(Date.UTC(y,5,d));if(x.getUTCDay()===5)H[iso(x)]='Midsommarafton'}H[y+'-12-24']='Julafton';H[y+'-12-25']='Juldagen';H[y+'-12-26']='Annandag jul';H[y+'-12-31']='Nyårsafton';return HOL[y]=H}
+let tid=null,tdDay=null,tdT=null;
+const tidSave=now=>{clearTimeout(tdT);if(now===true)return put({id:'_tid',v:tid});tdT=setTimeout(()=>put({id:'_tid',v:tid}),250)};
+function newTid(){const t=today();tid={per:t.slice(0,7),days:{},name:settings.name||'',anr:'',dh:'8'}}
+const perDays=p=>{const[y,m]=p.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate();return Array.from({length:n},(_,i)=>p+'-'+String(i+1).padStart(2,'0'))};
+const perName=p=>{const[y,m]=p.split('-').map(Number);return ['Januari','Februari','Mars','April','Maj','Juni','Juli','Augusti','September','Oktober','November','December'][m-1]+' '+y};
+const dWork=d=>!d?0:d.h!=null&&d.h!==''?num(d.h):d.s&&d.e?Math.max(0,(tmin(d.e)-tmin(d.s)-num(d.r))/60):0;
+const HV=[];for(let x=0.5;x<=9.001;x+=0.5)HV.push(String(x));
+const dAbs=d=>(d&&d.abs||[]).reduce((a,x)=>a+num(x.h),0);
+const dHas=d=>d&&(dWork(d)||d.s||d.abs&&d.abs.length||d.note||num(d.km)||d.tr||num(d.ut)||num(d.ot)||num(d.rt));
+function tSum(days){const S={work:0,ot:0,rt:0,km:0,ut:0,hel:0,halv:0,abs:{},proj:{},wd:0};Object.entries(days).forEach(([k,d])=>{if(!dHas(d))return;const w=dWork(d);S.work+=w;S.ot+=num(d.ot);S.rt+=num(d.rt);S.km+=num(d.km);S.ut+=num(d.ut);if(d.tr==='hel')S.hel++;if(d.tr==='halv')S.halv++;if(w){S.wd++;const p=d.pn||'Utan projekt';S.proj[p]=(S.proj[p]||0)+w}(d.abs||[]).forEach(x=>{S.abs[x.t]=(S.abs[x.t]||0)+num(x.h)})});return S}
+function schemaH(p){const H=hol(+p.slice(0,4));return perDays(p).filter(d=>{const w=new Date(d+'T12:00').getDay();return w&&w<6&&!H[d]}).length*8}
+function daySum(d){if(!dHas(d))return '';const a=[];if(dWork(d))a.push(fh(dWork(d))+' h'+(d.pn?' · '+d.pn:''));(d.abs||[]).forEach(x=>a.push(absN(x.t)+' '+fh(num(x.h))+' h'));if(num(d.ot))a.push('ÖT '+fh(num(d.ot))+' h');if(d.tr)a.push(d.tr==='hel'?'Hel trakt.':'Halv trakt.');if(num(d.km))a.push(fh(num(d.km))+' km');return a.join(' · ')}
+function drawTid(){if(!tid)newTid();const T=tid,H=hol(+T.per.slice(0,4)),td=today();
+ $('#td-per').textContent=perName(T.per);$('#td-name').value=T.name||'';$('#td-anr').value=T.anr||'';
+ const opt=(a,v,f)=>a.map(x=>'<option value="'+x+'"'+(String(x)===String(v)?' selected':'')+'>'+(f?f(x):x)+'</option>').join('');
+ $('#td-dh').value=String(T.dh||'8').replace('.',',');
+ const D=perDays(T.per),days={};D.forEach(k=>{if(T.days[k])days[k]=T.days[k]});const S=tSum(days),sch=schemaH(T.per);
+ $('#td-sum').innerHTML='<div class="ch"><h3>Sammanställning</h3><span class="cnt">'+(T.id?'Sparad tidigare':'Ej skickad')+'</span></div><div class="tdk"><div><b>'+fh(S.work)+' h</b><small>Arbetat</small></div><div><b>'+fh(Object.values(S.abs).reduce((a,b)=>a+b,0))+' h</b><small>Frånvaro</small></div><div><b>'+fh(S.ot)+' h</b><small>Övertid</small></div></div>'
+  +'<div class="tdl">'+[['Schema (vardagar × 8 h)',fh(sch)+' h'],['Arbetat + frånvaro',fh(S.work+Object.values(S.abs).reduce((a,b)=>a+b,0))+' h']].concat(Object.entries(S.abs).map(([k,v])=>[absN(k),fh(v)+' h'])).concat([S.rt?['Restid',fh(S.rt)+' h']:null,S.km?['Körda km',fh(S.km)+' km']:null,S.hel||S.halv?['Traktamente',(S.hel?S.hel+' hel':'')+(S.hel&&S.halv?', ':'')+(S.halv?S.halv+' halv':'')]:null,S.ut?['Utlägg',kr(S.ut)]:null]).filter(Boolean).map(x=>'<div><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>';
+ $('#td-days').innerHTML=D.map(k=>{const dt=new Date(k+'T12:00'),w=dt.getDay(),we=!w||w===6,h=H[k],d=T.days[k],sm=daySum(d);
+  return '<button class="tdd'+(we||h?' we':'')+(k===td?' now':'')+(sm?' has':'')+'" data-td="'+k+'"><span class="tdn"><small>'+WD[w]+'</small><b>'+dt.getDate()+'</b></span><span class="tds">'+(sm?esc(sm):'<i>'+(h?esc(h):we?'Helg':'Tryck för att fylla i')+'</i>')+(sm&&h?'<small>'+esc(h)+'</small>':'')+(d&&d.note?'<small>'+esc(d.note)+'</small>':'')+'</span>'+(sm?'<i class="tdok" aria-label="Ifylld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>':I_LIST.replace('<svg','<svg class="chev"'))+'</button>'}).join('')}
+['td-name','td-anr'].forEach(i=>$('#'+i).addEventListener('input',e=>{tid[i==='td-name'?'name':'anr']=e.target.value;tidSave()}));
+[['td-dh','dh']].forEach(([i,k])=>$('#'+i).addEventListener('input',e=>{tid[k]=String(num(e.target.value)||8);tidSave()}));
+$('#td-prev').onclick=()=>{const[y,m]=tid.per.split('-').map(Number),d=new Date(Date.UTC(y,m-2,1));tid.per=iso(d).slice(0,7);tidSave();drawTid()};
+$('#td-next').onclick=()=>{const[y,m]=tid.per.split('-').map(Number),d=new Date(Date.UTC(y,m,1));tid.per=iso(d).slice(0,7);tidSave();drawTid()};
+$('#td-days').addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(b)openDay(b.dataset.td)});
+function openDay(k){tdDay=k;tid.days[k]=tid.days[k]||{abs:[]};const dt=new Date(k+'T12:00'),h=hol(+k.slice(0,4))[k];$('#td-h').textContent=WD[dt.getDay()].replace(/^./,c=>c.toUpperCase())+' '+dt.getDate()+' '+['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'][dt.getMonth()]+(h?' · '+h:'');drawDay();$('#td').classList.add('on')}
+function tProjs(){const S=new Set();projects.forEach(p=>p.pn&&S.add(p.pn.trim()));recs.forEach(r=>{const p=r.kind==='ek'?r.head&&r.head.pn:r.kind==='dag'?r.pn:null;if(p&&p.trim())S.add(p.trim())});Object.values((tid||{}).days||{}).forEach(d=>{if(d.pn)S.add(d.pn)});return [...S].sort((a,b)=>a.localeCompare(b,'sv'))}
+function drawDay(){const d=tid.days[tdDay],opt=(a,v,f,e)=>(e?'<option value="">–</option>':'')+a.map(x=>'<option value="'+x+'"'+(String(x)===String(v)?' selected':'')+'>'+(f?f(x):x)+'</option>').join('');
+ const hh=['0,5','1','1,5','2','2,5','3','4','5','6','7','8','9','10'];
+ let h='<div class="tdq"><button class="btn sm pri" data-tq="norm">Normal dag '+String(tid.dh||8).replace('.',',')+' h</button><button class="btn sm" data-tq="prev">Samma som förra</button></div>';
+ const PL=tProjs(),own=d.pn&&!PL.includes(d.pn)||d.own;
+ h+='<div class="tdsec"><div class="tdt">Arbetad tid</div><label class="f" for="td-hrs">Timmar</label><input id="td-hrs" data-tk="h" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" class="hin" placeholder="t.ex. 8 eller 7,5" value="'+esc(d.h!=null&&d.h!==''?String(d.h).replace('.',','):(dWork(d)?fh(dWork(d)):''))+'">'
+  +'<label class="f" for="td-pn">Projekt</label><select id="td-pn"><option value="">Välj projekt</option>'+PL.map(p=>'<option'+(p===d.pn&&!own?' selected':'')+'>'+esc(p)+'</option>').join('')+'<option value="__own"'+(own?' selected':'')+'>+ Eget projekt …</option></select>'
+  +(own?'<input id="td-pno" data-tk="pn" value="'+esc(d.pn||'')+'" placeholder="Skriv projektnamn" autocomplete="off" style="margin-top:8px">':'')+'</div>';
+ h+='<div class="tdsec"><div class="tdt">Frånvaro</div><div class="dcs">'+ABS.map(([k,n])=>'<button class="dc'+((d.abs||[]).some(x=>x.t===k)?' on':'')+'" data-ta="'+k+'">'+n+'</button>').join('')+'</div>'
+  +(d.abs||[]).map((x,i)=>'<div class="dst"><b>'+esc(absN(x.t))+'</b><input data-tah="'+i+'" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" class="hin sm" placeholder="h" value="'+esc(String(x.h||'').replace('.',','))+'"></div>').join('')+'</div>';
+ h+='<div class="tdsec"><div class="tdt">Tillägg</div><div class="grid"><div><label class="f">Övertid (h)</label><input data-tk="ot" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" class="hin sm" placeholder="0" value="'+esc(String(d.ot||'').replace('.',','))+'"></div><div><label class="f">Restid (h)</label><input data-tk="rt" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" class="hin sm" placeholder="0" value="'+esc(String(d.rt||'').replace('.',','))+'"></div>'
+  +'<div><label class="f">Körda km (egen bil)</label><input data-tk="km" inputmode="decimal" value="'+esc(d.km||'')+'" placeholder="0"></div><div><label class="f">Utlägg (kr)</label><input data-tk="ut" inputmode="decimal" value="'+esc(d.ut||'')+'" placeholder="0"></div></div>'
+  +'<label class="f">Traktamente</label><div class="seg" style="margin:0">'+[['','Inget'],['halv','Halvt'],['hel','Helt']].map(([v,n])=>'<button data-ttr="'+v+'"'+((d.tr||'')===v?' class="on"':'')+'>'+n+'</button>').join('')+'</div>'
+  +'<label class="f">Anteckning</label><input data-tk="note" value="'+esc(d.note||'')+'" placeholder="t.ex. ÖT pga akut läcka" autocomplete="off"></div>';
+ $('#td-form').innerHTML=h}
+$('#td-form').addEventListener('change',e=>{const t=e.target,d=tid.days[tdDay];if(t.id==='td-pn'){if(t.value==='__own'){d.own=1;d.pn='';drawDay();setTimeout(()=>$('#td-pno').focus(),50)}else{delete d.own;d.pn=t.value;drawDay()}tidSave();return}if(t.id==='td-hrs'){let v=num(t.value);if(v>24){v=24;toast('Max 24 h per dag')}d.h=v?String(v):'';delete d.s;delete d.e;delete d.r;tidSave();return}if(t.dataset.tk){d[t.dataset.tk]=t.value;if(['s','e','r'].includes(t.dataset.tk)){if(d.r==null)d.r=tid.dr;drawDay()}tidSave()}if(t.dataset.tah!=null){d.abs[+t.dataset.tah].h=t.value;tidSave()}});
+$('#td-form').addEventListener('input',e=>{const t=e.target;if(t.dataset.tah!=null){tid.days[tdDay].abs[+t.dataset.tah].h=String(num(t.value)||'');tidSave();return}if(t.tagName==='INPUT'&&t.dataset.tk){tid.days[tdDay][t.dataset.tk]=t.value;tidSave()}});
+$('#td-form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=tid.days[tdDay];
+ if(b.dataset.th){const on=Math.abs(dWork(d)-num(b.dataset.th))<.01;d.h=on?'':b.dataset.th;delete d.s;delete d.e;delete d.r;drawDay();tidSave();return}
+ if(b.dataset.tq==='norm'){d.h=String(tid.dh||8);delete d.s;delete d.e;delete d.r;if(!d.pn){const pv=Object.keys(tid.days).filter(k=>k<tdDay&&tid.days[k].pn).sort().pop();if(pv)d.pn=tid.days[pv].pn}drawDay();tidSave();return}
+ if(b.dataset.tq==='prev'){const pv=Object.keys(tid.days).filter(k=>k<tdDay&&dHas(tid.days[k])).sort().pop();if(!pv){toast('Ingen tidigare dag ifylld');return}const c=JSON.parse(JSON.stringify(tid.days[pv]));delete c.note;delete c.own;tid.days[tdDay]=c;drawDay();tidSave();toast('Kopierat från '+pv);return}
+ if(b.dataset.ta){const k=b.dataset.ta,i=(d.abs=d.abs||[]).findIndex(x=>x.t===k);if(i>=0)d.abs.splice(i,1);else{const left=Math.max(0,8-dWork(d)-dAbs(d));d.abs.push({t:k,h:String(left||8)})}drawDay();tidSave();return}
+ if(b.dataset.ttr!=null){d.tr=b.dataset.ttr;drawDay();tidSave();return}
+ if(b.id==='td-pp'){projectPicker(p=>{d.pn=p.pn||'';drawDay();tidSave()});return}});
+$('#td-ok').onclick=()=>{$('#td').classList.remove('on');if(!dHas(tid.days[tdDay]))delete tid.days[tdDay];tidSave(true);drawTid()};
+$('#td-clr').onclick=()=>{delete tid.days[tdDay];tidSave(true);$('#td').classList.remove('on');drawTid()};
+async function saveTid(){const T=tid,D=perDays(T.per),days={};D.forEach(k=>{if(dHas(T.days[k]))days[k]=T.days[k]});if(!Object.keys(days).length){toast('Fyll i minst en dag först');return null}
+ const r={id:T.id||'tid'+T.per+'-'+Date.now(),kind:'tid',created:T.created||Date.now(),by:settings.name,name:T.name||settings.name||'',anr:T.anr||'',per:T.per,days:JSON.parse(JSON.stringify(days)),proj:'Tidrapporter',date:T.per,title:'Tidrapport '+perName(T.per)};
+ await put(r);await load();D.forEach(k=>delete T.days[k]);delete T.id;delete T.created;const[y,m]=T.per.split('-').map(Number);if(today().slice(0,7)>T.per)T.per=iso(new Date(Date.UTC(y,m,1))).slice(0,7);await put({id:'_tid',v:T});drawTid();scrollTo(0,0);toast('Tidrapport '+perName(r.per)+' sparad');return r.id}
+$('#td-save').onclick=saveTid;$('#td-send').onclick=async()=>{const id=await saveTid();if(id)openSend(id)};
+function tidRows(r){const S=tSum(r.days||{});return [['Arbetad tid',fh(S.work)+' h'],['Övertid',S.ot?fh(S.ot)+' h':''],['Restid',S.rt?fh(S.rt)+' h':'']].concat(Object.entries(S.abs).map(([k,v])=>[absN(k),fh(v)+' h'])).concat([['Körda km',S.km?fh(S.km)+' km':''],['Traktamente',S.hel||S.halv?[S.hel&&S.hel+' hel',S.halv&&S.halv+' halv'].filter(Boolean).join(', '):''],['Utlägg',S.ut?kr(S.ut):'']]).filter(x=>x[1])}
+function pdfTid(r,base){const P=Doc('Tidrapport','Tidrapport · '+[r.name,perName(r.per)].filter(Boolean).join(' · '),true,base),S=tSum(r.days||{}),H=hol(+r.per.slice(0,4)),absT=Object.values(S.abs).reduce((a,b)=>a+b,0);
+ P.title('Tidrapport',[r.name,perName(r.per)].filter(Boolean).join(' · '));
+ P.box([['Namn',r.name],['Anställningsnr',r.anr],['Period',perName(r.per)],['Företag',settings.co]],4);
+ P.h2('Sammanställning');P.box([['Arbetad tid',fh(S.work)+' h'],['Frånvaro',fh(absT)+' h'],['Övertid',fh(S.ot)+' h'],['Schema',fh(schemaH(r.per))+' h'],['Restid',fh(S.rt)+' h'],['Körda km',fh(S.km)+' km'],['Traktamente',(S.hel||0)+' hel / '+(S.halv||0)+' halv'],['Utlägg',kr(S.ut)]],4);
+ const AB=Object.entries(S.abs),PR=Object.entries(S.proj).sort((a,b)=>b[1]-a[1]);
+ if(PR.length){P.h2('Timmar per projekt');P.table([{l:'Projekt',w:80,left:1},{l:'Timmar',w:20}],PR.map(([p,v])=>[p,fh(v)+' h']),9)}
+ if(AB.length){P.h2('Frånvaro per typ');P.table([{l:'Typ',w:80,left:1},{l:'Timmar',w:20}],AB.map(([k,v])=>[absN(k),fh(v)+' h']),9)}
+ P.h2('Dag för dag');P.table([{l:'Datum',w:9},{l:'Dag',w:6},{l:'Projekt',w:24,left:1},{l:'Arbetat',w:9},{l:'ÖT',w:5},{l:'Restid',w:6},{l:'Frånvaro',w:13,left:1},{l:'Km',w:5},{l:'Trakt.',w:6},{l:'Anteckning',w:15,left:1}],
+  perDays(r.per).filter(k=>dHas(r.days[k])||H[k]).map(k=>{const d=r.days[k]||{},w=new Date(k+'T12:00').getDay();return [k.slice(5),WD[w],d.pn||'',dWork(d)?fh(dWork(d)):'',num(d.ot)?fh(num(d.ot)):'',num(d.rt)?fh(num(d.rt)):'',(d.abs||[]).map(x=>absN(x.t)+' '+fh(num(x.h))).join(', '),num(d.km)?fh(num(d.km)):'',d.tr==='hel'?'Hel':d.tr==='halv'?'Halv':'',[H[k],d.note].filter(Boolean).join(' · ')]}).concat([['Summa','','',fh(S.work),fh(S.ot),fh(S.rt),fh(absT)+' h',fh(S.km),'','']]),8);
+ P.h2('Underskrift');P.signs([['Anställd',r.name||''],['Underskrift',''],['Attesterad av arbetsledare','']]);return P.finish()}
+$('#go-proj').onclick=()=>go('proj');
+$('#nav-reset').onclick=async()=>{settings.navOrder=['ek','ata','dag','mix','tid','list','set'];applyNav();await put({id:'_settings',...settings});toast('Menyn återställd')};
+
 /* ---------- lista ---------- */
-const titleOf=r=>r.kind==='dag'?'Byggdagbok '+(r.dat||''):r.kind==='ek'?'Egenkontroll '+(TPL[r.tpl]?TPL[r.tpl].name.toLowerCase():'')+(r.led&&r.led.str?' – '+r.led.str:''):(r.title||'ÄTA');
-const metaOf=r=>r.kind==='dag'?[r.pn,(r.staff||[]).length?r.staff.length+' pers':'',r.hinder==='ja'?'hinder':''].filter(Boolean).join(' · '):r.kind==='ek'?[r.head.pn,r.head.dat,TPL[r.tpl].kind==='rows'&&r.rows.length?r.rows.length+' '+(TPL[r.tpl].row==='Gren'?'grenar':'lgh'):''].filter(Boolean).join(' · '):[r.proj,r.date,kr(r.price)].filter(Boolean).join(' · ');
-const firstPh=r=>r.kind==='dag'?((r.hph||[])[0]||(r.ph||[])[0]):r.kind==='ek'?(Object.values(r.it).map(s=>s.ph).find(Boolean)||(r.rows.find(w=>w.ph&&w.ph[0])||{ph:[]}).ph[0]||(r.obs.find(o=>o.ph)||{}).ph):r.ph[0];
+const titleOf=r=>r.kind==='tid'?'Tidrapport '+perName(r.per):r.kind==='dag'?'Byggdagbok '+(r.dat||''):r.kind==='ek'?'Egenkontroll '+(TPL[r.tpl]?TPL[r.tpl].name.toLowerCase():'')+(r.led&&r.led.str?' – '+r.led.str:''):(r.title||'ÄTA');
+const metaOf=r=>r.kind==='tid'?[r.name,fh(tSum(r.days||{}).work)+' h arbetat'].filter(Boolean).join(' · '):r.kind==='dag'?[r.pn,(r.staff||[]).length?r.staff.length+' pers':'',r.hinder==='ja'?'hinder':''].filter(Boolean).join(' · '):r.kind==='ek'?[r.head.pn,r.head.dat,TPL[r.tpl].kind==='rows'&&r.rows.length?r.rows.length+' '+(TPL[r.tpl].row==='Gren'?'grenar':'lgh'):''].filter(Boolean).join(' · '):[r.proj,r.date,kr(r.price)].filter(Boolean).join(' · ');
+const firstPh=r=>r.kind==='tid'?null:r.kind==='dag'?((r.hph||[])[0]||(r.ph||[])[0]):r.kind==='ek'?(Object.values(r.it).map(s=>s.ph).find(Boolean)||(r.rows.find(w=>w.ph&&w.ph[0])||{ph:[]}).ph[0]||(r.obs.find(o=>o.ph)||{}).ph):r.ph[0];
 const I_DIR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/></svg>';
 const sentTag=r=>r.sent?'<span class="sent">Skickad '+esc(r.sent.slice(8)+'/'+r.sent.slice(5,7))+'</span>':'';
-function whereOf(r){if(r.kind==='dag')return (r.dat||'')+(r.dat?' '+wday(r.dat):'');if(r.kind!=='ek')return r.title||'';const D=TPL[r.tpl]||{};if(r.led&&r.led.str)return r.led.str;if(D.kind==='rows'&&r.rows&&r.rows.length){const k=D.row==='Gren'?'str':'lgh',v=[...new Set(r.rows.map(w=>(w[k]||'').trim()).filter(Boolean))];if(v.length)return (D.row==='Gren'?'':'Lgh ')+v.slice(0,3).join(', ')+(v.length>3?' +'+(v.length-3):'')}return ''}
-function itemHtml2(r){const id=esc(r.id),ty=r.kind==='ek'?(TPL[r.tpl]?TPL[r.tpl].name:''):r.kind==='dag'?'Dagbok':'ÄTA',w=whereOf(r),inP=filter==='dir'&&openDir;
- const meta=(r.kind==='ek'?[inP?'':r.head.pn,r.head.dat,TPL[r.tpl]&&TPL[r.tpl].kind==='rows'&&r.rows.length?r.rows.length+' '+(TPL[r.tpl].row==='Gren'?'gren'+(r.rows.length>1?'ar':''):'lgh'):'',r.obs&&r.obs.length?r.obs.length+' avvik.':'']:r.kind==='dag'?[inP?'':r.pn,(r.staff||[]).length?r.staff.length+' pers':'',r.hinder==='ja'?'hinder':''].filter(Boolean).concat([]):[inP?'':r.proj,r.date,kr(r.price)]).filter(Boolean).join(' · ');
+function whereOf(r){if(r.kind==='tid')return perName(r.per||'');if(r.kind==='dag')return (r.dat||'')+(r.dat?' '+wday(r.dat):'');if(r.kind!=='ek')return r.title||'';const D=TPL[r.tpl]||{};if(r.led&&r.led.str)return r.led.str;if(D.kind==='rows'&&r.rows&&r.rows.length){const k=D.row==='Gren'?'str':'lgh',v=[...new Set(r.rows.map(w=>(w[k]||'').trim()).filter(Boolean))];if(v.length)return (D.row==='Gren'?'':'Lgh ')+v.slice(0,3).join(', ')+(v.length>3?' +'+(v.length-3):'')}return ''}
+function itemHtml2(r){const id=esc(r.id),ty=r.kind==='ek'?(TPL[r.tpl]?TPL[r.tpl].name:''):r.kind==='dag'?'Dagbok':r.kind==='tid'?'Tidrapport':'ÄTA',w=whereOf(r),inP=filter==='dir'&&openDir;
+ const meta=(r.kind==='ek'?[inP?'':r.head.pn,r.head.dat,TPL[r.tpl]&&TPL[r.tpl].kind==='rows'&&r.rows.length?r.rows.length+' '+(TPL[r.tpl].row==='Gren'?'gren'+(r.rows.length>1?'ar':''):'lgh'):'',r.obs&&r.obs.length?r.obs.length+' avvik.':'']:r.kind==='tid'?[r.name,fh(tSum(r.days||{}).work)+' h']:r.kind==='dag'?[inP?'':r.pn,(r.staff||[]).length?r.staff.length+' pers':'',r.hinder==='ja'?'hinder':''].filter(Boolean).concat([]):[inP?'':r.proj,r.date,kr(r.price)]).filter(Boolean).join(' · ');
  return '<div class="it sel cmp"><label class="sk"><input type="checkbox" class="c" data-sel="'+id+'"'+(sel.has(r.id)?' checked':'')+' aria-label="Markera"></label><button class="ic" data-ed="'+id+'" aria-label="Öppna">'+(firstPh(r)?'<span class="im"><img alt=""></span>':'')+'<span class="tt"><b class="ty ty-'+(r.kind==='ek'?r.tpl:r.kind)+'">'+esc(ty)+'</b>'+(w&&r.kind==='ek'?'<span class="wh">'+esc(w)+'</span>':r.kind!=='ek'?'<span class="wh">'+esc(w)+'</span>':'<span class="wh no">Ingen plats angiven</span>')+'</span><span class="m">'+esc(meta)+(meta?' ':'')+(r.status==='draft'?'<span class="dft">Påbörjad</span> ':'')+sentTag(r)+'</span></button>'
  +'<div class="b"><button class="btn sm pri" data-send="'+id+'">Skicka</button><button class="btn sm" data-more="'+id+'" aria-label="Fler val">•••</button></div>'
  +'<div class="bx">'+'<button class="btn sm" data-ed="'+id+'">Öppna</button><button class="btn sm" data-pdf="'+id+'">PDF</button>'+(filter==='dir'?'<button class="btn sm" data-mv="'+id+'">Flytta</button>':'')+(r.kind==='ek'?'<button class="btn sm" data-cp="'+id+'">Kopiera</button>':'')+'<button class="btn sm" data-del="'+id+'">Ta bort</button></div></div>'}
@@ -1036,20 +1156,20 @@ const inF=(r,pj,fid,deep)=>projOf(r)===pj&&(deep?(fid==null||fDesc(fid).includes
 function fTree(pj){const out=[];const walk=(pid,d)=>fKids(pj,pid).forEach(f=>{out.push({f,d,label:fPath(f.id).map(x=>x.name).join(' › ')});walk(f.id,d+1)});walk(null,0);return out}
 const dirLabel=(pj,fid)=>pj+(fid?' – '+fPath(fid).map(x=>x.name).join(' › '):'');
 const I_FOLD='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/><path d="M3 10h18"/></svg>';
-function stats(L){const dg=L.filter(r=>r.kind==='dag').length,ek=L.filter(r=>r.kind==='ek').length,un=L.filter(r=>!r.sent).length,dr=L.filter(r=>r.status==='draft').length;return [ek?ek+' egenkontroll'+(ek>1?'er':''):'',L.length-ek-dg?(L.length-ek-dg)+' ÄTA':'',dg?dg+' dagbok'+(dg>1?'sblad':''):''].filter(Boolean).join(' · ')+(dr?' · <span class="dft">'+dr+' påbörjad'+(dr>1?'e':'')+'</span>':'')+(L.length?(un?' · <b class="uns">'+un+' ej skickad'+(un>1?'e':'')+'</b>':' · <span class="sent">Alla skickade</span>'):'')}
+function stats(L){const tr=L.filter(r=>r.kind==='tid').length,dg=L.filter(r=>r.kind==='dag').length,ek=L.filter(r=>r.kind==='ek').length,un=L.filter(r=>!r.sent).length,dr=L.filter(r=>r.status==='draft').length;return [ek?ek+' egenkontroll'+(ek>1?'er':''):'',L.length-ek-dg-tr?(L.length-ek-dg-tr)+' ÄTA':'',tr?tr+' tidrapport'+(tr>1?'er':''):'',dg?dg+' dagbok'+(dg>1?'sblad':''):''].filter(Boolean).join(' · ')+(dr?' · <span class="dft">'+dr+' påbörjad'+(dr>1?'e':'')+'</span>':'')+(L.length?(un?' · <b class="uns">'+un+' ej skickad'+(un>1?'e':'')+'</b>':' · <span class="sent">Alla skickade</span>'):'')}
 function drawList(){const bar=$('#dirbar');
- if(filter==='dir'&&!openDir){const G={};recs.forEach(r=>{(G[projOf(r)]=G[projOf(r)]||[]).push(r)});folders.forEach(f=>{G[f.pj]=G[f.pj]||[]});const mx=n=>Math.max(0,...G[n].map(r=>r.created));dirs=Object.keys(G).sort((a,b)=>(a==='Utan projekt')-(b==='Utan projekt')||mx(b)-mx(a));
+ if(filter==='dir'&&!openDir){const G={};recs.forEach(r=>{if(r.kind==='tid')return;(G[projOf(r)]=G[projOf(r)]||[]).push(r)});folders.forEach(f=>{G[f.pj]=G[f.pj]||[]});const mx=n=>Math.max(0,...G[n].map(r=>r.created));dirs=Object.keys(G).sort((a,b)=>(a==='Utan projekt')-(b==='Utan projekt')||mx(b)-mx(a));
   bar.innerHTML='';sel.clear();drawSel();
   $('#list').innerHTML=dirs.length?dirs.map((n,i)=>{const L=G[n],un=L.filter(r=>!r.sent).length,nf=fKids(n,null).length;return '<div class="it"><div class="im dir">'+I_DIR+'</div><div><div class="t">'+esc(n)+'</div><div class="m">'+(stats(L)||'Tom')+(nf?' · '+nf+' mapp'+(nf>1?'ar':''):'')+'</div><div class="b">'+(L.length?'<button class="btn sm pri" data-dsend="'+i+'">Skicka alla ('+L.length+')</button>':'')+(un&&un<L.length?'<button class="btn sm" data-dsendu="'+i+'">Ej skickade ('+un+')</button>':'')+'<button class="btn sm" data-dopen="'+i+'">Öppna</button></div></div></div>'}).join(''):'<div class="empty">Inget sparat ännu.</div>';$('#sel-mv').hidden=true;return}
  let L,kids=[];
- if(filter==='dir'){if(openFolder&&!folders.some(f=>f.id===openFolder))openFolder=null;L=recs.filter(r=>inF(r,openDir,openFolder,false)).sort((a,b)=>{const x=whereOf(a),y=whereOf(b);if(!x!==!y)return x?-1:1;const ko={ek:0,dag:1,ata:2};return (ko[a.kind]-ko[b.kind])||(a.tpl||'').localeCompare(b.tpl||'')||x.localeCompare(y,'sv',{numeric:true,sensitivity:'base'})||(a.created-b.created)});kids=fKids(openDir,openFolder);
+ if(filter==='dir'){if(openFolder&&!folders.some(f=>f.id===openFolder))openFolder=null;L=recs.filter(r=>inF(r,openDir,openFolder,false)).sort((a,b)=>{const x=whereOf(a),y=whereOf(b);if(!x!==!y)return x?-1:1;const ko={ek:0,dag:1,ata:2,tid:3};return (ko[a.kind]-ko[b.kind])||(a.tpl||'').localeCompare(b.tpl||'')||x.localeCompare(y,'sv',{numeric:true,sensitivity:'base'})||(a.created-b.created)});kids=fKids(openDir,openFolder);
   const P=openFolder?fPath(openFolder):[];
   let h='<div class="dirh"><button class="btn sm" id="dir-back">‹ Alla projekt</button></div><div class="crumbs">'+(P.length?'<button data-crumb="">'+esc(openDir)+'</button>':'<b>'+esc(openDir)+'</b>')+P.map((f,i)=>' › '+(i===P.length-1?'<b>'+esc(f.name)+'</b>':'<button data-crumb="'+esc(f.id)+'">'+esc(f.name)+'</button>')).join('')+'</div>';
   h+='<div class="selrow"><button class="btn sm pri" id="f-new">+ Ny mapp</button>'+(openFolder?'<button class="btn sm" id="f-ren">Byt namn</button><button class="btn sm" id="f-del">Ta bort mapp</button>':'')+'</div>';
   if(foldForm)h+='<div class="pknew" style="margin:0 0 12px"><label class="f" for="f-name">'+(foldForm==='new'?'Namn på ny mapp':'Nytt namn')+'</label><input id="f-name" autocomplete="off" placeholder="t.ex. Stammar"><div class="grid" style="gap:8px;margin-top:8px"><button class="btn" id="f-x">Avbryt</button><button class="btn pri" id="f-ok">'+(foldForm==='new'?'Skapa':'Spara')+'</button></div></div>';
   if(L.length)h+='<div class="selrow"><button class="btn sm" id="sel-all">Markera alla</button><button class="btn sm" id="sel-uns">Ej skickade</button><button class="btn sm" id="sel-none">Avmarkera</button></div>';
   bar.innerHTML=h;if(foldForm){const i=$('#f-name');if(foldForm==='ren')i.value=fPath(openFolder).pop().name;setTimeout(()=>i.focus(),30)}}
- else{L=recs.filter(r=>filter==='all'||r.kind===filter);bar.innerHTML=L.length?'<div class="selrow"><button class="btn sm" id="sel-all">Markera alla</button><button class="btn sm" id="sel-uns">Ej skickade</button><button class="btn sm" id="sel-none">Avmarkera</button></div>':''}
+ else{L=recs.filter(r=>filter==='all'?r.kind!=='tid':r.kind===filter);if(filter==='tid')L.sort((a,b)=>(b.per||'').localeCompare(a.per||''));bar.innerHTML=L.length?'<div class="selrow"><button class="btn sm" id="sel-all">Markera alla</button><button class="btn sm" id="sel-uns">Ej skickade</button><button class="btn sm" id="sel-none">Avmarkera</button></div>':''}
  const fh=kids.map(f=>{const D=recs.filter(r=>inF(r,openDir,f.id,true)),sub=fKids(openDir,f.id).length;return '<div class="it fold"><div class="im dir">'+I_FOLD+'</div><div><div class="t">'+esc(f.name)+'</div><div class="m">'+(stats(D)||'Tom')+(sub?' · '+sub+' undermapp'+(sub>1?'ar':''):'')+'</div><div class="b">'+(D.length?'<button class="btn sm pri" data-fsend="'+esc(f.id)+'">Skicka alla ('+D.length+')</button>'+(cloud()?'<button class="btn sm" data-fcloud="'+esc(f.id)+'">'+esc(cloudLbl())+'</button>':'')+'<button class="btn sm" data-fdev="'+esc(f.id)+'">Spara på telefonen</button>':'')+'<button class="btn sm" data-fopen="'+esc(f.id)+'">Öppna</button></div></div></div>'}).join('');
  $('#list').innerHTML=(fh||L.length)?fh+L.map(itemHtml2).join(''):'<div class="empty">'+(filter==='dir'?'Mappen är tom. Skapa undermappar med + Ny mapp, eller flytta hit egenkontroller med Flytta.':'Inget sparat här.')+'</div>';
  const W=L.filter(firstPh);$$('#list .it:not(.fold) .im img').forEach((im,i)=>im.src=firstPh(W[i]).src);$('#sel-mv').hidden=filter!=='dir';drawSel()}
@@ -1099,10 +1219,19 @@ function keepSub(){const e=$('#keep-sub');if(!e)return;const cur=(ek.led&&ek.led
 $('#ek-keep').addEventListener('change',async e=>{settings.keepNext=e.target.checked;await put({id:'_settings',...settings});keepSub();toast(e.target.checked?'Nästa kontroll blir en kopia av denna':'Nästa kontroll blir tom')});
 function copyEk(r){drafts[ek.tpl]=ek;const c=JSON.parse(JSON.stringify(r));delete c.id;delete c.created;delete c.sent;c.sig={};c.mix=[];c.status='done';c.head.dat=today();c.obs=[];c.note='';c.rows=[];if(c.led)c.led.str='';
  Object.values(c.it).forEach(s=>{s.ph=null});ek=c;cu=1;drawEk();$('#ek-edit').textContent='Kopia av en sparad kontroll – ändra sträcka och det som skiljer, ta nya foton och spara.';go('ek');toast('Kopia skapad – typer och batchnummer är kvar')}
-function edit(r){if(r.kind==='dag'){dag=JSON.parse(JSON.stringify(r));['hph','ph','staff','weather','mom','mask','htyp'].forEach(k=>dag[k]=dag[k]||[]);drawDag();$('#dag-edit').textContent='Du ändrar en sparad dagbok.';go('dag');return}if(r.kind==='ek'){drafts[ek.tpl]=ek;ek=JSON.parse(JSON.stringify(r));cu=1;drawEk();$('#ek-edit').textContent='Du ändrar en sparad egenkontroll.';go('ek')}
+function edit(r){if(r.kind==='tid'){if(!tid)newTid();Object.assign(tid.days,JSON.parse(JSON.stringify(r.days||{})));tid.per=r.per;tid.id=r.id;tid.created=r.created;tid.name=r.name;tid.anr=r.anr;tidSave();drawTid();go('tid');toast('Du ändrar en sparad tidrapport');return}if(r.kind==='dag'){dag=JSON.parse(JSON.stringify(r));['hph','ph','staff','weather','mom','mask','htyp'].forEach(k=>dag[k]=dag[k]||[]);drawDag();$('#dag-edit').textContent='Du ändrar en sparad dagbok.';go('dag');return}if(r.kind==='ek'){drafts[ek.tpl]=ek;ek=JSON.parse(JSON.stringify(r));cu=1;drawEk();$('#ek-edit').textContent='Du ändrar en sparad egenkontroll.';go('ek')}
  else{ata={id:r.id,created:r.created,ph:[...r.ph],sig:r.sig||null};$('#ata-cname').value=r.cname||'';drawAtaSig();$('#ata-proj').value=r.proj;$('#ata-date').value=r.date;$('#ata-title').value=r.title;$('#ata-text').value=r.text;$('#ata-price').value=r.price||'';$('#ata-vat').value=r.vat;drawGal();showPrice();$('#ata-edit').textContent='Du ändrar ett sparat ÄTA-arbete.';go('ata')}}
-function go(n){if(cust&&n!=='ek'){cust=false;document.body.classList.remove('cust');drawEk()}$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+n));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===n));if(n==='list')drawList();if(n==='proj')drawProjects();if(n==='dag'&&!$('#dag-form').innerHTML)drawDag();scrollTo(0,0)}
+function go(n){if(cust&&n!=='ek'){cust=false;document.body.classList.remove('cust');drawEk()}$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+n));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===n));if(n==='list')drawList();if(n==='proj')drawProjects();if(n==='dag'&&!$('#dag-form').innerHTML)drawDag();if(n==='tid')drawTid();scrollTo(0,0)}
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+/* flytta flikar: håll in och dra */
+const NB=$('nav div');function applyNav(){const o=settings.navOrder;if(!Array.isArray(o))return;o.forEach(v=>{const b=NB.querySelector('[data-v="'+v+'"]');if(b)NB.appendChild(b)});[...NB.children].filter(b=>!o.includes(b.dataset.v)).forEach(b=>NB.appendChild(b))}
+let nvT=null,nvD=null,nvS=null,nvBlock=false;
+NB.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;nvS={x:e.clientX,y:e.clientY,id:e.pointerId};clearTimeout(nvT);nvT=setTimeout(()=>{nvD=b;b.classList.add('drag');NB.classList.add('dragging');try{NB.setPointerCapture(nvS.id)}catch(_){}if(navigator.vibrate)navigator.vibrate(25)},380)});
+NB.addEventListener('pointermove',e=>{if(!nvD){if(nvS&&Math.hypot(e.clientX-nvS.x,e.clientY-nvS.y)>10)clearTimeout(nvT);return}e.preventDefault();const t=[...NB.children].find(x=>{const r=x.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<r.right});if(!t||t===nvD)return;const r=t.getBoundingClientRect(),i=[...NB.children].indexOf(t),j=[...NB.children].indexOf(nvD);if(j<i&&e.clientX>r.left+r.width*.35)NB.insertBefore(nvD,t.nextSibling);else if(j>i&&e.clientX<r.right-r.width*.35)NB.insertBefore(nvD,t)});
+async function nvEnd(){clearTimeout(nvT);nvS=null;if(!nvD)return;nvD.classList.remove('drag');NB.classList.remove('dragging');nvD=null;nvBlock=true;setTimeout(()=>nvBlock=false,350);settings.navOrder=[...NB.children].map(b=>b.dataset.v);await put({id:'_settings',...settings});toast('Menyn sparad')}
+NB.addEventListener('pointerup',nvEnd);NB.addEventListener('pointercancel',nvEnd);NB.addEventListener('lostpointercapture',nvEnd);
+NB.addEventListener('click',e=>{if(nvBlock){e.stopPropagation();e.preventDefault()}},true);
+NB.addEventListener('contextmenu',e=>e.preventDefault());
 
 /* ---------- inställningar ---------- */
 const PRESETS=[['LMK orange',''],['Blå','#1d5fd6'],['Marinblå','#1e3a8a'],['Turkos','#0e7490'],['Grön','#15803d'],['Röd','#c81e1e'],['Lila','#7c3aed'],['Grafit','#475569']];
@@ -1163,7 +1292,7 @@ $('#s-save').onclick=async()=>{const s={ocr:$('#s-ocr').checked,stamp:$('#s-stam
 
 /* ---------- PDF ---------- */
 const C={blue:[214,79,0],dark:[33,33,33],ink:[20,27,38],mute:[105,115,128],line:[220,226,234],soft:[245,244,242],ok:[27,127,75]};
-function fname(r){if(r.kind==='dag')return ('Byggdagbok_'+[r.pn,r.dat].filter(Boolean).join('_')).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf';return((r.kind==='ek'?'Egenkontroll_'+TPL[r.tpl].name:'ATA')+'_'+(r.kind==='ek'?[r.head.pn,r.led.str,r.head.dat]:[r.proj,r.title,r.date]).filter(Boolean).join('_')).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf'}
+function fname(r){if(r.kind==='tid')return ('Tidrapport_'+[r.name,r.per].filter(Boolean).join('_')).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf';if(r.kind==='dag')return ('Byggdagbok_'+[r.pn,r.dat].filter(Boolean).join('_')).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf';return((r.kind==='ek'?'Egenkontroll_'+TPL[r.tpl].name:'ATA')+'_'+(r.kind==='ek'?[r.head.pn,r.led.str,r.head.dat]:[r.proj,r.title,r.date]).filter(Boolean).join('_')).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf'}
 function Doc(kindLabel,footer,land,base){C.blue=accRGB();const {jsPDF}=window.jspdf,O=land?'l':'p';base=base||{meta:{}};let d;if(base.d){d=base.d;d.addPage('a4',O)}else d=base.d=new jsPDF({unit:'mm',format:'a4',orientation:land?'landscape':'portrait'});const W=land?297:210,HH=land?210:297,BOT=HH-19,M=16,L=logo();let y=0;
  if(!d.__fx){const fx=s=>String(s).replace(/[–—]/g,'-').replace(/[   ]/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[^\x00-\xff]/g,'');const _t=d.text.bind(d),_s=d.splitTextToSize.bind(d);d.text=(t,...a)=>_t(Array.isArray(t)?t.map(fx):fx(t),...a);d.splitTextToSize=(t,...a)=>_s(fx(t),...a);d.__fx=1}
  const col=(c,f)=>f?d.setFillColor(...c):d.setTextColor(...c);
@@ -1210,8 +1339,8 @@ function pdfBundle(L){const name=bundleName(L),base={meta:{},bundle:true},P=Doc(
  P.title('Samlingsrapport',name+'   ·   '+[ne?ne+' egenkontroll'+(ne>1?'er':''):'',na?na+' ÄTA':''].filter(Boolean).join(' · '));
  const e=L.find(r=>r.kind==='ek');P.box(e?[['Projektnamn',e.head.pn],['Projektnr',e.head.pnr],['Projektadress',e.head.adr],['Sammanställd',today()]]:[['Projekt',name],['Sammanställd',today()]],e?4:2);
  P.h2('Innehåll');const hd=()=>{d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(...C.mute);d.text('Nr',16,P.y+3.5);d.text('Dokument',26,P.y+3.5);d.text('Datum',140,P.y+3.5);d.text('Sida',194,P.y+3.5,{align:'right'});P.y+=5;d.setDrawColor(...C.blue);d.setLineWidth(.3);d.line(16,P.y,194,P.y);P.y+=1};hd();
- const pos=[];L.forEach((r,i)=>{if(P.need(9))hd();const y=P.y;d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...C.mute);d.text(String(i+1),16,y+5.5);d.setTextColor(...C.ink);d.text(d.splitTextToSize(titleOf(r),108)[0],26,y+5.5);d.setFont('helvetica','normal');d.setTextColor(...C.mute);d.text(String((r.kind==='ek'?r.head.dat:r.kind==='dag'?r.dat:r.date)||''),140,y+5.5);pos.push({p:d.getNumberOfPages(),y});d.setDrawColor(...C.line);d.setLineWidth(.2);d.line(16,y+8,194,y+8);P.y+=8});
- const st=[];L.forEach(r=>{st.push(d.getNumberOfPages()+1);r.kind==='ek'?pdfEk(r,base):r.kind==='dag'?pdfDag(r,base):pdfAta(r,base)});
+ const pos=[];L.forEach((r,i)=>{if(P.need(9))hd();const y=P.y;d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...C.mute);d.text(String(i+1),16,y+5.5);d.setTextColor(...C.ink);d.text(d.splitTextToSize(titleOf(r),108)[0],26,y+5.5);d.setFont('helvetica','normal');d.setTextColor(...C.mute);d.text(String((r.kind==='ek'?r.head.dat:r.kind==='dag'?r.dat:r.kind==='tid'?r.per:r.date)||''),140,y+5.5);pos.push({p:d.getNumberOfPages(),y});d.setDrawColor(...C.line);d.setLineWidth(.2);d.line(16,y+8,194,y+8);P.y+=8});
+ const st=[];L.forEach(r=>{st.push(d.getNumberOfPages()+1);r.kind==='ek'?pdfEk(r,base):r.kind==='dag'?pdfDag(r,base):r.kind==='tid'?pdfTid(r,base):pdfAta(r,base)});
  pos.forEach((q,i)=>{d.setPage(q.p);d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...C.blue);d.text(String(st[i]),194,q.y+5.5,{align:'right'})});
  return finishAll(base)}
 function pdfEk(r,base){const D=TPL[r.tpl],H=r.head,Ld=r.led||{},land=D.kind==='rows',nm=D.name.toLowerCase(),P=Doc('Egenkontroll '+nm,'Egenkontroll '+nm+' · '+[H.pn,Ld.str,H.dat].filter(Boolean).join(' · '),land,base);
@@ -1251,7 +1380,7 @@ function pdfAta(r,base){const P=Doc('ÄTA-arbete','ÄTA · '+[r.proj,r.title,r.d
  P.photos(r.ph.map((p,i)=>['Foto '+(i+1),'',p]));return P.finish()}
 async function savePdf(x,share,dev){if(!window.jspdf){toast('PDF-verktyget kunde inte laddas – kontrollera internet');return}
  const L=Array.isArray(x)?x:[x];if(!L.length)return;const multi=L.length>1;
- const build=()=>(multi?pdfBundle(L):L[0].kind==='ek'?pdfEk(L[0]):L[0].kind==='dag'?pdfDag(L[0]):pdfAta(L[0])).output('blob');
+ const build=()=>(multi?pdfBundle(L):L[0].kind==='ek'?pdfEk(L[0]):L[0].kind==='dag'?pdfDag(L[0]):L[0].kind==='tid'?pdfTid(L[0]):pdfAta(L[0])).output('blob');
  const name=multi?('Samlingsrapport_'+bundleName(L)+'_'+today()).replace(/[^\wåäöÅÄÖ-]+/g,'_').replace(/_+/g,'_').slice(0,90)+'.pdf':fname(L[0]);
  if(multi)toast('Skapar samlingsrapport med '+L.length+' dokument …');
  const dl=await use('downloads').catch(()=>null);
@@ -1284,9 +1413,9 @@ function ekLines(r){const D=TPL[r.tpl],H=r.head,Ld=r.led||{},out=[['h','Egenkont
  (r.mix||[]).forEach((m,i)=>{if(!i)out.push(['s','Blandningsunderlag']);out.push(['kv',m.name+' '+m.dn,fnum(m.qty,m.qty%1?1:0)+' '+(m.unit==='m'?'m':'st')+': '+fnum(m.tot)+' kg = '+fnum(m.b)+' bas + '+fnum(m.h)+' härdare'+(m.roll?', valsmått '+fnum(m.roll,1)+' mm':'')+' ('+m.res+')'])});
  if(r.status==='draft')out.splice(1,0,['kv','Status','Påbörjad – ej färdigställd']);
  if(r.note)out.push(['kv','Kommentar',r.note]);return out}
-function mailText(r){if(r.kind==='dag')return ['BYGGDAGBOK','Projekt: '+(r.pn||'-'),'Datum: '+r.dat+' ('+wday(r.dat)+')','Arbetstid: '+[r.t1,r.t2].filter(Boolean).join('–')].concat(dagRows(r).map(x=>x[0]+': '+x[1])).join('\n');if(r.kind==='ata')return ['ÄTA-arbete','Projekt: '+(r.proj||'-'),'Datum: '+(r.date||'-'),'Rubrik: '+(r.title||'-'),'Beskrivning: '+(r.text||'-'),'Pris: '+kr(r.price)+' '+(r.vat==='ex'?'exkl. moms':'inkl. moms')].join('\n');
+function mailText(r){if(r.kind==='tid')return ['TIDRAPPORT','Namn: '+(r.name||'-')+(r.anr?' ('+r.anr+')':''),'Period: '+perName(r.per)].concat(tidRows(r).map(x=>x[0]+': '+x[1])).concat(['','Dag för dag finns i bifogad PDF.']).join('\n');if(r.kind==='dag')return ['BYGGDAGBOK','Projekt: '+(r.pn||'-'),'Datum: '+r.dat+' ('+wday(r.dat)+')','Arbetstid: '+[r.t1,r.t2].filter(Boolean).join('–')].concat(dagRows(r).map(x=>x[0]+': '+x[1])).join('\n');if(r.kind==='ata')return ['ÄTA-arbete','Projekt: '+(r.proj||'-'),'Datum: '+(r.date||'-'),'Rubrik: '+(r.title||'-'),'Beskrivning: '+(r.text||'-'),'Pris: '+kr(r.price)+' '+(r.vat==='ex'?'exkl. moms':'inkl. moms')].join('\n');
  return ekLines(r).map(l=>l[0]==='h'?l[1].toUpperCase():l[0]==='s'?'\n'+l[1].toUpperCase():l[0]==='kv'?l[1]+': '+(l[2]||'-'):l[1]+' '+l[2]+': '+l[3]+(l[4]?' [Utförd]':' [-]')).join('\n')}
-function mailHtml(r){if(r.kind==='dag'){const row=(k,x)=>'<tr><td>'+esc(k)+'</td><td><b>'+esc(x||'-').replace(/\n/g,'<br>')+'</b></td></tr>';return '<h2>Byggdagbok</h2><table>'+row('Projekt',r.pn)+row('Datum',r.dat+' ('+wday(r.dat)+')')+row('Arbetstid',[r.t1,r.t2].filter(Boolean).join('–'))+dagRows(r).map(x=>row(x[0],x[1])).join('')+'</table>'+sig()}if(r.kind==='ata'){const row=(k,x)=>'<tr><td>'+esc(k)+'</td><td><b>'+esc(x||'-').replace(/\n/g,'<br>')+'</b></td></tr>';return '<h2>ÄTA-arbete</h2><table>'+row('Projekt',r.proj)+row('Datum',r.date)+row('Rubrik',r.title)+row('Beskrivning',r.text)+row('Pris',kr(r.price)+' '+(r.vat==='ex'?'exkl. moms':'inkl. moms'))+'</table>'+sig()}
+function mailHtml(r){if(r.kind==='tid'){const row=(k,x)=>'<tr><td>'+esc(k)+'</td><td><b>'+esc(x||'-')+'</b></td></tr>';return '<h2>Tidrapport '+esc(perName(r.per))+'</h2><table>'+row('Namn',r.name+(r.anr?' ('+r.anr+')':''))+tidRows(r).map(x=>row(x[0],x[1])).join('')+'</table>'+sig()}if(r.kind==='dag'){const row=(k,x)=>'<tr><td>'+esc(k)+'</td><td><b>'+esc(x||'-').replace(/\n/g,'<br>')+'</b></td></tr>';return '<h2>Byggdagbok</h2><table>'+row('Projekt',r.pn)+row('Datum',r.dat+' ('+wday(r.dat)+')')+row('Arbetstid',[r.t1,r.t2].filter(Boolean).join('–'))+dagRows(r).map(x=>row(x[0],x[1])).join('')+'</table>'+sig()}if(r.kind==='ata'){const row=(k,x)=>'<tr><td>'+esc(k)+'</td><td><b>'+esc(x||'-').replace(/\n/g,'<br>')+'</b></td></tr>';return '<h2>ÄTA-arbete</h2><table>'+row('Projekt',r.proj)+row('Datum',r.date)+row('Rubrik',r.title)+row('Beskrivning',r.text)+row('Pris',kr(r.price)+' '+(r.vat==='ex'?'exkl. moms':'inkl. moms'))+'</table>'+sig()}
  let h='',open=false;const close=()=>{if(open){h+='</table>';open=false}},tb=()=>{if(!open){h+='<table>';open=true}};
  ekLines(r).forEach(l=>{if(l[0]==='h'){close();h+='<h2>'+esc(l[1])+'</h2>'}else if(l[0]==='s'){close();h+='<h3>'+esc(l[1])+'</h3>'}else if(l[0]==='kv'){tb();h+='<tr><td>'+esc(l[1])+'</td><td><b>'+esc(l[2]||'-').replace(/\n/g,'<br>')+'</b></td></tr>'}else{tb();h+='<tr><td>'+esc(l[1])+'</td><td>'+esc(l[2])+'</td><td><b>'+esc(l[3])+'</b></td><td>'+(l[4]?'Utförd':'-')+'</td></tr>'}});close();return h+sig()}
 const sig=()=>'<p>Foton finns i PDF-rapporten.</p><p>Hälsningar<br>'+esc([settings.name,settings.co].filter(Boolean).join(', '))+'</p>';
@@ -1303,8 +1432,8 @@ $('#sh-ol').onclick=async()=>{const L=sendList(),to=chosen(),st=$('#sh-status');
 function migrate(r){if(r.kind!=='ek')return r;if(!r.tpl){const it={};if(r.prod)it['4A']={d:true,v:r.prod};if(r.bas||r.ph.bas)it['4B']={d:true,v:r.bas||'',ph:r.ph.bas||null};if(r.hard||r.ph.hard)it['5B']={d:true,v:r.hard||'',ph:r.ph.hard||null};
  r={id:r.id,kind:'ek',tpl:'foder',created:r.created,head:{pn:r.proj,dat:r.date},led:{},it,ph:r.ph.mfg?[r.ph.mfg]:[],note:[r.mfg?'Tillverkningsdatum: '+r.mfg:'',r.note].filter(Boolean).join('\n'),by:r.by}}
  if(!r.obs)r.obs=(r.ph||[]).map(p=>({ph:p,text:''}));r.rows=r.rows||[];r.units=r.units||1;r.tx=r.tx||{};r.led=r.led||{};if(!TPL[r.tpl])r.tpl='foder';return r}
-async function load(){const a=await all();const s=a.find(x=>x.id==='_settings');if(s){settings={ocr:s.ocr,stamp:s.stamp,lastBackup:s.lastBackup,cloud:s.cloud||'',appUrl:s.appUrl||'',keepNext:!!s.keepNext,brand:s.brand||'',name:s.name||'',co:s.co||'',logo:s.logo||null,rc:(s.rc||[]).concat([{n:'',e:''},{n:'',e:''},{n:'',e:''}]).slice(0,3)}}applyTheme();
- const L=a.find(x=>x.id==='_lists');if(L)lists=L.v||{};const Df=a.find(x=>x.id==='_defs');if(Df)defs=Df.v||{};const P=a.find(x=>x.id==='_projects');if(P)projects=P.v||[];projects.forEach((p,i)=>{if(!p.id)p.id='p'+(Date.now()+i)});{let ch=false;projects.forEach(p=>{if(p.adr&&p.pnr)return;const R0=a.filter(x=>(x.kind==='ek'&&x.head&&(x.head.pn||'').trim().toLowerCase()===(p.pn||'').trim().toLowerCase())||(x.kind==='dag'&&(x.pn||'').trim().toLowerCase()===(p.pn||'').trim().toLowerCase())).sort((x,y)=>(y.created||0)-(x.created||0));for(const x of R0){const h=x.kind==='ek'?x.head:x;['adr','pnr'].forEach(k=>{if(!p[k]&&h[k]){p[k]=h[k];ch=true}})}});if(ch)put({id:'_projects',v:projects})}const DD=a.find(x=>x.id==='_dagdraft');if(DD&&DD.v&&!dag){dag=DD.v;['hph','ph','staff','weather','mom','mask','htyp'].forEach(k=>dag[k]=dag[k]||[])}const FO=a.find(x=>x.id==='_folders');if(FO)folders=FO.v||[];const MX=a.find(x=>x.id==='_mix');if(MX&&MX.v)mix=MX.v;mix.branches=mix.branches||{};Object.keys(mix.branches).forEach(k=>{if(!k.includes('|')){mix.branches[k+'||']=mix.branches[k];delete mix.branches[k]}});if(mix.lastG&&!String(mix.lastG).includes('|'))mix.lastG+='||';mix.packs=mix.packs||[];if(!mix.res.some(r=>r.id==='r_ep'))mix.res.push({...RES0[1]});gInit();if(mu==='st')gLoad();drawMixLists();drawMixSel();
+async function load(){const a=await all();const s=a.find(x=>x.id==='_settings');if(s){settings={ocr:s.ocr,stamp:s.stamp,lastBackup:s.lastBackup,cloud:s.cloud||'',navOrder:s.navOrder||null,appUrl:s.appUrl||'',keepNext:!!s.keepNext,brand:s.brand||'',name:s.name||'',co:s.co||'',logo:s.logo||null,rc:(s.rc||[]).concat([{n:'',e:''},{n:'',e:''},{n:'',e:''}]).slice(0,3)}}applyTheme();applyNav();
+ const L=a.find(x=>x.id==='_lists');if(L)lists=L.v||{};const Df=a.find(x=>x.id==='_defs');if(Df)defs=Df.v||{};const P=a.find(x=>x.id==='_projects');if(P)projects=P.v||[];projects.forEach((p,i)=>{if(!p.id)p.id='p'+(Date.now()+i)});{let ch=false;projects.forEach(p=>{if(p.adr&&p.pnr)return;const R0=a.filter(x=>(x.kind==='ek'&&x.head&&(x.head.pn||'').trim().toLowerCase()===(p.pn||'').trim().toLowerCase())||(x.kind==='dag'&&(x.pn||'').trim().toLowerCase()===(p.pn||'').trim().toLowerCase())).sort((x,y)=>(y.created||0)-(x.created||0));for(const x of R0){const h=x.kind==='ek'?x.head:x;['adr','pnr'].forEach(k=>{if(!p[k]&&h[k]){p[k]=h[k];ch=true}})}});if(ch)put({id:'_projects',v:projects})}const TD=a.find(x=>x.id==='_tid');if(TD&&TD.v&&!tid){tid=TD.v;tid.days=tid.days||{}}const DD=a.find(x=>x.id==='_dagdraft');if(DD&&DD.v&&!dag){dag=DD.v;['hph','ph','staff','weather','mom','mask','htyp'].forEach(k=>dag[k]=dag[k]||[])}const FO=a.find(x=>x.id==='_folders');if(FO)folders=FO.v||[];const MX=a.find(x=>x.id==='_mix');if(MX&&MX.v)mix=MX.v;mix.branches=mix.branches||{};Object.keys(mix.branches).forEach(k=>{if(!k.includes('|')){mix.branches[k+'||']=mix.branches[k];delete mix.branches[k]}});if(mix.lastG&&!String(mix.lastG).includes('|'))mix.lastG+='||';mix.packs=mix.packs||[];if(!mix.res.some(r=>r.id==='r_ep'))mix.res.push({...RES0[1]});gInit();if(mu==='st')gLoad();drawMixLists();drawMixSel();
  recs=a.filter(x=>x.id[0]!=='_').map(migrate).sort((x,y)=>y.created-x.created);drawList();drawProjects()}
 use('mcp').then(m=>{if(!m){$('#sh-ol').hidden=true;$('#sh-mail').hidden=false}}).catch(()=>{$('#sh-ol').hidden=true;$('#sh-mail').hidden=false});
 gInit();drawMixLists();drawMixSel();estCalc();
